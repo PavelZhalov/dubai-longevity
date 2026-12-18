@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dubai Longevity & Biomechanics Center — 20-Slide Pitch Deck</title>
+  <style>
+    :root {
+      --bg-canvas: #070b12;
+      --bg-surface: #0e1624;
+      --bg-card: #131e31;
+      --bg-card-alt: #18263d;
+      --text-primary: #f4f7fb;
+      --text-secondary: #9fb0c7;
+      --text-muted: #6e829e;
+      --accent-cyan: #2dd4bf;
+      --accent-blue: #38bdf8;
+      --accent-gold: #f59e0b;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --border-accent: rgba(45, 212, 191, 0.45);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      overflow: hidden;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Top progress bar */
+    .progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.14);
+      z-index: 60;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 5%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+      transition: width 0.25s ease;
+    }
+
+    /* Deck viewport */
+    .deck-viewport {
+      position: relative;
+      width: 100%;
+      height: calc(100% - 68px);
+      padding: 20px 24px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.11), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(45, 212, 191, 0.10), transparent 45%),
+        var(--bg-canvas);
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1280px;
+      height: 100%;
+      max-height: 740px;
+      background: linear-gradient(180deg, rgba(14, 22, 36, 0.96), rgba(10, 16, 28, 0.98));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px 34px 24px;
+      box-shadow: var(--shadow-card);
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      overflow-y: auto;
+      opacity: 1;
+      visibility: visible;
+      position: relative;
+      z-index: 3;
+    }
+
+    .slide.is-active {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 14px;
+    }
+
+    .slide-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin: 0 0 6px;
+    }
+
+    .slide-title {
+      margin: 0;
+      font-size: clamp(22px, 2.5vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--text-primary);
+    }
+
+    .slide-subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .slide-badge {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+
+    .slide-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      padding-top: 10px;
+    }
+
+    /* Common layout helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card--accent {
+      border-color: var(--border-accent);
+      background: linear-gradient(160deg, rgba(45, 212, 191, 0.08), var(--bg-card) 55%);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .metric-val {
+      font-size: clamp(24px, 2.6vw, 34px);
+      font-weight: 800;
+      color: var(--accent-cyan);
+      line-height: 1.1;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .list-clean {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .list-clean li strong {
+      color: var(--text-primary);
+    }
+
+    /* Slide 1 Hero */
+    .hero-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+      padding: 12px 0;
+    }
+
+    .hero-thesis {
+      font-size: clamp(26px, 3.6vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin: 0;
+      background: linear-gradient(95deg, #ffffff 0%, var(--accent-cyan) 65%, var(--accent-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 860px;
+      font-size: 17px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Slide 3 Demographics */
+    .demo-wrap {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .demo-row {
+      display: grid;
+      grid-template-columns: 185px 1fr 78px;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .demo-row--uae {
+      border-color: var(--accent-cyan);
+      background: linear-gradient(90deg, rgba(45, 212, 191, 0.16), rgba(56, 189, 248, 0.08));
+    }
+
+    .demo-country {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .demo-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .demo-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+    }
+
+    .demo-row--uae .demo-bar-fill {
+      background: linear-gradient(90deg, var(--accent-cyan), #fde047);
+    }
+
+    .demo-age {
+      text-align: right;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .leaders-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .leader-chip {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .leader-chip--uae {
+      border-color: var(--accent-cyan);
+      background: rgba(45, 212, 191, 0.14);
+    }
+
+    .leader-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .leader-val {
+      font-size: 12px;
+      color: var(--accent-cyan);
+      margin-top: 2px;
+    }
+
+    /* Slide 4: Strict 3-column CSS Grid (24px gap) */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pillar-card {
+      height: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pillar-card--active {
+      border-color: var(--border-accent);
+      background: linear-gradient(165deg, rgba(45, 212, 191, 0.09), var(--bg-card) 58%);
+    }
+
+    .pillar-eyebrow {
+      min-height: 24px;
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin: 0 0 12px;
+    }
+
+    .pillar-title {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      margin: 0 0 14px;
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .pillar-copy {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .pillar-points {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .pillar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    /* Tables & pills */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    th {
+      color: var(--accent-cyan);
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .vendor-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .vendor-pill {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    /* Bottom navigation bar */
+    .nav-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 68px;
+      background: rgba(7, 11, 18, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 50;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: var(--bg-card-alt);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn--primary {
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+      color: #041019;
+      border: none;
+    }
+
+    .slide-counter {
+      min-width: 78px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    /* Overview Grid Modal */
+    .grid-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 13, 0.88);
+      z-index: 70;
+      padding: 28px;
+      overflow-y: auto;
+    }
+
+    .grid-modal.is-open {
+      display: block;
+    }
+
+    .grid-modal__inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .grid-modal__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .grid-modal__cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-tile {
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .grid-tile.is-current {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 1px var(--accent-cyan);
+    }
+
+    .grid-tile__num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .grid-tile__title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 960px) {
+      .grid-2, .grid-3, .grid-4, .demo-wrap, .pillars-grid, .leaders-strip {
+        grid-template-columns: 1fr;
+      }
+      .demo-row {
+        grid-template-columns: 130px 1fr 70px;
+      }
+      .slide {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-wrap" aria-hidden="true">
+    <div id="progressBar" class="progress-bar"></div>
+  </div>
+
+  <main id="deckViewport" class="deck-viewport" aria-live="polite">
+    <!-- Slide 1 -->
+    <section class="slide is-active" data-slide="1" data-title="Титульный экран">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Dubai Longevity &amp; Biomechanics Center</div>
+          <h1 class="slide-title">Центр биомеханики и долголетия в Дубае</h1>
+          <p class="slide-subtitle">Инвестиционная и операционная презентация · GCC / ОАЭ</p>
+        </div>
+        <span class="slide-badge">01 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="hero-panel">
+          <p class="hero-thesis">Скорость реакции как главный ресурс долголетия</p>
+          <p class="hero-copy">
+            Интеграция высокочастотной биомеханической диагностики, нейромышечной коррекции и объективной
+            верификации результата для резидентов, атлетов и частных семейных офисов Дубая.
+          </p>
+          <div class="grid-4">
+            <div class="card card--accent">
+              <div class="metric-val">32</div>
+              <div class="metric-label">Верифицированных производителя в каталоге</div>
+            </div>
+            <div class="card">
+              <div class="metric-val">150–250 мс</div>
+              <div class="metric-label">Критическое окно защитного ответа ЦНС</div>
+            </div>
+            <div class="card">
+              <div class="metric-val">3 столпа</div>
+              <div class="metric-label">Узнать · Исправить · Проверить</div>
+            </div>
+            <div class="card">
+              <div class="metric-val">24 мес.</div>
+              <div class="metric-label">Дорожная карта запуска и масштабирования</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Dubai · DHA / DHCC-совместимая архитектура</span>
+        <span>Стрелки ← / →, Space или сетка (G)</span>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" data-slide="2" data-title="Нейромышечная латентность">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Тезис долголетия</div>
+          <h2 class="slide-title">Почему скорость ответа и латентность важнее статичной силы</h2>
+          <p class="slide-subtitle">Функциональное долголетие определяется тем, насколько быстро тело гасит возмущения</p>
+        </div>
+        <span class="slide-badge">02 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <h3>Защита от падений и травм</h3>
+            <p>Большинство бытовых и спортивных травм происходит в первые 200 мс после потери опоры — когда важен не максимум веса, а скорость набора усилия (RFD).</p>
+          </div>
+          <div class="card card--accent">
+            <h3>Ранний биомаркер старения</h3>
+            <p>Нейромышечная латентность и асимметрия центра давления меняются задолго до потери мышечной массы или клинических жалоб.</p>
+          </div>
+          <div class="card">
+            <h3>Управляемый резерв</h3>
+            <p>Скорость сенсомоторного ответа поддаётся измеримой тренировке через связку зрения, вестибулярного аппарата и силовых платформ.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Переход от пассивного чекапа к активному управлению healthspan</span>
+        <span>Объективная метрика вместо субъективных анкет</span>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" data-slide="3" data-title="Демография и лидеры долголетия">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Макроконтекст</div>
+          <h2 class="slide-title">Демография и лидеры долголетия</h2>
+          <p class="slide-subtitle">Медианный возраст населения (по убыванию) и глобальные бенчмарки продолжительности жизни</p>
+        </div>
+        <span class="slide-badge">03 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="demo-wrap">
+          <div class="demo-list">
+            <div class="demo-row">
+              <span class="demo-country">Япония</span>
+              <div class="demo-track"><div class="demo-bar-fill" style="width: 100%;"></div></div>
+              <span class="demo-age">49.5 лет</span>
+            </div>
+            <div class="demo-row">
+              <span class="demo-country">ЕС (вкл. Германию)</span>
+              <div class="demo-track"><div class="demo-bar-fill" style="width: 91.9%;"></div></div>
+              <span class="demo-age">45.5 лет</span>
+            </div>
+            <div class="demo-row">
+              <span class="demo-country">США</span>
+              <div class="demo-track"><div class="demo-bar-fill" style="width: 77.8%;"></div></div>
+              <span class="demo-age">38.5 лет</span>
+            </div>
+            <div class="demo-row demo-row--uae">
+              <span class="demo-country">ОАЭ</span>
+              <div class="demo-track"><div class="demo-bar-fill" style="width: 66.3%;"></div></div>
+              <span class="demo-age">32.8 лет</span>
+            </div>
+            <div class="demo-row">
+              <span class="demo-country">Мир</span>
+              <div class="demo-track"><div class="demo-bar-fill" style="width: 62.6%;"></div></div>
+              <span class="demo-age">31.0 лет</span>
+            </div>
+          </div>
+
+          <div class="card card--accent">
+            <h3>Позиция Дубая</h3>
+            <p>Молодое ядро ОАЭ сочетается с постоянным притоком состоятельных экспатов из Европы, Азии и США, формируя спрос на превентивную биомеханику.</p>
+            <ul class="list-clean">
+              <li><strong>35–55 лет:</strong> сохранение работоспособности и профилактика перегрузок</li>
+              <li><strong>55+ лет:</strong> баланс, когнитивно-моторная устойчивость, автономия</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="slide-kicker" style="margin-bottom: 8px;">Лидеры долголетия</div>
+          <div class="leaders-strip">
+            <div class="leader-chip"><div class="leader-name">Япония</div><div class="leader-val">85.1 лет</div></div>
+            <div class="leader-chip"><div class="leader-name">Южная Корея</div><div class="leader-val">84.6 лет</div></div>
+            <div class="leader-chip"><div class="leader-name">Швейцария</div><div class="leader-val">84.4 лет</div></div>
+            <div class="leader-chip"><div class="leader-name">Сингапур</div><div class="leader-val">84.1 лет</div></div>
+            <div class="leader-chip"><div class="leader-name">Испания</div><div class="leader-val">84.1 лет</div></div>
+            <div class="leader-chip leader-chip--uae"><div class="leader-name">ОАЭ</div><div class="leader-val">83.4 лет</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Оценка медианного возраста и ожидаемой продолжительности жизни (ориентиры UN WPP)</span>
+        <span>Дубай — точка пересечения спроса и капитала</span>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide" data-slide="4" data-title="Функциональные столпы">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Операционная модель</div>
+          <h2 class="slide-title">Три функциональных столпа центра</h2>
+          <p class="slide-subtitle">Единый цикл «Узнать → Исправить → Проверить» с измеримым прогрессом на каждом этапе</p>
+        </div>
+        <span class="slide-badge">04 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-eyebrow">01 · УЗНАТЬ</div>
+            <h3 class="pillar-title">Диагностика</h3>
+            <p class="pillar-copy">Многоуровневая оценка опоры, кинематики, мышечной активации и скорости реакции.</p>
+            <ul class="pillar-points">
+              <li>Силовые платформы и RFD/RSI-профиль</li>
+              <li>Поверхностная EMG и тайминг старта</li>
+              <li>Базовый цифровой паспорт движения</li>
+            </ul>
+            <div class="pillar-footer">Точка входа и референс клиента</div>
+          </article>
+
+          <article class="pillar-card pillar-card--active">
+            <div class="pillar-eyebrow">02 · ИСПРАВИТЬ</div>
+            <h3 class="pillar-title">Коррекция</h3>
+            <p class="pillar-copy">Целевые нейромышечные и биомеханические протоколы под выявленные дефициты.</p>
+            <ul class="pillar-points">
+              <li>Световые и вестибулярные стимулы</li>
+              <li>Изоинерционная и скоростно-силовая работа</li>
+              <li>Адаптивные циклы 8–12 недель</li>
+            </ul>
+            <div class="pillar-footer">Курсовая монетизация и LTV</div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-eyebrow">03 · ПРОВЕРИТЬ</div>
+            <h3 class="pillar-title">Верификация</h3>
+            <p class="pillar-copy">Повторные измерения на калиброванных стендах для подтверждения эффекта вмешательства.</p>
+            <ul class="pillar-points">
+              <li>Дельта RFD, асимметрии и CoP до/после</li>
+              <li>Коррекция нагрузочных коридоров</li>
+              <li>Обоснование продления годовых программ</li>
+            </ul>
+            <div class="pillar-footer">Доказанный результат и удержание</div>
+          </article>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Стандартизированный протокол для B2C, VIP и спорта</span>
+        <span>Непрерывный аудит качества</span>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" data-slide="5" data-title="Архитектура пространства">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Пространственный дизайн</div>
+          <h2 class="slide-title">Архитектура нейро-биомеханической лаборатории</h2>
+          <p class="slide-subtitle">Разделение потоков диагностики, реактивного тренинга и приватного сопровождения</p>
+        </div>
+        <span class="slide-badge">05 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card">
+            <div class="slide-kicker">Зона A · ~90 м²</div>
+            <h3>Диагностический хаб</h3>
+            <p>Встроенные силовые платформы, сенсорный анализ стопы, оптическая кинематика.</p>
+          </div>
+          <div class="card card--accent">
+            <div class="slide-kicker">Зона B · ~160 м²</div>
+            <h3>Реактивный коридор</h3>
+            <p>Световые матрицы, изоинерционные модули, трек ускорения и безопасное покрытие.</p>
+          </div>
+          <div class="card">
+            <div class="slide-kicker">Зона C · ~70 м²</div>
+            <h3>Метаболизм и ВСР</h3>
+            <p>Спироэргометрия, эргометрия, оценка вегетативного восстановления.</p>
+          </div>
+          <div class="card">
+            <div class="slide-kicker">Зона D · ~80 м²</div>
+            <h3>Приватный контур</h3>
+            <p>Индивидуальные сюиты для VIP-резидентов, консьерж-сервис и разбор данных.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Целевой формат флагмана: 380–450 м²</span>
+        <span>Масштабируемая планировка</span>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide" data-slide="6" data-title="Силовые платформы и EMG">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Измерительное ядро</div>
+          <h2 class="slide-title">Силовые платформы и синхронизированная EMG</h2>
+          <p class="slide-subtitle">Синхронизация механического отклика и электрической активности мышц</p>
+        </div>
+        <span class="slide-badge">06 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Высокочастотная динамометрия</h3>
+            <ul class="list-clean">
+              <li><strong>RFD (0–100 / 0–200 мс):</strong> скорость набора усилия в защитном окне</li>
+              <li><strong>RSI и прыжковые тесты:</strong> реактивная способность нижних конечностей</li>
+              <li><strong>Баланс CoP:</strong> микростабильность и скрытые асимметрии</li>
+            </ul>
+          </div>
+          <div class="card card--accent">
+            <h3>Поверхностная EMG</h3>
+            <ul class="list-clean">
+              <li><strong>Тайминг активации:</strong> задержка включения стабилизаторов</li>
+              <li><strong>Утомление:</strong> спектральный сдвиг при повторных сериях</li>
+              <li><strong>Связка с опорой:</strong> отделение нейронального дефицита от механического</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Единая временная шкала сигналов</span>
+        <span>Применимо в реабилитации и спорте высших достижений</span>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide" data-slide="7" data-title="Когнитивно-моторные протоколы">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Нейро-контур</div>
+          <h2 class="slide-title">Вестибулярные и зрительные протоколы реакции</h2>
+          <p class="slide-subtitle">Тренировка принятия решений под физическим и вестибулярным возмущением</p>
+        </div>
+        <span class="slide-badge">07 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <h3>Периферийное внимание</h3>
+            <p>Реакция на непредсказуемые стимулы с сохранением контроля центра масс.</p>
+          </div>
+          <div class="card card--accent">
+            <h3>Dual-Task нагрузки</h3>
+            <p>Сочетание когнитивного выбора и торможения с взрывным переносом веса.</p>
+          </div>
+          <div class="card">
+            <h3>Вестибулярная калибровка</h3>
+            <p>Стабилизация взора при движении головы для снижения риска дезориентации.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Адаптация сложности по точности и времени ответа</span>
+        <span>Перенос в реальную среду</span>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide" data-slide="8" data-title="Метаболизм и ВСР">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Физиологический контекст</div>
+          <h2 class="slide-title">Интеграция метаболизма и ВСР в биомеханику</h2>
+          <p class="slide-subtitle">Контроль готовности ЦНС и кардиореспираторного резерва</p>
+        </div>
+        <span class="slide-badge">08 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>CPET и пороги утомления</h3>
+            <p>Оценка VO₂ max и вентиляционных порогов позволяет отслеживать деградацию техники при метаболическом стрессе.</p>
+          </div>
+          <div class="card card--accent">
+            <h3>Авторегуляция по ВСР</h3>
+            <p>Ежедневный индекс готовности корректирует интенсивность: при снижении ВСР фокус смещается на координацию и восстановление.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Связь longevity-чекапов с функциональным тренингом</span>
+        <span>Снижение риска перетренированности</span>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide" data-slide="9" data-title="Операции и лицензирование в Дубае">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Регуляторная архитектура</div>
+          <h2 class="slide-title">Клинические операции и лицензирование (DHA / DHCC)</h2>
+          <p class="slide-subtitle">Чёткое разграничение медицинского и функционального контуров</p>
+        </div>
+        <span class="slide-badge">09 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Медицинский контур</h3>
+            <p>Врачи спортивной медицины, физиотерапия, триаж противопоказаний и маршрутизация сложных случаев по стандартам DHA/DHCC.</p>
+          </div>
+          <div class="card card--accent">
+            <h3>Функциональный контур</h3>
+            <p>Скрининг движения, реактивные протоколы, мониторинг прогресса и сопровождение атлетов без дублирования клиники.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Предсказуемые сроки запуска и комплаенса</span>
+        <span>Готовность к страховым и партнёрским интеграциям</span>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide" data-slide="10" data-title="Сегменты B2C, B2B и VIP">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Коммерческая модель</div>
+          <h2 class="slide-title">Сегменты B2C, B2B и VIP-сопровождение</h2>
+          <p class="slide-subtitle">Диверсифицированная выручка с высоким повторяемым чеком</p>
+        </div>
+        <span class="slide-badge">10 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <h3>B2C Резиденты</h3>
+            <p>Диагностический аудит, курсы коррекции 8–12 недель и квартальные верификации.</p>
+          </div>
+          <div class="card card--accent">
+            <h3>VIP / Family Office</h3>
+            <p>Закрытые слоты, выездная диагностика, координация с лечащим врачом и годовой трекинг.</p>
+          </div>
+          <div class="card">
+            <h3>B2B / Спорт</h3>
+            <p>Клубы, академии, протоколы возврата в игру (RTS) и корпоративные программы здоровья.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Баланс маржинальности и загрузки</span>
+        <span>Рост выручки за счёт ре-тестов</span>
+      </div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide" data-slide="11" data-title="Таксономия 32 производителей">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Технологический пул</div>
+          <h2 class="slide-title">Таксономия 32 верифицированных производителей</h2>
+          <p class="slide-subtitle">Модульный выбор оборудования по справочнику biom.company-its.com/catalog/</p>
+        </div>
+        <span class="slide-badge">11 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="card">
+          <div class="vendor-pills">
+            <span class="vendor-pill">Bertec</span>
+            <span class="vendor-pill">BTS Bioengineering</span>
+            <span class="vendor-pill">Tekscan Inc.</span>
+            <span class="vendor-pill">DIERS International GmbH</span>
+            <span class="vendor-pill">GlobalSpeed GmbH</span>
+            <span class="vendor-pill">Microgate</span>
+            <span class="vendor-pill">COSMED Medical Devices</span>
+            <span class="vendor-pill">Cortex</span>
+            <span class="vendor-pill">PNOĒ</span>
+            <span class="vendor-pill">VO2 Master Health Sensors Inc.</span>
+            <span class="vendor-pill">Delsys Inc.</span>
+            <span class="vendor-pill">Cometa s.r.l.</span>
+            <span class="vendor-pill">TMSi by Artinis</span>
+            <span class="vendor-pill">Train.Red</span>
+            <span class="vendor-pill">VALD</span>
+            <span class="vendor-pill">1080 Motion AB</span>
+            <span class="vendor-pill">TENDO Sports Technology</span>
+            <span class="vendor-pill">A-Champs</span>
+            <span class="vendor-pill">BlazePod Inc.</span>
+            <span class="vendor-pill">FITLIGHT Sports Corp.</span>
+            <span class="vendor-pill">h/p/cosmos®</span>
+            <span class="vendor-pill">Lode B.V.</span>
+            <span class="vendor-pill">Woodway USA, Inc.</span>
+            <span class="vendor-pill">Cyclus2</span>
+            <span class="vendor-pill">SonicBone Medical</span>
+            <span class="vendor-pill">Meloq</span>
+            <span class="vendor-pill">SDiMatriX GmbH</span>
+            <span class="vendor-pill">Allcare Innovations</span>
+            <span class="vendor-pill">БЕЛИНТЕЛМЕД</span>
+            <span class="vendor-pill">ЗАО «ОКБ «РИТМ»</span>
+            <span class="vendor-pill">ООО «МЕТОС»</span>
+            <span class="vendor-pill">ООО «Измерительные технологии и сервис»</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Независимость от вендор-лока</span>
+        <span>Гибкая комплектация под CapEx пилота и флагмана</span>
+      </div>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide" data-slide="12" data-title="Конвейер данных">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Цифровое ядро</div>
+          <h2 class="slide-title">Конвейер данных и цифровой паспорт движения</h2>
+          <p class="slide-subtitle">От сырых сигналов датчиков до продольного отчёта для врача и клиента</p>
+        </div>
+        <span class="slide-badge">12 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card"><h3>1. Сбор</h3><p>Синхронизация платформ, EMG, видео и сенсоров с метаданными сессии.</p></div>
+          <div class="card"><h3>2. Нормализация</h3><p>Фильтрация шума, расчёт RFD/RSI, асимметрий и траектории CoP.</p></div>
+          <div class="card card--accent"><h3>3. Индекс</h3><p>Сравнение с персональной базовой линией и референсными когортами.</p></div>
+          <div class="card"><h3>4. Отчёт</h3><p>Понятный дашборд прогресса и план следующей верификации.</p></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Готовность к API-интеграции с МИС</span>
+        <span>Контроль доступа и приватность данных</span>
+      </div>
+    </section>
+
+    <!-- Slide 13 -->
+    <section class="slide" data-slide="13" data-title="Контроль качества и калибровка">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Метрология и QA</div>
+          <h2 class="slide-title">Контроль качества и калибровочные регламенты</h2>
+          <p class="slide-subtitle">Сопоставимость измерений между визитами, специалистами и годами</p>
+        </div>
+        <span class="slide-badge">13 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Ежедневный контур</h3>
+            <ul class="list-clean">
+              <li>Обнуление и проверка шума силовых платформ до приёма</li>
+              <li>Контроль импеданса и фиксации электродов EMG</li>
+              <li>Проверка задержек световых и оптических триггеров</li>
+            </ul>
+          </div>
+          <div class="card card--accent">
+            <h3>Периодический аудит</h3>
+            <ul class="list-clean">
+              <li>Эталонные нагрузочные проверки и журналы дрейфа</li>
+              <li>Регламентные обновления ПО в сервисные окна</li>
+              <li>Калибровка протоколов инструкторов</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Снижение операционных ошибок</span>
+        <span>Доверие врачей и спортивных штабов</span>
+      </div>
+    </section>
+
+    <!-- Slide 14 -->
+    <section class="slide" data-slide="14" data-title="Поэтапный CapEx и OpEx">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Финансовая архитектура</div>
+          <h2 class="slide-title">Поэтапный CapEx и OpEx rollout</h2>
+          <p class="slide-subtitle">Контроль капитальных затрат за счёт поэтапного наращивания контуров</p>
+        </div>
+        <span class="slide-badge">14 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Этап</th>
+                <th>Конфигурация</th>
+                <th>CapEx логика</th>
+                <th>OpEx драйверы</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Этап 1</strong></td>
+                <td>Диагностическое ядро + базовый реактив</td>
+                <td>Минимальный входной чек, быстрый монтаж</td>
+                <td>Аренда, 2–3 специалиста, лидогенерация</td>
+              </tr>
+              <tr>
+                <td><strong>Этап 2</strong></td>
+                <td>Расширенный реактивный коридор</td>
+                <td>Дооснащение под рост записи и B2B</td>
+                <td>Рост сменности, QA и аналитика</td>
+              </tr>
+              <tr>
+                <td><strong>Этап 3</strong></td>
+                <td>Полный флагман + метаболизм + VIP</td>
+                <td>CPET, расширенная EMG, приватные сюиты</td>
+                <td>Консьерж-сервис, корпоративные контракты</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Управляемый путь к окупаемости</span>
+        <span>Снижение риска недозагрузки на старте</span>
+      </div>
+    </section>
+
+    <!-- Slide 15 -->
+    <section class="slide" data-slide="15" data-title="Юнит-экономика">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Экономика визита</div>
+          <h2 class="slide-title">Ключевые параметры юнит-экономики</h2>
+          <p class="slide-subtitle">Монетизация объективного прогресса через программы и ре-тесты</p>
+        </div>
+        <span class="slide-badge">15 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card"><div class="metric-val">60–90 м</div><div class="metric-label">Первичный аудит и цифровой паспорт</div></div>
+          <div class="card card--accent"><div class="metric-val">8–12 нед</div><div class="metric-label">Базовый курс коррекции</div></div>
+          <div class="card"><div class="metric-val">2–4×</div><div class="metric-label">Рост LTV за счёт верификаций</div></div>
+          <div class="card"><div class="metric-val">&gt;65%</div><div class="metric-label">Целевая валовая маржа программ</div></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Предсказуемая рекуррентная выручка</span>
+        <span>Снижение CAC через врачебные рекомендации</span>
+      </div>
+    </section>
+
+    <!-- Slide 16 -->
+    <section class="slide" data-slide="16" data-title="Партнёрская экосистема">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Дистрибуция</div>
+          <h2 class="slide-title">Партнёрства в экосистеме Дубая</h2>
+          <p class="slide-subtitle">Встроенность в маршруты longevity, ортопедии и гостеприимства</p>
+        </div>
+        <span class="slide-badge">16 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card"><h3>Longevity-клиники</h3><p>Функциональное измерение к лабораторным и гормональным панелям.</p></div>
+          <div class="card card--accent"><h3>Ортопедия и травма</h3><p>Объективные критерии возврата к нагрузкам и снижения рецидивов.</p></div>
+          <div class="card"><h3>Отели и клубы</h3><p>Премиальные программы восстановления и скрининга для гостей.</p></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Взаимный поток клиентов</span>
+        <span>Укрепление научной репутации</span>
+      </div>
+    </section>
+
+    <!-- Slide 17 -->
+    <section class="slide" data-slide="17" data-title="Управление рисками">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Устойчивость</div>
+          <h2 class="slide-title">Ключевые риски и меры митигации</h2>
+          <p class="slide-subtitle">Системная защита клинического качества и коммерческих показателей</p>
+        </div>
+        <span class="slide-badge">17 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Операционные и клинические</h3>
+            <p>Строгий триаж перед тестами, регламенты QA, резервирование ключевых датчиков и сервисные SLA.</p>
+          </div>
+          <div class="card card--accent">
+            <h3>Кадровые и рыночные</h3>
+            <p>Стандартизация отчётов, обучение специалистов по единому контуру, подписочные циклы и диверсификация каналов.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Проактивный контроль на этапе проектирования</span>
+        <span>Сохранение стандарта при масштабировании</span>
+      </div>
+    </section>
+
+    <!-- Slide 18 -->
+    <section class="slide" data-slide="18" data-title="Дорожная карта 24 месяца">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Исполнение</div>
+          <h2 class="slide-title">24-месячная дорожная карта развития</h2>
+          <p class="slide-subtitle">Поэтапный переход от пилотной спецификации к сети</p>
+        </div>
+        <span class="slide-badge">18 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card"><div class="slide-kicker">Месяцы 1–6</div><h3>Подготовка</h3><p>Локация, лицензирование, спецификация, дизайн-проект.</p></div>
+          <div class="card card--accent"><div class="slide-kicker">Месяцы 7–12</div><h3>Запуск</h3><p>Монтаж, калибровка, обучение команды, первые когорты.</p></div>
+          <div class="card"><div class="slide-kicker">Месяцы 13–18</div><h3>Масштаб</h3><p>B2B-контракты, рост продлений годовых программ.</p></div>
+          <div class="card"><div class="slide-kicker">Месяцы 19–24</div><h3>Сеть</h3><p>Тиражирование формата и спутниковые точки в Дубае.</p></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Контрольные точки перед каждым траншем</span>
+        <span>Фокус на LTV и загрузку</span>
+      </div>
+    </section>
+
+    <!-- Slide 19 -->
+    <section class="slide" data-slide="19" data-title="Инвестиционный фокус">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Ценность для инвестора</div>
+          <h2 class="slide-title">Что получает инвестор на входе</h2>
+          <p class="slide-subtitle">Материальная база, повторяемый спрос и технологический барьер</p>
+        </div>
+        <span class="slide-badge">19 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card"><h3>Ликвидное ядро</h3><p>Универсальное диагностическое и реактивное оборудование с длительным ресурсом.</p></div>
+          <div class="card card--accent"><h3>Цикличность дохода</h3><p>Связка «Узнать → Исправить → Проверить» превращает разовый визит в программу.</p></div>
+          <div class="card"><h3>Защита от демпинга</h3><p>Сложная интеграция протоколов, калибровки и данных формирует высокий барьер входа.</p></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Прозрачная метрика загрузки и выручки</span>
+        <span>Готовность к финансовому моделированию</span>
+      </div>
+    </section>
+
+    <!-- Slide 20 -->
+    <section class="slide" data-slide="20" data-title="Следующий шаг">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Заключение</div>
+          <h2 class="slide-title">Следующий шаг: запуск пилотной спецификации</h2>
+          <p class="slide-subtitle">Фиксация площади, измерительного ядра и поэтапной финансовой модели</p>
+        </div>
+        <span class="slide-badge">20 / 20</span>
+      </div>
+      <div class="slide-body">
+        <div class="card card--accent" style="padding: 32px; gap: 16px;">
+          <div class="slide-kicker">01 · Узнать · 02 · Исправить · 03 · Проверить</div>
+          <h3 style="font-size: 28px;">Подготовим финальную спецификацию центра в Дубае</h3>
+          <p style="font-size: 15px; max-width: 820px;">
+            Согласуем формат (пилот или флагман 380–450 м²), состав оборудования из 32 верифицированных производителей и график ввода в эксплуатацию.
+          </p>
+          <div class="nav-group" style="margin-top: 6px;">
+            <button id="restartBtn" type="button" class="btn btn--primary">Начать сначала (01)</button>
+            <button id="openGridFromEnd" type="button" class="btn">Открыть сетку слайдов</button>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Dubai Longevity &amp; Biomechanics Center</span>
+        <span>Скорость реакции как главный ресурс долголетия</span>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav-dock" aria-label="Навигация по слайдам">
+    <div class="nav-group">
+      <button id="gridBtn" type="button" class="btn">Сетка (G)</button>
+    </div>
+    <div class="nav-group">
+      <button id="prevBtn" type="button" class="btn">← Назад</button>
+      <span id="slideCounter" class="slide-counter">01 / 20</span>
+      <button id="nextBtn" type="button" class="btn btn--primary">Далее →</button>
+    </div>
+  </nav>
+
+  <div id="gridModal" class="grid-modal" role="dialog" aria-modal="true" aria-label="Обзор всех слайдов">
+    <div class="grid-modal__inner">
+      <div class="grid-modal__top">
+        <div>
+          <div class="slide-kicker">Навигация</div>
+          <h2 class="slide-title" style="font-size: 24px;">Все 20 слайдов</h2>
+        </div>
+        <button id="closeGridBtn" type="button" class="btn">Закрыть (Esc)</button>
+      </div>
+      <div id="gridCards" class="grid-modal__cards"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 0;
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const gridBtn = document.getElementById('gridBtn');
+      const closeGridBtn = document.getElementById('closeGridBtn');
+      const openGridFromEnd = document.getElementById('openGridFromEnd');
+      const restartBtn = document.getElementById('restartBtn');
+      const gridModal = document.getElementById('gridModal');
+      const gridCards = document.getElementById('gridCards');
+      const counterEl = document.getElementById('slideCounter');
+      const progressBar = document.getElementById('progressBar');
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function render(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((slide, idx) => {
+          const active = idx === current;
+          slide.classList.toggle('is-active', active);
+          slide.style.display = active ? 'flex' : 'none';
+          slide.style.opacity = '1';
+          slide.style.visibility = 'visible';
+        });
+
+        counterEl.textContent = pad(current + 1) + ' / ' + pad(total);
+        progressBar.style.width = (((current + 1) / total) * 100) + '%';
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === total - 1;
+
+        Array.from(gridCards.children).forEach((tile, idx) => {
+          tile.classList.toggle('is-current', idx === current);
+        });
+      }
+
+      function buildGrid() {
+        gridCards.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'grid-tile' + (idx === current ? ' is-current' : '');
+          btn.innerHTML =
+            '<span class="grid-tile__num">' + pad(idx + 1) + '</span>' +
+            '<span class="grid-tile__title">' + (slide.dataset.title || ('Слайд ' + (idx + 1))) + '</span>';
+          btn.addEventListener('click', function () {
+            render(idx);
+            closeGrid();
+          });
+          gridCards.appendChild(btn);
+        });
+      }
+
+      function openGrid() {
+        gridModal.classList.add('is-open');
+      }
+
+      function closeGrid() {
+        gridModal.classList.remove('is-open');
+      }
+
+      prevBtn.addEventListener('click', function () { render(current - 1); });
+      nextBtn.addEventListener('click', function () { render(current + 1); });
+      gridBtn.addEventListener('click', openGrid);
+      closeGridBtn.addEventListener('click', closeGrid);
+      openGridFromEnd.addEventListener('click', openGrid);
+      restartBtn.addEventListener('click', function () { render(0); });
+
+      gridModal.addEventListener('click', function (e) {
+        if (e.target === gridModal) closeGrid();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeGrid();
+          return;
+        }
+        if ((e.key === 'g' || e.key === 'G') && !gridModal.classList.contains('is-open')) {
+          e.preventDefault();
+          openGrid();
+          return;
+        }
+        if (gridModal.classList.contains('is-open')) return;
+
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          render(current + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          render(current - 1);
+        }
+      });
+
+      buildGrid();
+      render(0);
+    })();
+  </script>
+</body>
+</html>
