@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Формула вечного движения · 23 слайда</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root{--bg-paper:#f5f2eb;--bg-linen:#eae4d7;--bg-card:#faf8f4;--bg-card-alt:#dfd7c6;--text-ink:#181715;--text-muted:#56524b;--sage:#4a6355;--sage-2:#2d7a62;--espresso:#2c241e;--chocolate:#2b241e;--sand:#b79c72;--red:#b84a39;--hairline:rgba(44,36,30,.16);--accent-line:rgba(74,99,85,.45);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;background:var(--bg-paper);color:var(--text-ink);font-family:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.sans{font-family:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font-family:inherit}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--bg-linen);z-index:50}
+.progress__bar{height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--sand));transition:width .45s var(--ease)}
+.stage{width:100vw;height:100vh;padding:18px 22px 80px;display:flex;align-items:center;justify-content:center}
+.slide{display:none;width:100%;max-width:1280px;aspect-ratio:16/9;max-height:calc(100vh - 102px);background:var(--bg-card);border:1px solid var(--hairline);border-radius:12px;padding:26px 36px 18px;flex-direction:column;justify-content:space-between;gap:14px;overflow:hidden;overflow:clip;box-shadow:0 18px 50px rgba(44,36,30,.08);position:relative}
+.slide.is-active{display:flex}
+
+/* reveal system */
+.rv{opacity:0}
+.slide.is-active .rv{animation:rise .75s var(--ease) both;animation-delay:calc(var(--d,0) * 90ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1}
+.slide.is-active .draw{animation:draw 1.9s cubic-bezier(.65,0,.35,1) .55s forwards}
+.slide.is-active .draw--late{animation-delay:1.3s;animation-duration:2.4s}
+.slide.is-active .draw--slow{animation-duration:6s;animation-delay:.9s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* header / footer */
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--hairline);padding-bottom:12px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:5px}
+.title{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,2.75vw,40px);font-weight:500;line-height:1.08;color:var(--espresso);letter-spacing:.003em}
+.sub{margin:6px 0 0;font-size:13.5px;color:var(--text-muted)}
+.badge{font-size:12px;font-weight:600;color:var(--espresso);border:1px solid var(--accent-line);background:var(--bg-linen);border-radius:4px;padding:5px 11px;white-space:nowrap}
+.body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:0}
+.foot{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--hairline);padding-top:9px;font-size:11.5px;color:var(--text-muted)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.card{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(44,36,30,.1)}
+.card--accent{border-color:var(--accent-line);background:var(--bg-linen)}
+.card--dark{background:#c7d4cb;border-color:var(--sage)}
+.card h3{margin:0;font-size:17px;font-weight:600;color:var(--espresso);line-height:1.25}
+.card p{margin:0;font-size:13.5px;color:var(--text-muted);line-height:1.55}
+.card--dark p{color:#1f2421}
+.card__icon{width:38px;height:38px;border-radius:10px;background:var(--bg-card);border:1px solid var(--hairline);display:grid;place-items:center}
+.card__icon svg{width:20px;height:20px;fill:none;stroke:var(--sage);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45;color:var(--text-ink)}
+.ticks li{position:relative;padding-left:18px}
+.ticks li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--sage)}
+.ticks--light li{color:#efe9de}
+.ticks--light li::before{background:var(--sand)}
+.btn{appearance:none;border:1px solid var(--hairline);background:var(--bg-card);color:var(--espresso);border-radius:6px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn--primary{background:var(--espresso);color:var(--bg-card);border-color:var(--espresso)}
+
+/* cover */
+.slide--cover{background:var(--chocolate);border:none;color:#f7f4ed;justify-content:center;padding:56px 72px}
+.cover-photo{position:absolute;inset:0;overflow:hidden}
+.cover-photo img{width:100%;height:100%;object-fit:cover;object-position:74% center;opacity:.6;filter:grayscale(45%) contrast(1.05) brightness(.92)}
+.slide--cover.is-active .cover-photo img{animation:panZoom 36s cubic-bezier(.37,0,.63,1) infinite alternate}
+@keyframes panZoom{0%{transform:scale(1.02)}50%{transform:scale(1.07) translate(-1.1%,-.7%)}100%{transform:scale(1.04) translate(.9%,.5%)}}
+.cover-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(104deg,rgba(43,36,30,.93) 18%,rgba(43,36,30,.55) 56%,rgba(74,99,85,.2) 100%),radial-gradient(circle at 82% 28%,rgba(183,156,114,.25),transparent 55%)}
+.cover-photo--final img{object-position:center;opacity:.45}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(247,244,237,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(247,244,237,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,#000 0%,transparent 60%)}
+.cover-inner{position:relative;z-index:2;max-width:1120px;width:100%}
+.cover-kicker{font-size:clamp(11px,.95vw,13px);font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--sand);margin:0 0 22px}
+.cover-title{font-family:"Cormorant Garamond",Georgia,serif;margin:0;font-size:clamp(44px,5.6vw,88px);font-weight:400;line-height:1.0;color:#f6f1e7;text-shadow:0 10px 30px rgba(24,20,16,.35)}
+.cover-title em{font-style:italic;color:#e9dcc3}
+.hero-cycle{margin:30px 0 0;max-width:720px;min-height:84px;display:flex;flex-direction:column;gap:8px;border-left:2px solid var(--sand);padding-left:18px;transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.hero-cycle.is-switching{opacity:0 !important;filter:blur(5px);transform:translateY(-10px)}
+.hero-cycle__title{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(22px,2.2vw,32px);font-weight:500;color:#f3ede2}
+.hero-cycle__desc{font-size:clamp(14px,1.15vw,16.5px);font-weight:300;color:#dbd3c5;line-height:1.55}
+.cover-meta{margin-top:34px;display:flex;gap:10px;font-size:11.5px;color:#bfb4a2;letter-spacing:.04em}
+.slide--final .cover-title{font-size:clamp(38px,4.6vw,70px)}
+.final-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.final-card{background:rgba(250,248,244,.08);border:1px solid rgba(250,248,244,.16);border-radius:12px;padding:16px 18px;backdrop-filter:blur(6px)}
+.final-card .kicker{color:var(--sand)}
+.final-card p{margin:0;font-size:13.5px;line-height:1.55;color:#ece5d8}
+
+/* dark slide */
+.slide--dark{background:var(--chocolate);border-color:var(--chocolate);color:#f3efe8}
+.slide--dark .title{color:#f6f1e7}.slide--dark .sub,.slide--dark .foot{color:#bfb4a2}
+.slide--dark .kicker{color:var(--sand)}.slide--dark .head,.slide--dark .foot{border-color:rgba(250,248,244,.14)}
+.slide--dark .badge{background:transparent;color:#f3efe8;border-color:rgba(250,248,244,.3)}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
+.fact{background:linear-gradient(180deg,rgba(250,248,244,.07),rgba(250,248,244,.02));border:1px solid rgba(250,248,244,.14);border-radius:14px;padding:20px 16px 14px;display:flex;flex-direction:column;gap:10px;min-height:240px;transition:transform .35s var(--ease),border-color .35s}
+.fact:hover{transform:translateY(-4px);border-color:var(--sand)}
+.fact__num{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,3.6vw,54px);line-height:1;color:#e9dcc3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fact__txt{margin:0;font-size:13.5px;line-height:1.5;color:#efe9de;flex:1}
+.fact__src{font-size:10.5px;color:#a99d8a;border-top:1px solid rgba(250,248,244,.12);padding-top:8px;line-height:1.4}
+
+/* why now */
+.now-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:stretch;flex:1}
+.now-hero{background:var(--chocolate);color:#f3efe8;border-radius:14px;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;overflow:hidden}
+.now-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(183,156,114,.35);box-shadow:0 0 0 30px rgba(183,156,114,.06),0 0 0 60px rgba(183,156,114,.04)}
+.now-date{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(44px,4.6vw,68px);line-height:1;color:#e9dcc3}
+.now-law{font-size:16px;line-height:1.4}
+.now-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.stat__num{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(32px,3.2vw,48px);line-height:1;color:var(--sage);font-variant-numeric:tabular-nums}
+.stat__txt{font-size:13px;line-height:1.45;color:var(--text-muted)}
+.stat--light{background:var(--bg-linen)}
+
+/* formula */
+.formula{display:flex;align-items:stretch;justify-content:center;gap:10px;background:var(--chocolate);border-radius:14px;padding:20px 22px}
+.formula__part{flex:1;border:1px solid rgba(250,248,244,.16);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;text-align:center;justify-content:center}
+.formula__k{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,2vw,28px);color:#f3ede2}
+.formula__v{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#bfb4a2}
+.formula__part--hl{border-color:#a8c5b4;background:rgba(168,197,180,.1)}.formula__part--hl .formula__k{color:#a8c5b4}
+.formula__part--res{border-color:var(--sand);background:rgba(183,156,114,.14)}.formula__part--res .formula__k{color:#e9dcc3}
+.formula__op{align-self:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:var(--sand)}
+
+/* curve */
+.curve-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;flex:1 1 auto;min-height:0}
+.curve-panel{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.curve-legend{display:flex;gap:16px;font-size:11.5px;color:var(--text-muted)}
+.curve-legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.curve-svg-wrap{flex:1 1 auto;min-height:120px;background:var(--bg-card);border:1px solid var(--hairline);border-radius:8px;padding:6px;display:flex;align-items:center}
+.curve-svg-wrap svg{width:100%;height:100%;max-height:230px}
+.curve-summary{font-size:12.5px;color:var(--espresso);font-weight:500}
+.slider-box{background:var(--bg-linen);border:1px solid var(--accent-line);border-radius:10px;padding:9px 14px;display:flex;flex-direction:column;gap:6px}
+.slider-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600}
+.presets{display:flex;gap:6px}
+input[type=range]{accent-color:var(--sage);width:100%}
+.age-preset{border:1px solid var(--hairline);background:var(--bg-card);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer}
+.age-preset.is-active{background:var(--sage);color:#faf8f4;border-color:var(--sage)}
+.curve-metrics{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
+.curve-metric{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.curve-metric--dark{background:var(--chocolate);color:#f7f4ed;border-color:var(--chocolate)}
+.curve-metric--dark .kicker{color:#dfd7c6}
+.curve-metric__val{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,2.5vw,36px);font-weight:600;line-height:1}
+.curve-metric__desc{font-size:12px;color:var(--text-muted);line-height:1.4}
+.curve-metric--dark .curve-metric__desc{color:#d6cec0}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;flex:1}
+.pillar{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;transition:transform .35s var(--ease)}
+.pillar:hover{transform:translateY(-4px)}
+.pillar__num{font-family:"Cormorant Garamond",Georgia,serif;font-size:54px;line-height:.9;color:var(--sand)}
+.pillar h3{margin:0;font-size:18px;line-height:1.25;color:var(--espresso)}
+.pillar p{margin:0;font-size:13.5px;line-height:1.55;color:var(--text-muted);flex:1}
+.pillar__who{font-size:12px;font-weight:600;color:var(--sage);border-top:1px solid var(--hairline);padding-top:10px}
+.pillar--accent{background:var(--bg-linen);border-color:var(--accent-line)}
+.pillar--dark{background:var(--chocolate);border-color:var(--chocolate)}
+.pillar--dark h3{color:#f3ede2}.pillar--dark p{color:#d6cec0}.pillar--dark .pillar__who{color:#a8c5b4;border-color:rgba(250,248,244,.14)}
+.pillar-base{display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,var(--sage),#3b5246);color:#f3efe8;border-radius:12px;padding:13px 20px;font-size:14px}
+.pillar-base span{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#d6e2da}
+
+/* equipment */
+.eq{display:grid;grid-template-columns:1.12fr 1fr;gap:20px;flex:1;min-height:0}
+.eq-visual{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:0;overflow:hidden}
+.eq-svg{width:100%;height:100%;max-height:100%;display:block}
+.eq-svg--strip{height:auto;flex:0 0 auto}
+.eq-photo{flex:1 1 auto;min-height:0;border-radius:10px;overflow:hidden}
+.eq-photo img{width:100%;height:100%;object-fit:cover;object-position:70% 35%;display:block}
+.slide.is-active .eq-photo img{animation:panZoom 30s ease-in-out infinite alternate}
+.eq-info{display:flex;flex-direction:column;gap:12px;justify-content:center;min-height:0}
+.eq-block p{margin:0;font-size:13.5px;line-height:1.55;color:var(--text-muted)}
+.eq-fact{display:flex;align-items:center;gap:16px;background:var(--chocolate);color:#f3efe8;border-radius:12px;padding:13px 18px}
+.eq-fact__num{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,3vw,44px);line-height:1;color:#e9dcc3;white-space:nowrap}
+.eq-fact__txt{font-size:12.5px;line-height:1.45;color:#e7e0d3}
+.eq-fact__src{font-size:10.5px;color:#a99d8a;margin-top:3px}
+.vendors{display:flex;flex-direction:column;gap:6px}
+.vendors .kicker{margin:0}
+.vchip{display:inline-block;margin:0 6px 6px 0;padding:5px 11px;border-radius:999px;border:1px solid var(--accent-line);background:var(--bg-paper);font-size:12px;font-weight:600;color:var(--espresso)}
+.axis{stroke:rgba(44,36,30,.25);stroke-width:1}
+.lbl{font-family:Inter,sans-serif;font-size:11px;fill:#56524b}
+.lbl--b{font-weight:700;fill:#2c241e}
+.cam rect{fill:#2c241e}.cam circle{fill:#b79c72}
+.slide.is-active .cam circle{animation:blink 1.6s ease-in-out infinite;animation-delay:calc(var(--d,0)*.4s)}
+@keyframes blink{50%{fill:#e0a93b}}
+.slide.is-active .markers circle{animation:mpulse 2s ease-in-out infinite;animation-delay:calc(var(--d,0)*.18s);transform-box:fill-box;transform-origin:center}
+@keyframes mpulse{50%{transform:scale(1.6);fill:#b79c72}}
+.slide.is-active .heat circle{animation:heat 2.8s ease-in-out infinite;animation-delay:calc(var(--d,0)*.35s)}
+.heat circle{opacity:.25}
+@keyframes heat{0%,100%{opacity:.25}35%{opacity:1}70%{opacity:.35}}
+.runner{offset-distance:0%}
+.slide.is-active .runner{animation:run 5s ease-in-out 1s infinite}
+@keyframes run{0%{offset-distance:0%}90%,100%{offset-distance:100%}}
+.slide.is-active .beam{animation:scan 3.4s ease-in-out infinite}
+@keyframes scan{0%{transform:translateY(0)}50%{transform:translateY(280px)}100%{transform:translateY(0)}}
+.pod__base{fill:#3b332b;stroke:rgba(250,248,244,.18)}
+.pod__light{fill:#4a4037}
+.slide.is-active .pod__light{animation:podlight 4.2s steps(1) infinite;animation-delay:calc(var(--d,0)*.6s)}
+@keyframes podlight{0%{fill:#7fe0b0;filter:drop-shadow(0 0 8px #7fe0b0)}14%{fill:#4a4037;filter:none}100%{fill:#4a4037}}
+.slide.is-active .pod:nth-child(odd) .pod__light{animation-name:podlight2}
+@keyframes podlight2{0%{fill:#f0b54a;filter:drop-shadow(0 0 8px #f0b54a)}14%{fill:#4a4037;filter:none}100%{fill:#4a4037}}
+
+/* orthotics */
+.osteps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.osteps__line{position:absolute;left:8%;right:8%;top:28px;height:2px;background:var(--bg-card-alt);overflow:hidden}
+.osteps__line::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sage),var(--sand));transform-origin:left;transform:scaleX(0)}
+.slide.is-active .osteps__line::after{animation:grow 1.8s var(--ease) .4s forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+.ostep{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ostep__icon{width:56px;height:56px;border-radius:50%;background:var(--bg-card);border:2px solid var(--sage);display:grid;place-items:center;z-index:1}
+.ostep__icon svg{width:24px;height:24px;fill:none;stroke:var(--espresso);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ostep__n{font-size:10.5px;font-weight:700;color:var(--sand);letter-spacing:.12em;margin-top:4px}
+.ostep h4{margin:0;font-size:15px;color:var(--espresso)}
+.ostep p{margin:0;font-size:12.5px;color:var(--text-muted);line-height:1.4}
+
+/* padel */
+.padel{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;flex:1}
+.padel-stats{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
+.padel-offer{background:var(--chocolate);color:#f3efe8;border-radius:14px;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;overflow:hidden}
+.padel-offer::before{content:"";position:absolute;right:-30px;bottom:-40px;width:240px;height:160px;border:2px solid rgba(183,156,114,.25);border-radius:6px;transform:perspective(400px) rotateX(55deg)}
+.padel-offer .kicker{color:var(--sand)}
+.padel-offer h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;font-weight:500;color:#f6f1e7}
+.padel-offer p{margin:0;font-size:14px;line-height:1.6;color:#d6cec0}
+.battery{display:flex;flex-wrap:wrap;gap:8px}
+.battery span{padding:8px 13px;border-radius:999px;border:1px solid rgba(168,197,180,.5);color:#dbe7df;font-size:12.5px;font-weight:600}
+
+/* journey */
+.journey{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:12px}
+.journey__line{position:absolute;left:12px;right:12px;top:20px;height:2px;background:var(--bg-card-alt)}
+.journey__line i{position:absolute;inset:0;background:linear-gradient(90deg,var(--sage),var(--sand));transform-origin:left;transform:scaleX(0)}
+.slide.is-active .journey__line i{animation:grow 2s var(--ease) .4s forwards}
+.jstep{position:relative;padding-top:22px}
+.jstep__dot{position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg-card);border:3px solid var(--sage)}
+.jstep__when{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sand)}
+.jstep h4{margin:4px 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:500;color:var(--espresso)}
+.jstep p{margin:0;font-size:13.5px;line-height:1.5;color:var(--text-muted)}
+.logic-gap{background:#22201d;color:#f3efe8;border-radius:12px;padding:15px 22px;display:flex;align-items:center;gap:18px;font-size:14px;line-height:1.5}
+.logic-gap strong{color:var(--sand);text-transform:uppercase;font-size:11px;letter-spacing:.12em;white-space:nowrap}
+
+/* clinics */
+.clinic{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.clinic:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(44,36,30,.12)}
+.clinic--accent{background:var(--bg-linen);border-color:var(--accent-line)}
+.clinic__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mono{width:44px;height:44px;border-radius:12px;background:var(--chocolate);color:#e9dcc3;display:grid;place-items:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;font-weight:600;letter-spacing:.04em}
+.clinic__tag{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage)}
+.clinic h3{margin:4px 0 0;font-size:18px;line-height:1.25;color:var(--espresso)}
+.clinic__place{font-size:12.5px;color:var(--text-muted);margin-bottom:4px}
+.clinic .ticks{flex:1;font-size:13px}
+.clinic__link{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--sage);text-decoration:none;border-bottom:1px solid var(--accent-line)}
+.lw{flex:1}
+.insight{display:flex;gap:16px;align-items:center;background:var(--bg-linen);border:1px solid var(--accent-line);border-left:4px solid var(--sand);border-radius:10px;padding:13px 18px;font-size:14px;line-height:1.5;color:var(--espresso)}
+.insight__k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);white-space:nowrap}
+.dxb{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;flex:1}
+.dxb-card{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:transform .3s var(--ease)}
+.dxb-card:hover{transform:translateY(-3px)}
+.dxb-card h3{margin:0;font-size:16px;color:var(--espresso);line-height:1.25}
+.dxb-card p{margin:0;font-size:13px;line-height:1.5;color:var(--text-muted)}
+.dxb-card--hl{grid-row:span 2;background:var(--bg-linen);border-color:var(--accent-line);gap:10px}
+.dxb-card--hl h3{font-size:19px}
+.dxb-card--hl .ticks{flex:1}
+
+/* positioning */
+.pos-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;flex:1;min-height:0}
+.pos{display:grid;grid-template-columns:22px 1fr;grid-template-rows:1fr 22px;gap:6px;min-height:0}
+.pos__axis{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.pos__axis--y{writing-mode:vertical-rl;transform:rotate(180deg);flex-direction:row-reverse}
+.pos__axis--x{grid-column:2}
+.pos__grid{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:1px solid var(--hairline);border-radius:12px;overflow:hidden;background:var(--bg-paper)}
+.pos__q{padding:16px;font-size:14px;font-weight:600;color:var(--espresso);border-right:1px dashed var(--hairline);border-bottom:1px dashed var(--hairline)}
+.pos__q small{font-weight:400;color:var(--text-muted);font-size:12px}
+.pos__q--us{background:linear-gradient(135deg,rgba(74,99,85,.16),rgba(183,156,114,.18))}
+.pos__q--us strong{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600;color:var(--sage)}
+.pos__dot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 4px rgba(183,156,114,.25)}
+.pos__dot--a{left:22%;top:38%}.pos__dot--b{left:20%;top:82%}.pos__dot--c{left:70%;top:80%}
+.pos__dot--us{left:78%;top:30%;width:20px;height:20px;background:var(--sage);box-shadow:0 0 0 6px rgba(74,99,85,.25)}
+.slide.is-active .pos__dot--us{animation:usPulse 2.2s ease-in-out infinite}
+@keyframes usPulse{50%{box-shadow:0 0 0 14px rgba(74,99,85,.08)}}
+.pos-side{display:flex;flex-direction:column;gap:12px;justify-content:center}
+
+/* video */
+.vendor-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.vendor-tab{border:1px solid var(--accent-line);background:var(--bg-paper);color:var(--espresso);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer}
+.vendor-tab.is-active{background:var(--sage);color:#faf8f4;border-color:var(--sage)}
+.vendor-stage{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;align-items:stretch}
+.media-frame{width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--hairline);background:var(--chocolate)}
+.media-frame iframe{width:100%;height:100%;border:0}
+.vendor-meta{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-size:13px}
+.vendor-meta h3{margin:4px 0 6px;font-size:16px}
+.vendor-meta p{margin:0;color:var(--text-muted);line-height:1.45}
+
+/* launch */
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;flex:1}
+.phase{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;position:relative}
+.phase:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--sand);color:#fff;display:grid;place-items:center;font-size:13px;z-index:1}
+.phase__n{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
+.phase h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:500;color:var(--espresso)}
+.reg{background:var(--bg-linen);border:1px solid var(--hairline);border-radius:12px;padding:14px 18px}
+.reg p{margin:0;font-size:13.5px;line-height:1.55;color:var(--text-muted)}
+.reg--accent{background:#c7d4cb;border-color:var(--sage)}.reg--accent p{color:#1f2421}
+
+.body--fill>:last-child{flex:1;min-height:0}
+.body--fill .grid-3 .card{justify-content:center;padding:22px 24px}
+.body--fill .card h3{font-size:19px}.body--fill .card p{font-size:14.5px}
+.body--fill .formula{padding:26px 24px}
+.facts .fact{justify-content:space-between;padding:24px 18px 16px}
+.body--fill .fact__num{font-size:clamp(40px,4.2vw,64px)}
+.body--fill .fact__txt{font-size:14.5px}
+.pillar__eq{display:flex;flex-wrap:wrap;gap:6px}
+.pillar__eq span{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--accent-line);color:var(--espresso);background:var(--bg-card)}
+.pillar--dark .pillar__eq span{background:transparent;color:#dbe7df;border-color:rgba(168,197,180,.45)}
+.pillar p{font-size:14px}
+.eq{grid-template-rows:minmax(0,1fr)}
+.phases{flex:0 0 auto}.phase{min-height:190px}
+.report{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.report__head{display:flex;justify-content:space-between;align-items:baseline}.report__head .kicker{margin:0}
+.report__note{font-size:11px;color:var(--text-muted);font-style:italic}
+.report__rows{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.rrow{display:grid;grid-template-columns:150px 1fr 74px;align-items:center;gap:12px;font-size:13px}
+.rrow b{text-align:right;color:var(--sage);font-variant-numeric:tabular-nums}
+.rbar{display:flex;flex-direction:column;gap:3px}
+.rbar i{display:block;height:7px;border-radius:4px;width:0}
+.rbar__a{background:var(--bg-card-alt)}.rbar__b{background:var(--sage)}
+.slide.is-active .rbar i{animation:bar 1.2s var(--ease) forwards;animation-delay:.9s}
+.slide.is-active .rbar__b{animation-delay:1.5s !important}
+@keyframes bar{to{width:var(--w)}}
+.report__legend{display:flex;gap:16px;font-size:11.5px;color:var(--text-muted)}
+.report__legend i{display:inline-block;width:14px;height:7px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.lg-a{background:var(--bg-card-alt)}.lg-b{background:var(--sage)}
+
+/* dock & modal */
+.dock{position:fixed;left:0;right:0;bottom:0;height:64px;background:var(--bg-linen);border-top:1px solid var(--hairline);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:40}
+.nav-group{display:flex;align-items:center;gap:10px}
+.counter{min-width:76px;text-align:center;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.slide-name{font-size:12.5px;color:var(--text-muted);max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal{display:none;position:fixed;inset:0;background:rgba(43,36,30,.94);z-index:60;padding:28px;overflow-y:auto}
+.modal.is-open{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}}
+.modal__inner{max-width:1240px;margin:0 auto}
+.modal__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:var(--bg-card)}
+.modal__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tile{text-align:left;background:var(--bg-card);border:1px solid var(--hairline);border-radius:8px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;color:var(--espresso);font-size:13.5px;transition:transform .2s}
+.tile:hover{transform:translateY(-2px)}
+.tile.is-current{border-color:var(--sage);border-width:2px}
+.tile small{color:var(--sage);font-weight:700}
+
+/* lab map */
+.slide--lab{padding:0;border:none;background:var(--chocolate);gap:0}
+.lab-stage{position:absolute;inset:0;overflow:hidden;overflow:clip;container-type:size;display:flex;align-items:center;justify-content:center}
+.lab-frame{position:relative;width:min(100cqw,calc(100cqh * 1.7769));aspect-ratio:1672/941}
+.lab-frame__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 45%}
+.slide--lab.is-active .lab-frame__img{animation:labReveal 1.5s var(--ease) both}
+@keyframes labReveal{from{transform:scale(1.07);filter:blur(6px) saturate(.7);opacity:.6}to{transform:scale(1);filter:none;opacity:1}}
+.lab-dim{position:absolute;inset:0;background:rgba(24,20,16,.34);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.lab-frame.has-open .lab-dim{opacity:1}
+.lab-head{position:absolute;top:0;left:0;right:0;z-index:6;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 30px 48px;background:linear-gradient(180deg,rgba(250,248,244,.95) 0%,rgba(250,248,244,.78) 55%,rgba(250,248,244,0) 100%)}
+.slide--lab.is-active .lab-head>*{animation:rise .8s var(--ease) .3s both}
+.lab-foot{position:absolute;left:22px;bottom:18px;z-index:6;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.slide--lab.is-active .lab-foot{animation:rise .7s var(--ease) 1.8s both}
+.lab-progress{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(250,248,244,.94);border:1px solid var(--hairline);font-size:12.5px;font-weight:600;color:var(--espresso);box-shadow:0 6px 18px rgba(24,20,16,.14)}
+.lab-dots{display:flex;gap:4px}
+.lab-dots i{width:7px;height:7px;border-radius:50%;background:var(--bg-card-alt);transition:background .3s,transform .3s}
+.lab-dots i.is-on{background:var(--sage);transform:scale(1.15)}
+.lab-tour{appearance:none;border:1px solid var(--espresso);background:var(--espresso);color:#faf8f4;border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(24,20,16,.2);transition:transform .2s}
+.lab-tour:hover{transform:translateY(-1px)}
+.lab-tour--ghost{background:rgba(250,248,244,.94);color:var(--espresso);border-color:var(--hairline)}
+.lab-tour:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hotspot{position:absolute;left:var(--x);top:var(--y);z-index:4;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;border:none;background:transparent;cursor:pointer;opacity:0}
+.slide--lab.is-active .hotspot{animation:hotspotIn .6s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(1s + var(--i) * .09s)}
+@keyframes hotspotIn{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.hotspot::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(250,248,244,.95);animation:hotspotPulse 2.6s ease-out infinite;animation-delay:calc(var(--i) * .28s);pointer-events:none}
+@keyframes hotspotPulse{0%{transform:scale(1);opacity:.85}80%,100%{transform:scale(2.3);opacity:0}}
+.hotspot__core{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:rgba(250,248,244,.97);color:var(--espresso);box-shadow:0 6px 18px rgba(24,20,16,.32),0 0 0 1px rgba(44,36,30,.12);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
+.hotspot__core svg{width:16px;height:16px}
+.hotspot:hover .hotspot__core,.hotspot:focus-visible .hotspot__core{transform:scale(1.14)}
+.hotspot:focus-visible{outline:none}
+.hotspot:focus-visible .hotspot__core{box-shadow:0 0 0 3px var(--sand),0 6px 18px rgba(24,20,16,.32)}
+.hotspot.is-visited .hotspot__core{background:var(--sage);color:#faf8f4}
+.hotspot.is-open .hotspot__core{background:var(--espresso);color:#faf8f4;transform:rotate(45deg) scale(1.1)}
+.hotspot.is-open::before{animation:none;opacity:0}
+.hotspot__label{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);white-space:nowrap;pointer-events:none;opacity:0;padding:5px 10px;border-radius:6px;background:rgba(43,36,30,.92);color:#f7f4ed;font-size:11.5px;font-weight:600;transition:opacity .2s,transform .2s}
+.hotspot:hover .hotspot__label,.hotspot:focus-visible .hotspot__label{opacity:1;transform:translate(-50%,0)}
+.hotspot--edge-r .hotspot__label{left:auto;right:-6px;transform:translate(0,4px)}
+.hotspot--edge-l .hotspot__label{left:-6px;transform:translate(0,4px)}
+.hotspot--edge-r:hover .hotspot__label,.hotspot--edge-l:hover .hotspot__label{transform:none}
+.hotspot.is-open .hotspot__label{opacity:0}
+.lab-pop{position:absolute;z-index:8;width:370px;max-width:calc(100% - 24px);background:var(--bg-card);color:var(--text-ink);border:1px solid var(--hairline);border-radius:14px;padding:18px 20px 16px;box-shadow:0 24px 60px rgba(24,20,16,.32);opacity:0;visibility:hidden;transform:translateY(8px) scale(.97);transition:opacity .28s ease,transform .35s var(--ease),visibility 0s linear .35s}
+.lab-pop.is-open{opacity:1;visibility:visible;transform:none;transition:opacity .28s ease,transform .35s var(--ease),visibility 0s}
+.lab-pop__close{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;border:1px solid var(--hairline);background:var(--bg-paper);color:var(--espresso);font-size:16px;line-height:1;cursor:pointer}
+.lab-pop__tag{display:inline-flex;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
+.lab-pop__num{color:var(--sand)}
+.lab-pop h3{margin:6px 34px 8px 0;font-size:19px;font-weight:600;line-height:1.2;color:var(--espresso)}
+.lab-pop p{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:var(--text-muted)}
+.lab-pop__spec{font-size:12px;font-weight:600;color:var(--espresso);padding:7px 10px;border-radius:8px;background:var(--bg-linen);border:1px solid var(--accent-line);margin-bottom:10px}
+.lab-pop__metrics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.lab-pop__metrics span{font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:999px;background:var(--bg-paper);border:1px solid var(--hairline);color:var(--espresso)}
+.lab-pop__actions{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--hairline);padding-top:12px}
+.lab-pop__actions .btn{padding:7px 12px;font-size:12px;white-space:nowrap}
+.lab-pop__nav{display:flex;gap:6px}
+.lab-pop__body>*{animation:rise .4s var(--ease) both}
+.lab-pop__body>*:nth-child(2){animation-delay:.04s}.lab-pop__body>*:nth-child(3){animation-delay:.08s}.lab-pop__body>*:nth-child(4){animation-delay:.12s}.lab-pop__body>*:nth-child(5){animation-delay:.16s}
+
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important}}
+@media (max-width:860px){
+  html,body{overflow:auto}
+  .stage{height:auto;min-height:100vh;align-items:flex-start}
+  .slide{aspect-ratio:auto;max-height:none;overflow:visible}
+  .slide--cover{padding:40px 26px;min-height:480px}
+  .report__rows,.grid-2,.grid-3,.facts,.now-grid,.now-stats,.curve-layout,.pillars,.eq,.osteps,.padel,.journey,.dxb,.pos-wrap,.phases,.vendor-stage,.final-grid{grid-template-columns:1fr}
+  .dxb-card--hl{grid-row:auto}.formula{flex-wrap:wrap}.slide-name{display:none}
+  .slide--lab{aspect-ratio:16/9;min-height:0}
+  .lab-head .sub,.lab-head .badge{display:none}
+  #fsBtn{display:none}.dock{padding:0 12px}.dock .btn{padding:8px 10px}
+  .lab-pop{position:fixed;left:12px !important;right:12px;top:auto !important;bottom:76px;width:auto;max-width:none}
+}
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(44,36,30,.06)"/></pattern></defs></svg>
+  <div class="progress"><div id="bar" class="progress__bar"></div></div>
+  <main class="stage" aria-live="polite">
+    <!-- 01 -->
+    <section class="slide slide--cover" data-title="Формула вечного движения">
+      <div class="cover-photo" aria-hidden="true"><img src="bg.jpeg" alt="" /></div>
+      <div class="cover-grid" aria-hidden="true"></div>
+      <div class="cover-inner">
+        <div class="cover-kicker sans rv" style="--d:0">Дубай · Healthspan · Human Performance &amp; Biomechanics</div>
+        <h1 class="cover-title rv" style="--d:1">Формула<br/><em>вечного движения</em></h1>
+        <div id="heroCycle" class="hero-cycle sans rv" style="--d:3" aria-live="polite">
+          <div id="heroCycleTitle" class="hero-cycle__title">Измеряем, как тело двигается</div>
+          <div id="heroCycleDesc" class="hero-cycle__desc">Сила, скорость, опора и выносливость в цифрах, а не на глаз.</div>
+        </div>
+        <div class="cover-meta sans rv" style="--d:5">
+          <span>23 слайда</span><span>·</span><span>← → листать</span><span>·</span><span>G сетка</span><span>·</span><span>F полный экран</span>
+        </div>
+      </div>
+
+    </section>
+    <!-- 02 -->
+    <section class="slide " data-title="Почему сейчас: Дубай запускает регулятор долголетия">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">02 · Почему сейчас</div>
+          <h2 class="title rv" style="--d:1">Дубай делает долголетие отдельной отраслью</h2>
+          <p class="sub sans rv" style="--d:2">В июне 2026 года появился первый в мире профильный регулятор сектора</p>
+        </div>
+        <span class="badge sans">02 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="now-grid">
+          <div class="now-hero rv" style="--d:2">
+            <div class="now-date"><span data-count="10">10</span>.06.2026</div>
+            <div class="now-law">Закон № 17 о создании <strong>Dubai Longevity Authority</strong></div>
+            <ul class="ticks ticks--light">
+              <li>Президент DLA — наследный принц Дубая шейх Хамдан</li>
+              <li>27.09.2026 утверждены стратегия и операционный бюджет</li>
+              <li>Без авторизации DLA longevity-деятельность в Дубае невозможна, включая фризоны и DIFC</li>
+            </ul>
+          </div>
+          <div class="now-stats">
+            <div class="stat rv" style="--d:3"><div class="stat__num"><span data-count="31">0</span>%</div><div class="stat__txt">целевой ежегодный рост сектора по стратегии</div></div>
+            <div class="stat rv" style="--d:4"><div class="stat__num">&gt;<span data-count="35">0</span> млрд</div><div class="stat__txt">дирхамов экономической активности за 10 лет</div></div>
+            <div class="stat rv" style="--d:5"><div class="stat__num">$<span data-count="40.8" data-dec="1">0</span> млрд</div><div class="stat__txt">wellness-экономика ОАЭ в 2024 году</div></div>
+            <div class="stat rv" style="--d:6"><div class="stat__num">≈<span data-count="1000">0</span></div><div class="stat__txt">падел-кортов в ОАЭ — около 30% всех кортов Азии</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot sans"><span>Источники: Dubai Media Office, Al Tamimi, Khaleej Times (11.2026), WAM</span><span>Рынок получает правила — выигрывает тот, кто придёт с измеримым продуктом</span></div>
+
+    </section>
+    <!-- 03 -->
+    <section class="slide " data-title="Формула: топливо + шасси + калибровка">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">03 · Концепция</div>
+          <h2 class="title rv" style="--d:1">Longevity — это не только анализы</h2>
+          <p class="sub sans rv" style="--d:2">Большинство клиник работают с «топливом». Мы добавляем «шасси» и замыкаем контур</p>
+        </div>
+        <span class="badge sans">03 / 23</span>
+      </div>
+      <div class="body sans body--fill">
+        <div class="formula rv" style="--d:2">
+          <div class="formula__part"><span class="formula__k">Биохимия</span><span class="formula__v">ресурс</span></div>
+          <span class="formula__op">+</span>
+          <div class="formula__part formula__part--hl"><span class="formula__k">Биомеханика</span><span class="formula__v">движение</span></div>
+          <span class="formula__op">+</span>
+          <div class="formula__part"><span class="formula__k">Калибровка</span><span class="formula__v">повторный замер</span></div>
+          <span class="formula__op">=</span>
+          <div class="formula__part formula__part--res"><span class="formula__k">Healthspan</span><span class="formula__v">годы активной жизни</span></div>
+        </div>
+        <div class="grid-3">
+          <article class="card rv" style="--d:3">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/></svg></div>
+            <div class="kicker">Топливная система</div>
+            <h3>Кровь, гормоны, сон</h3>
+            <p>Анализы, капельницы и пептиды — то, на чём сегодня строится большинство longevity-клиник.</p>
+          </article>
+          <article class="card card--accent rv" style="--d:4">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6m0 0-3 7m3-7 3 7M7 10l5-2 5 2"/></svg></div>
+            <div class="kicker">Шасси</div>
+            <h3>Опора, сила, реакция</h3>
+            <p>Как тело держит нагрузку, равновесие и скорость в 40, 60 и 80 лет. Это измеряют силовые платформы, датчики давления и газоанализ.</p>
+          </article>
+          <article class="card card--dark rv" style="--d:5">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg></div>
+            <div class="kicker">Контур</div>
+            <h3>Измерить → изменить → проверить</h3>
+            <p>Возраст не остановить, но траекторию можно менять. Повторный замер каждые 3–6 месяцев показывает, работает ли программа.</p>
+          </article>
+        </div>
+      </div>
+      <div class="foot sans"><span>Синергия слоёв</span><span>Дополняем медицинский центр, а не конкурируем с ним</span></div>
+
+    </section>
+    <!-- 04 -->
+    <section class="slide slide--dark" data-title="Пять цифр, которые меняют взгляд на долголетие">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">04 · Доказательная база</div>
+          <h2 class="title rv" style="--d:1">Пять цифр, которые меняют взгляд на долголетие</h2>
+          <p class="sub sans rv" style="--d:2">Движение предсказывает продолжительность жизни не хуже анализов — и его можно тренировать</p>
+        </div>
+        <span class="badge sans">04 / 23</span>
+      </div>
+      <div class="body sans body--fill"><div class="facts"><article class="fact rv" style="--d:2">
+            <div class="fact__num">−<span data-count="12">0</span>%</div>
+            <p class="fact__txt">риска смерти на каждые +0,1 м/с скорости ходьбы</p>
+            <div class="fact__src">Studenski et al., JAMA 2011 · 34 485 человек 65+</div>
+          </article><article class="fact rv" style="--d:3">
+            <div class="fact__num">+<span data-count="16">0</span>%</div>
+            <p class="fact__txt">риска смерти на каждые −5 кг силы хвата. Предсказывает лучше, чем систолическое давление</p>
+            <div class="fact__src">PURE, The Lancet 2015 · 139 691 человек, 17 стран</div>
+          </article><article class="fact rv" style="--d:4">
+            <div class="fact__num">×<span data-count="5">0</span></div>
+            <p class="fact__txt">выше смертность при низкой кардиореспираторной форме против элитной. Верхнего предела пользы не найдено</p>
+            <div class="fact__src">Mandsager et al., JAMA Netw Open 2018 · 122 007 пациентов</div>
+          </article><article class="fact rv" style="--d:5">
+            <div class="fact__num"><span data-count="3">0</span>–<span data-count="4">0</span>%</div>
+            <p class="fact__txt">в год теряет мышечная мощность после 40 лет. Сила — лишь 1–2% в год</p>
+            <div class="fact__src">Обзор в Eur J Appl Physiol 2014 (Macaluso &amp; De Vito, Kostka)</div>
+          </article><article class="fact rv" style="--d:6">
+            <div class="fact__num"><span data-count="684000" data-fmt="space">0</span></div>
+            <p class="fact__txt">смертей от падений в мире ежегодно. Ещё 37,3 млн падений требуют медпомощи</p>
+            <div class="fact__src">ВОЗ, информационный бюллетень «Falls»</div>
+          </article></div></div>
+      <div class="foot sans"><span>Все цифры — из рецензируемых исследований и данных ВОЗ</span><span>Каждую из этих метрик измеряет оборудование лаборатории</span></div>
+
+    </section>
+    <!-- 05 -->
+    <section class="slide " data-title="Скорость уходит раньше силы">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">05 · Иллюстративная модель</div>
+          <h2 class="title rv" style="--d:1">Скорость уходит раньше силы</h2>
+          <p class="sub sans rv" style="--d:2">Подвигай ползунок возраста: разрыв между силой и скоростью растёт с каждым десятилетием</p>
+        </div>
+        <span class="badge sans" id="curveAgeBadge">Возраст: 45 лет</span>
+      </div>
+      <div class="body sans">
+        <div class="curve-layout">
+          <div class="curve-panel rv" style="--d:2">
+            <div class="curve-legend"><span><i style="background:#c88a2b"></i>Сила</span><span><i style="background:#b84a39"></i>Скорость без тренировок</span><span><i style="background:#2d7a62"></i>С протоколом</span></div>
+            <div class="curve-svg-wrap">
+              <svg viewBox="0 0 650 225" role="img" aria-label="Кривая возраста и реакции">
+                <line x1="48" y1="28" x2="48" y2="196" stroke="rgba(44,36,30,0.22)" />
+                <line x1="48" y1="196" x2="616" y2="196" stroke="rgba(44,36,30,0.22)" />
+                <g class="curve-ticks" font-size="10" fill="#56524b" font-family="Inter, sans-serif"></g>
+                <path id="areaProtocol" fill="rgba(45,122,98,0.14)" />
+                <path id="pathStrength" fill="none" stroke="#c88a2b" stroke-width="2.6" stroke-dasharray="6 4" />
+                <path id="pathBaseline" fill="none" stroke="#b84a39" stroke-width="2.8" />
+                <path id="pathProtocol" fill="none" stroke="#2d7a62" stroke-width="3.2" />
+                <line id="markerLine" x1="237" y1="28" x2="237" y2="196" stroke="#2b241e" stroke-width="1.5" stroke-dasharray="4 4" />
+                <circle id="dotBaseline" cx="237" cy="100" r="5.5" fill="#b84a39" stroke="#faf8f4" stroke-width="2" />
+                <circle id="dotProtocol" cx="237" cy="80" r="6" fill="#2d7a62" stroke="#faf8f4" stroke-width="2" />
+              </svg>
+            </div>
+            <div id="curvePlainSummary" class="curve-summary"></div>
+            <div class="slider-box">
+              <div class="slider-row">
+                <span>Возраст: <strong id="ageSliderValue">45 лет</strong></span>
+                <div class="presets">
+                  <button type="button" class="age-preset" data-age="32">32</button>
+                  <button type="button" class="age-preset is-active" data-age="45">45</button>
+                  <button type="button" class="age-preset" data-age="60">60</button>
+                  <button type="button" class="age-preset" data-age="75">75</button>
+                </div>
+              </div>
+              <input id="ageSlider" type="range" min="25" max="85" step="1" value="45" />
+            </div>
+          </div>
+          <div class="curve-metrics">
+            <div class="curve-metric rv" style="--d:3"><div class="kicker">Скорость без тренировок</div><div class="curve-metric__val" id="metricBaseline">74%</div><div id="descBaseline" class="curve-metric__desc"></div></div>
+            <div class="curve-metric rv" style="--d:4"><div class="kicker">Время включения мышц</div><div class="curve-metric__val" id="metricLatency">165 мс</div><div id="descLatency" class="curve-metric__desc"></div></div>
+            <div class="curve-metric curve-metric--dark rv" style="--d:5"><div class="kicker">Эффект курса 8–12 недель</div><div class="curve-metric__val" id="metricGain">+8 п.п.</div><div class="curve-metric__desc">1–2 целевых курса в год, 2–3 раза в неделю, затем поддержка и калибровка каждые 3–6 мес.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot sans"><span>Схема построена на типичных темпах: сила −1–2%/год, мощность −3–4%/год после 40</span><span>Значения иллюстративные, не диагноз</span></div>
+
+    </section>
+    <!-- 06 -->
+    <section class="slide " data-title="Платформа: три направления">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">06 · Модель</div>
+          <h2 class="title rv" style="--d:1">Одна платформа — три направления</h2>
+          <p class="sub sans rv" style="--d:2">Запускаются поэтапно, работают на общих данных и общем оборудовании</p>
+        </div>
+        <span class="badge sans">06 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="pillars">
+          <article class="pillar rv" style="--d:2">
+            <div class="pillar__num">01</div>
+            <h3>Sports Diagnostics &amp; Human Performance</h3>
+            <p>Силовые платформы, реактивные сенсорные корты, спироэргометрия. Профиль мощности, реакции и выносливости.</p>
+            <div class="pillar__eq"><span>Силовые платформы</span><span>Сенсорный корт</span><span>CPET</span></div><div class="pillar__who">Для кого: спортивные клубы, падел, амбициозные любители 30–55</div>
+          </article>
+          <article class="pillar pillar--accent rv" style="--d:3">
+            <div class="pillar__num">02</div>
+            <h3>Biomechanics &amp; Custom Orthotics</h3>
+            <p>Педобарография, 3D-скан стопы, анализ походки и собственное производство индивидуальных стелек.</p>
+            <div class="pillar__eq"><span>Педобарография</span><span>3D-скан стопы</span><span>Производство</span></div><div class="pillar__who">Для кого: бегуны, люди с болью в стопе, колене и спине, ежедневная носка</div>
+          </article>
+          <article class="pillar pillar--dark rv" style="--d:4">
+            <div class="pillar__num">03</div>
+            <h3>Clinical Integration &amp; Longevity</h3>
+            <p>Маршруты с врачами многопрофильного центра: базовый замер, программа, повторная калибровка каждые 3–6 месяцев.</p>
+            <div class="pillar__eq"><span>Паспорт движения</span><span>Стабилометрия</span><span>Топография</span></div><div class="pillar__who">Для кого: пациенты центра 40+, программы healthspan и восстановления</div>
+          </article>
+        </div>
+        <div class="pillar-base rv" style="--d:5"><span>Общий фундамент</span><strong>Единый паспорт движения · одна лаборатория · сквозные данные клиента</strong></div>
+      </div>
+      <div class="foot sans"><span>Human Performance &amp; Biomechanics</span><span>Новая вертикаль в экосистеме медицинского центра</span></div>
+
+    </section>
+    <!-- 07 -->
+    <section class="slide slide--lab" data-title="Карта лаборатории">
+      <div class="lab-stage">
+        <div class="lab-frame" id="labFrame">
+          <img class="lab-frame__img" src="lab.jpg" alt="Биомеханическая лаборатория: камеры захвата движения, дорожка силовых платформ, ЭМГ, спироэргометрия, стабилометрия" />
+          <div class="lab-dim"></div>
+          <div id="labSpots"></div>
+          <div class="lab-pop sans" id="labPop" role="dialog" aria-live="polite">
+            <button type="button" class="lab-pop__close" id="labPopClose" aria-label="Закрыть">×</button>
+            <div class="lab-pop__body" id="labPopBody"></div>
+          </div>
+        </div>
+      </div>
+      <div class="lab-head">
+        <div>
+          <div class="kicker sans">07 · Лаборатория</div>
+          <h2 class="title">Карта биомеханической лаборатории</h2>
+          <p class="sub sans">Нажми «+», чтобы узнать, что измеряет каждый комплекс</p>
+        </div>
+        <span class="badge sans">07 / 23</span>
+      </div>
+      <div class="lab-foot sans">
+        <div class="lab-progress"><span id="labCount">Изучено 0 / 9</span><span class="lab-dots" id="labDots"></span></div>
+        <button type="button" class="lab-tour lab-tour--ghost" id="labPrev" disabled>← Предыдущий</button>
+        <button type="button" class="lab-tour" id="labTour">Начать обзор →</button>
+      </div>
+
+    </section>
+    <!-- 08 -->
+    <section class="slide " data-title="Захват движения и силовые платформы">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">08 · Оборудование</div>
+          <h2 class="title rv" style="--d:1">Захват движения и силовые платформы</h2>
+          <p class="sub sans rv" style="--d:2">Как человек идёт, бежит и приземляется — в 3D и в ньютонах</p>
+        </div>
+        <span class="badge sans">08 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="eq">
+          <div class="eq-visual rv" style="--d:2"><svg viewBox="0 0 520 330" class="eq-svg">
+  <rect width="520" height="330" fill="url(#g1)"/>
+  <g class="cam"><rect x="30" y="18" width="22" height="14" rx="3"/><circle cx="41" cy="25" r="4"/></g>
+  <g class="cam" style="--d:1"><rect x="210" y="18" width="22" height="14" rx="3"/><circle cx="221" cy="25" r="4"/></g>
+  <g stroke="#2c241e" stroke-width="4" stroke-linecap="round" fill="none" class="fig">
+    <circle cx="130" cy="74" r="14" fill="#faf8f4"/>
+    <path d="M130 88 L132 165"/><path d="M131 104 L104 142 L96 168"/><path d="M131 104 L158 136 L170 160"/>
+    <path d="M132 165 L112 214 L100 262 L118 266"/><path d="M132 165 L158 210 L176 256 L194 258"/>
+  </g>
+  <g class="markers" fill="#2d7a62">
+    <circle cx="130" cy="104" r="5"/><circle cx="132" cy="165" r="5" style="--d:1"/><circle cx="112" cy="214" r="5" style="--d:2"/>
+    <circle cx="158" cy="210" r="5" style="--d:3"/><circle cx="100" cy="262" r="5" style="--d:4"/><circle cx="176" cy="256" r="5" style="--d:5"/>
+    <circle cx="104" cy="142" r="5" style="--d:2"/><circle cx="158" cy="136" r="5" style="--d:4"/>
+  </g>
+  <rect x="70" y="270" width="150" height="12" rx="2" fill="#2c241e"/><rect x="70" y="270" width="150" height="12" rx="2" fill="none" stroke="#b79c72" stroke-dasharray="4 4"/>
+  <text x="145" y="300" text-anchor="middle" class="lbl">силовая платформа</text>
+  <g transform="translate(260,40)">
+    <line x1="0" y1="0" x2="0" y2="230" class="axis"/><line x1="0" y1="230" x2="240" y2="230" class="axis"/>
+    <line x1="0" y1="120" x2="240" y2="120" stroke="#b79c72" stroke-dasharray="4 4"/>
+    <text x="236" y="114" text-anchor="end" class="lbl">100% массы тела</text>
+    <path class="draw" pathLength="1" d="M8 230 C30 230 34 56 58 50 C82 44 92 150 120 146 C148 142 156 50 182 46 C206 42 214 230 236 230" fill="none" stroke="#2d7a62" stroke-width="3.4"/>
+    <text x="58" y="38" text-anchor="middle" class="lbl lbl--b">удар пяткой</text>
+    <text x="182" y="34" text-anchor="middle" class="lbl lbl--b">толчок</text>
+    <text x="0" y="252" class="lbl">Fz, вертикальная реакция опоры за шаг</text>
+  </g>
+</svg></div>
+          <div class="eq-info">
+            <div class="eq-block rv" style="--d:3"><div class="kicker">Что измеряет</div><ul class="ticks"><li>Углы суставов и траектории сегментов в 3D</li><li>Реакция опоры: удар, толчок, асимметрия ног</li><li>Длина и частота шага, время опоры</li></ul></div>
+            <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>Скорость и качество ходьбы — один из самых сильных предикторов здоровья после 60. Лаборатория видит, на какую ногу человек «перекладывает» нагрузку, задолго до боли.</p></div>
+            <div class="eq-fact rv" style="--d:5"><div class="eq-fact__num">10</div><div class="eq-fact__txt">силовых платформ и 2 системы захвата движения в Motion Analysis Lab клиники Mayo — эталон клинической биомеханики<div class="eq-fact__src">mayo.edu</div></div></div>
+            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры вендоров</span><div><span class="vchip">Vicon</span><span class="vchip">Qualisys</span><span class="vchip">Bertec</span><span class="vchip">AMTI</span><span class="vchip">Kistler</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot sans"><span>Кинематика + кинетика</span><span>Синхронный захват</span></div>
+    </section>
+    <!-- 09 -->
+    <section class="slide " data-title="Прыжок, мощность и ЭМГ">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">09 · Оборудование</div>
+          <h2 class="title rv" style="--d:1">Прыжок, мощность и нейромышечный отклик</h2>
+          <p class="sub sans rv" style="--d:2">Не «насколько сильный», а «насколько быстро включается»</p>
+        </div>
+        <span class="badge sans">09 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="eq">
+          <div class="eq-visual rv" style="--d:2"><svg viewBox="0 0 520 360" class="eq-svg">
+  <rect width="520" height="360" fill="url(#g1)"/>
+  <line x1="20" y1="20" x2="20" y2="250" class="axis"/><line x1="20" y1="250" x2="500" y2="250" class="axis"/>
+  <line x1="20" y1="170" x2="500" y2="170" stroke="#b79c72" stroke-dasharray="4 4"/>
+  <rect x="210" y="22" width="80" height="228" fill="rgba(183,156,114,.12)"/>
+  <path class="draw" pathLength="1" d="M20 170 L90 170 C105 170 110 214 125 214 C140 214 150 52 175 52 C195 52 198 250 210 250 L290 250 C296 250 300 26 308 26 C318 26 322 186 335 178 C350 168 360 172 380 170 L500 170" fill="none" stroke="#2d7a62" stroke-width="3.4"/>
+  <text x="118" y="232" text-anchor="middle" class="lbl">разгрузка</text>
+  <text x="175" y="42" text-anchor="middle" class="lbl lbl--b">пик силы · RFD</text>
+  <text x="250" y="240" text-anchor="middle" class="lbl">полёт → высота</text>
+  <text x="330" y="18" text-anchor="start" class="lbl lbl--b">приземление</text>
+  <text x="496" y="162" text-anchor="end" class="lbl">масса тела</text>
+  <path class="draw draw--late" pathLength="1" d="M20.0,299.2 L22.8,298.3 L25.7,300.7 L28.5,297.9 L31.4,300.2 L34.2,299.4 L37.0,297.9 L39.9,300.0 L42.7,297.8 L45.6,299.7 L48.4,297.9 L51.2,298.0 L54.1,299.6 L56.9,301.6 L59.8,298.2 L62.6,298.7 L65.4,300.6 L68.3,302.1 L71.1,300.4 L74.0,299.5 L76.8,302.3 L79.6,297.8 L82.5,301.7 L85.3,299.0 L88.2,298.3 L91.0,298.2 L93.8,299.1 L96.7,301.5 L99.5,298.5 L102.4,300.4 L105.2,300.7 L108.0,299.4 L110.9,300.2 L113.7,297.9 L116.6,297.8 L119.4,298.5 L122.2,300.9 L125.1,299.6 L127.9,299.0 L130.8,300.5 L133.6,299.7 L136.4,298.5 L139.3,302.5 L142.1,302.0 L145.0,297.0 L147.8,301.0 L150.7,300.4 L153.5,307.0 L156.3,304.9 L159.2,294.8 L162.0,313.0 L164.9,288.8 L167.7,297.4 L170.5,308.3 L173.4,288.6 L176.2,299.6 L179.1,285.5 L181.9,305.0 L184.7,307.2 L187.6,301.8 L190.4,308.2 L193.3,296.4 L196.1,303.2 L198.9,301.3 L201.8,300.9 L204.6,299.6 L207.5,302.9 L210.3,303.3 L213.1,299.8 L216.0,301.0 L218.8,297.5 L221.7,301.1 L224.5,300.8 L227.3,302.5 L230.2,301.6 L233.0,299.0 L235.9,299.4 L238.7,300.8 L241.5,297.7 L244.4,299.8 L247.2,298.4 L250.1,298.2 L252.9,297.9 L255.7,301.3 L258.6,298.2 L261.4,298.8 L264.3,299.5 L267.1,301.8 L269.9,298.0 L272.8,299.8 L275.6,300.2 L278.5,302.0 L281.3,301.7 L284.1,302.1 L287.0,298.6 L289.8,299.4 L292.7,298.8 L295.5,303.9 L298.3,305.5 L301.2,295.0 L304.0,294.5 L306.9,294.8 L309.7,294.2 L312.5,299.6 L315.4,302.2 L318.2,294.1 L321.1,288.0 L323.9,298.2 L326.7,297.3 L329.6,301.2 L332.4,307.2 L335.3,302.5 L338.1,300.2 L340.9,301.1 L343.8,301.4 L346.6,297.0 L349.5,302.4 L352.3,301.6 L355.1,302.0 L358.0,301.5 L360.8,299.5 L363.7,299.5 L366.5,298.1 L369.3,300.6 L372.2,297.9 L375.0,297.9 L377.9,298.6 L380.7,298.4 L383.6,299.2 L386.4,297.9 L389.2,297.6 L392.1,298.3 L394.9,298.1 L397.8,299.3 L400.6,297.7 L403.4,301.8 L406.3,300.5 L409.1,298.3 L412.0,298.8 L414.8,299.3 L417.6,299.3 L420.5,298.2 L423.3,301.7 L426.2,302.4 L429.0,299.8 L431.8,299.9 L434.7,298.0 L437.5,298.1 L440.4,299.2 L443.2,298.9 L446.0,301.6 L448.9,298.4 L451.7,297.7 L454.6,302.2 L457.4,300.1 L460.2,298.3 L463.1,300.2 L465.9,297.7 L468.8,300.1 L471.6,302.3 L474.4,301.7 L477.3,300.9 L480.1,298.9 L483.0,299.4 L485.8,298.4 L488.6,301.3 L491.5,300.2 L494.3,301.3 L497.2,299.2 L500.0,298.7" fill="none" stroke="#b84a39" stroke-width="1.1"/>
+  <path class="draw draw--late" pathLength="1" d="M20.0,339.5 L22.8,340.3 L25.7,339.7 L28.5,339.5 L31.4,339.5 L34.2,339.2 L37.0,336.7 L39.9,338.1 L42.7,337.3 L45.6,335.7 L48.4,335.7 L51.2,336.9 L54.1,336.8 L56.9,338.9 L59.8,340.2 L62.6,337.7 L65.4,340.1 L68.3,340.3 L71.1,340.2 L74.0,337.3 L76.8,336.7 L79.6,336.7 L82.5,336.5 L85.3,336.6 L88.2,338.6 L91.0,340.0 L93.8,339.7 L96.7,337.9 L99.5,338.8 L102.4,339.7 L105.2,335.5 L108.0,339.1 L110.9,341.0 L113.7,340.3 L116.6,340.3 L119.4,337.8 L122.2,334.2 L125.1,341.9 L127.9,335.5 L130.8,343.1 L133.6,347.0 L136.4,335.8 L139.3,335.7 L142.1,349.1 L145.0,343.9 L147.8,328.9 L150.7,327.4 L153.5,328.0 L156.3,349.6 L159.2,346.6 L162.0,328.4 L164.9,346.4 L167.7,349.6 L170.5,341.5 L173.4,335.0 L176.2,338.9 L179.1,332.0 L181.9,331.0 L184.7,344.0 L187.6,339.7 L190.4,338.3 L193.3,341.8 L196.1,337.5 L198.9,340.6 L201.8,340.1 L204.6,336.3 L207.5,336.6 L210.3,336.9 L213.1,336.7 L216.0,338.4 L218.8,336.8 L221.7,337.6 L224.5,336.2 L227.3,340.0 L230.2,337.3 L233.0,337.8 L235.9,338.4 L238.7,339.9 L241.5,337.6 L244.4,340.0 L247.2,338.0 L250.1,338.2 L252.9,338.1 L255.7,335.7 L258.6,337.7 L261.4,336.5 L264.3,335.6 L267.1,339.4 L269.9,336.4 L272.8,337.9 L275.6,339.1 L278.5,338.3 L281.3,337.1 L284.1,338.1 L287.0,338.3 L289.8,339.5 L292.7,335.8 L295.5,338.4 L298.3,336.3 L301.2,336.3 L304.0,340.4 L306.9,338.1 L309.7,338.7 L312.5,341.7 L315.4,344.8 L318.2,336.9 L321.1,340.4 L323.9,338.1 L326.7,338.3 L329.6,343.5 L332.4,336.6 L335.3,339.0 L338.1,337.3 L340.9,351.3 L343.8,343.7 L346.6,348.1 L349.5,348.8 L352.3,332.7 L355.1,339.1 L358.0,345.4 L360.8,342.9 L363.7,333.6 L366.5,334.1 L369.3,337.5 L372.2,334.7 L375.0,336.2 L377.9,335.4 L380.7,339.0 L383.6,339.5 L386.4,340.1 L389.2,336.3 L392.1,339.1 L394.9,338.8 L397.8,336.3 L400.6,339.8 L403.4,340.2 L406.3,336.7 L409.1,340.2 L412.0,337.5 L414.8,337.9 L417.6,340.4 L420.5,339.6 L423.3,336.4 L426.2,337.7 L429.0,338.1 L431.8,337.2 L434.7,336.5 L437.5,337.1 L440.4,339.1 L443.2,335.7 L446.0,338.3 L448.9,337.7 L451.7,335.7 L454.6,337.2 L457.4,338.6 L460.2,338.1 L463.1,335.9 L465.9,340.3 L468.8,339.4 L471.6,340.3 L474.4,336.1 L477.3,336.9 L480.1,335.8 L483.0,339.3 L485.8,336.9 L488.6,336.2 L491.5,337.6 L494.3,340.0 L497.2,339.5 L500.0,336.8" fill="none" stroke="#4a6355" stroke-width="1.1"/>
+  <text x="22" y="284" class="lbl">ЭМГ: квадрицепс</text><text x="22" y="322" class="lbl">ЭМГ: икроножная</text>
+</svg></div>
+          <div class="eq-info">
+            <div class="eq-block rv" style="--d:3"><div class="kicker">Что измеряет</div><ul class="ticks"><li>Высота прыжка, RSI, скорость нарастания силы (RFD)</li><li>Асимметрия правой и левой ноги</li><li>Время включения мышц и координация (ЭМГ)</li></ul></div>
+            <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>Мощность падает в 2–3 раза быстрее силы, и именно она спасает от падения, когда нога соскальзывает. Тест прыжка за 5 минут показывает, где теряется скорость.</p></div>
+            <div class="eq-fact rv" style="--d:5"><div class="eq-fact__num">3–4%</div><div class="eq-fact__txt">в год — темп потери мышечной мощности после 40 лет против 1–2% у силы<div class="eq-fact__src">Eur J Appl Physiol 2014</div></div></div>
+            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры вендоров</span><div><span class="vchip">VALD ForceDecks</span><span class="vchip">Hawkin Dynamics</span><span class="vchip">Delsys Trigno</span><span class="vchip">Noraxon</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot sans"><span>Сило-скоростной профиль</span><span>Объективный ретест</span></div>
+    </section>
+    <!-- 10 -->
+    <section class="slide " data-title="Опора: педобарография и стабилометрия">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">10 · Оборудование</div>
+          <h2 class="title rv" style="--d:1">Опора: педобарография и стабилометрия</h2>
+          <p class="sub sans rv" style="--d:2">Где перегружена стопа и насколько устойчиво человек стоит</p>
+        </div>
+        <span class="badge sans">10 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="eq">
+          <div class="eq-visual rv" style="--d:2"><svg viewBox="0 0 520 330" class="eq-svg">
+  <defs>
+    <radialGradient id="heat"><stop offset="0" stop-color="#c0392b"/><stop offset=".45" stop-color="#e0a93b"/><stop offset=".8" stop-color="#7fb08f" stop-opacity=".7"/><stop offset="1" stop-color="#7fb08f" stop-opacity="0"/></radialGradient>
+    <clipPath id="fL"><path d="M105 300 C80 300 70 270 72 240 C74 200 86 180 83 150 C79 115 70 90 75 64 C80 38 102 28 122 36 C142 44 150 70 148 100 C146 130 133 160 135 200 C137 240 140 300 105 300 Z"/></clipPath>
+  </defs>
+  <rect width="520" height="330" fill="url(#g1)"/>
+  <g transform="translate(-10,0)">
+    <path d="M105 300 C80 300 70 270 72 240 C74 200 86 180 83 150 C79 115 70 90 75 64 C80 38 102 28 122 36 C142 44 150 70 148 100 C146 130 133 160 135 200 C137 240 140 300 105 300 Z" fill="#eae4d7" stroke="#2c241e" stroke-width="1.5"/>
+    <g clip-path="url(#fL)" class="heat">
+      <circle cx="104" cy="270" r="40" fill="url(#heat)" style="--d:0"/>
+      <circle cx="96" cy="190" r="30" fill="url(#heat)" style="--d:1"/>
+      <circle cx="110" cy="105" r="42" fill="url(#heat)" style="--d:2"/>
+      <circle cx="126" cy="52" r="24" fill="url(#heat)" style="--d:3"/>
+    </g>
+    <path class="draw" pathLength="1" d="M104 282 C100 240 96 200 100 160 C104 120 114 90 126 50" fill="none" stroke="#2c241e" stroke-width="2.2" stroke-dasharray="1 0"/>
+  </g>
+  <g transform="translate(150,0) scale(-1,1) translate(-160,0)">
+    <path d="M105 300 C80 300 70 270 72 240 C74 200 86 180 83 150 C79 115 70 90 75 64 C80 38 102 28 122 36 C142 44 150 70 148 100 C146 130 133 160 135 200 C137 240 140 300 105 300 Z" fill="#eae4d7" stroke="#2c241e" stroke-width="1.5"/>
+    <g clip-path="url(#fL)" class="heat">
+      <circle cx="104" cy="270" r="40" fill="url(#heat)" style="--d:0.5"/>
+      <circle cx="96" cy="190" r="34" fill="url(#heat)" style="--d:1.5"/>
+      <circle cx="110" cy="105" r="38" fill="url(#heat)" style="--d:2.5"/>
+      <circle cx="126" cy="52" r="20" fill="url(#heat)" style="--d:3.5"/>
+    </g>
+  </g>
+  <text x="150" y="322" text-anchor="middle" class="lbl">давление и траектория CoP в шаге</text>
+  <rect x="310" y="75" width="180" height="180" rx="8" fill="#faf8f4" stroke="rgba(44,36,30,.2)"/>
+  <line x1="400" y1="81" x2="400" y2="249" class="axis"/><line x1="316" y1="165" x2="484" y2="165" class="axis"/>
+  <path class="draw draw--slow" pathLength="1" d="M400.0,165.0 L397.1,167.8 L397.8,169.0 L394.5,165.8 L396.4,165.2 L393.0,168.2 L394.6,170.0 L391.4,172.1 L388.3,174.1 L388.6,172.5 L389.7,174.9 L388.4,171.8 L389.3,169.6 L386.7,167.1 L383.7,165.0 L383.1,163.7 L386.3,162.3 L387.1,160.3 L386.6,157.4 L385.3,154.6 L388.2,155.5 L386.3,155.9 L390.7,153.8 L394.0,154.0 L394.3,157.0 L393.7,157.5 L395.7,161.2 L394.6,163.6 L396.7,164.6 L396.1,163.6 L392.6,161.2 L389.4,163.1 L388.0,160.9 L385.2,163.5 L389.2,164.7 L388.0,163.0 L387.0,162.8 L384.9,162.6 L383.8,165.8 L388.8,166.1 L387.3,169.2 L386.5,168.0 L383.1,167.0 L383.9,166.9 L382.3,166.8 L379.2,165.1 L377.0,164.4 L374.6,161.3 L374.5,159.7 L376.7,160.2 L380.2,161.5 L383.2,164.3 L383.3,163.2 L388.4,160.9 L390.9,162.1 L387.7,164.6 L391.7,165.4 L394.2,167.5 L391.5,167.5 L392.0,169.6 L395.1,171.5 L396.1,173.8 L397.8,174.6 L395.7,170.8 L392.9,169.5 L390.0,171.5 L391.1,172.0 L392.7,172.8 L393.0,169.0 L395.9,170.4 L396.2,170.3 L397.8,167.1 L399.9,165.3 L396.3,163.7 L398.5,161.8 L400.6,165.2 L400.5,164.4 L400.3,165.7 L402.5,166.4 L403.6,163.5 L400.4,161.9 L402.4,160.8 L402.8,157.8 L399.0,156.6 L400.5,158.4 L401.9,157.4 L401.9,157.6 L401.5,155.5 L404.8,154.1 L408.5,157.7 L403.9,157.8 L406.4,161.4 L405.6,160.1 L402.8,163.4 L400.2,164.0 L397.2,164.2 L401.2,161.8 L403.8,162.0 L406.8,163.6 L404.1,166.3 L403.8,163.1 L399.4,163.1 L399.0,161.9 L396.0,161.1 L394.7,163.6 L390.9,165.3 L394.3,162.8 L398.2,164.3 L401.7,163.0 L400.5,162.4 L404.7,163.1 L403.2,162.8 L401.1,159.9 L397.7,162.4 L396.0,165.5 L394.2,163.9 L394.6,161.9 L393.9,165.1 L397.5,167.2 L398.7,169.9 L402.5,169.9 L404.2,166.6 L405.9,166.2 L407.7,167.1 L405.4,163.9 L408.7,161.5 L407.9,160.6 L405.7,162.5 L409.4,161.0 L410.1,159.9 L410.0,159.5 L406.6,157.6 L403.8,160.8 L403.5,159.1 L406.7,162.8 L405.9,160.5 L403.0,158.0 L401.5,155.7 L399.2,154.6 L399.8,157.9 L401.9,157.7 L401.1,158.3 L400.0,157.6 L396.3,156.6 L400.5,154.6 L400.5,156.1 L403.5,154.7 L401.3,153.6 L400.4,153.9 L404.2,156.9 L407.1,154.2 L402.7,156.3 L405.9,156.6 L406.3,153.8 L405.0,157.3 L407.4,160.2 L410.9,158.8 L407.0,156.8 L406.8,158.5 L410.1,160.4 L410.7,162.5 L409.7,163.0 L405.3,165.0 L402.7,167.8 L403.8,166.3 L400.4,164.6 L401.5,165.9 L398.2,163.0 L398.5,163.7 L397.6,161.9 L398.6,158.8 L397.0,158.9 L401.1,160.2 L404.2,160.3 L401.8,158.9 L405.5,160.7 L403.6,157.7 L403.3,159.3 L402.5,158.0 L403.7,161.3 L401.2,158.4 L399.8,158.3 L401.3,156.6 L403.7,158.7 L403.6,157.1 L407.3,156.3 L409.5,155.1 L406.6,157.4 L404.5,160.9 L404.2,159.0 L401.6,158.8 L402.9,162.2 L399.8,161.7 L397.4,165.1 L394.5,162.0 L391.2,161.5 L395.0,164.3 L397.3,167.7 L401.1,166.4 L398.4,169.2 L400.5,165.8 L401.9,165.0 L400.7,163.8 L397.9,160.6 L396.2,159.8 L400.2,157.6 L404.1,156.1 L402.7,158.8 L405.2,158.7 L401.1,158.9 L400.0,162.1 L397.4,161.3 L400.9,158.4 L400.1,160.9 L402.3,158.1 L398.3,155.5 L401.9,154.5 L403.9,157.8 L402.3,156.7 L406.0,158.0 L403.6,159.8 L401.9,158.6 L397.6,160.7 L401.2,161.9 L404.9,158.9 L402.4,159.1 L406.1,162.5 L404.7,161.0 L403.9,161.2 L407.2,159.3 L409.3,161.2 L411.5,163.3 L411.7,162.2 L409.5,161.5 L411.3,158.8 L408.1,160.9 L405.5,158.2 L401.2,159.0 L399.7,162.6 L402.9,166.0 L400.8,163.1 L397.3,163.2 L399.3,163.0 L397.1,162.6 L398.3,163.9 L400.4,166.3 L401.8,163.7 L404.6,162.3 L404.8,161.7 L406.5,159.8 L404.0,158.4 L400.9,161.4 L401.5,160.5 L400.5,164.0 L400.6,162.3 L403.1,163.5 L407.0,160.9 L406.4,163.3 L408.9,166.2 L404.5,164.7 L401.0,162.7 L404.9,163.4 L408.3,162.6 L410.8,162.4 L408.2,164.4 L411.4,161.8 L411.5,162.8 L408.5,162.1 L405.0,160.2 L402.6,161.2 L403.7,159.4 L399.4,158.6 L400.9,156.9 L399.3,155.4 L401.8,156.3 L398.0,154.1 L397.3,155.1 L398.6,152.9 L395.9,155.0 L395.4,154.1 L394.0,157.8 L392.8,158.7 L392.0,158.5 L395.6,162.2 L394.7,160.4 L396.9,158.7 L393.0,161.7 L392.7,164.1 L392.4,166.7 L392.5,164.3 L388.9,164.7 L390.7,167.5 L387.8,168.2 L387.5,168.0 L385.3,166.4 L386.3,169.2 L383.9,168.8 L387.4,171.7 L385.6,168.8 L390.2,171.8 L390.6,168.4 L394.8,167.4 L398.5,168.1 L401.3,165.6 L403.6,163.7 L402.6,166.1 L405.2,163.9 L402.5,163.3 L402.5,162.6 L399.2,161.1 L401.1,164.0 L397.2,164.5 L399.6,161.4 L402.4,159.0 L403.1,159.7 L404.0,158.7 L403.1,159.7 L402.3,161.1 L401.7,160.9 L397.6,161.9 L397.6,160.3" fill="none" stroke="#4a6355" stroke-width="1.2"/>
+  <text x="400" y="274" text-anchor="middle" class="lbl">стабилограмма: колебания CoP</text>
+</svg></div>
+          <div class="eq-info">
+            <div class="eq-block rv" style="--d:3"><div class="kicker">Что измеряет</div><ul class="ticks"><li>Карта давления под стопой в статике и в шаге</li><li>Траектория центра давления (CoP) при перекате</li><li>Площадь и скорость колебаний в стойке</li></ul></div>
+            <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>Баланс — первая линия защиты от падений. Стабилометрия ловит ухудшение раньше, чем человек его замечает, а карта давления — основа для индивидуальной стельки.</p></div>
+            <div class="eq-fact rv" style="--d:5"><div class="eq-fact__num">684 000</div><div class="eq-fact__txt">смертей от падений в мире каждый год — вторая причина смертей от непреднамеренных травм<div class="eq-fact__src">ВОЗ</div></div></div>
+            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры вендоров</span><div><span class="vchip">Tekscan</span><span class="vchip">Zebris</span><span class="vchip">Novel</span><span class="vchip">Materialise footscan</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot sans"><span>Сенсорика опоры</span><span>Основа для стелек</span></div>
+    </section>
+    <!-- 11 -->
+    <section class="slide " data-title="Спироэргометрия (CPET)">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">11 · Оборудование</div>
+          <h2 class="title rv" style="--d:1">Спироэргометрия: VO2 max и пороги</h2>
+          <p class="sub sans rv" style="--d:2">Газоанализ по каждому вдоху под нарастающей нагрузкой</p>
+        </div>
+        <span class="badge sans">11 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="eq">
+          <div class="eq-visual rv" style="--d:2"><div class="eq-photo"><img src="bg.jpeg" alt="Спироэргометрия на беговой дорожке" /></div>
+<svg viewBox="0 0 520 210" class="eq-svg eq-svg--strip">
+  <rect x="30" y="20" width="170" height="160" fill="rgba(74,99,85,.12)"/><rect x="200" y="20" width="130" height="160" fill="rgba(183,156,114,.18)"/><rect x="330" y="20" width="170" height="160" fill="rgba(184,74,57,.12)"/>
+  <line x1="30" y1="180" x2="500" y2="180" class="axis"/><line x1="30" y1="20" x2="30" y2="180" class="axis"/>
+  <line x1="200" y1="20" x2="200" y2="180" stroke="#2c241e" stroke-dasharray="4 4"/><line x1="330" y1="20" x2="330" y2="180" stroke="#2c241e" stroke-dasharray="4 4"/>
+  <path id="vo2path" class="draw" pathLength="1" d="M30 170 C130 150 230 100 330 60 C380 42 420 38 500 37" fill="none" stroke="#2d7a62" stroke-width="3.4"/>
+  <path class="draw draw--late" pathLength="1" d="M30 150 L500 60" fill="none" stroke="#b84a39" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle r="6" fill="#2d7a62" stroke="#faf8f4" stroke-width="2" class="runner" style="offset-path: path('M30 170 C130 150 230 100 330 60 C380 42 420 38 500 37')"/>
+  <text x="115" y="198" text-anchor="middle" class="lbl">зона 1–2</text><text x="265" y="198" text-anchor="middle" class="lbl">VT1 → VT2</text><text x="415" y="198" text-anchor="middle" class="lbl">выше VT2</text>
+  <text x="496" y="30" text-anchor="end" class="lbl lbl--b">VO2 max — плато</text>
+  <text x="204" y="34" class="lbl">VT1</text><text x="334" y="34" class="lbl">VT2</text>
+</svg></div>
+          <div class="eq-info">
+            <div class="eq-block rv" style="--d:3"><div class="kicker">Что измеряет</div><ul class="ticks"><li>VO2 max — максимальное потребление кислорода</li><li>Вентиляционные пороги VT1 и VT2</li><li>Персональные пульсовые зоны тренировок</li></ul></div>
+            <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>Кардиореспираторная форма — сильнейший модифицируемый предиктор продолжительности жизни. CPET превращает «больше кардио» в точные зоны пульса под конкретного человека.</p></div>
+            <div class="eq-fact rv" style="--d:5"><div class="eq-fact__num">×5</div><div class="eq-fact__txt">разница в смертности между низкой и элитной кардиореспираторной формой у 122 007 пациентов Cleveland Clinic<div class="eq-fact__src">JAMA Netw Open 2018</div></div></div>
+            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры вендоров</span><div><span class="vchip">COSMED</span><span class="vchip">CORTEX</span><span class="vchip">VO2 Master</span><span class="vchip">Polar</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot sans"><span>Метаболизм</span><span>Точные пороги</span></div>
+    </section>
+    <!-- 12 -->
+    <section class="slide " data-title="Оптическая топография и антропометрия">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">12 · Оборудование</div>
+          <h2 class="title rv" style="--d:1">Оптическая топография спины и антропометрия</h2>
+          <p class="sub sans rv" style="--d:2">Геометрия тела без рентгена — можно повторять хоть каждый месяц</p>
+        </div>
+        <span class="badge sans">12 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="eq">
+          <div class="eq-visual rv" style="--d:2"><svg viewBox="0 0 520 330" class="eq-svg">
+  <defs><clipPath id="torso"><path d="M150 30 C120 30 80 40 60 60 C50 70 52 100 60 130 C68 170 72 200 68 240 C66 270 80 300 100 312 L200 312 C220 300 234 270 232 240 C228 200 232 170 240 130 C248 100 250 70 240 60 C220 40 180 30 150 30 Z"/></clipPath>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb08f" stop-opacity="0"/><stop offset=".5" stop-color="#7fb08f" stop-opacity=".55"/><stop offset="1" stop-color="#7fb08f" stop-opacity="0"/></linearGradient></defs>
+  <rect width="520" height="330" fill="url(#g1)"/>
+  <g transform="translate(20,0)">
+    <path d="M150 30 C120 30 80 40 60 60 C50 70 52 100 60 130 C68 170 72 200 68 240 C66 270 80 300 100 312 L200 312 C220 300 234 270 232 240 C228 200 232 170 240 130 C248 100 250 70 240 60 C220 40 180 30 150 30 Z" fill="#eae4d7" stroke="#2c241e" stroke-width="1.5"/>
+    <g clip-path="url(#torso)">
+      <g fill="none" stroke="#4a6355" stroke-width="1" opacity=".55"><path d="M40 48 C110 39 190 54 260 48" /><path d="M40 64 C110 61 190 70 260 64" /><path d="M40 80 C110 71 190 86 260 80" /><path d="M40 96 C110 93 190 102 260 96" /><path d="M40 112 C110 103 190 118 260 112" /><path d="M40 128 C110 125 190 134 260 128" /><path d="M40 144 C110 135 190 150 260 144" /><path d="M40 160 C110 157 190 166 260 160" /><path d="M40 176 C110 167 190 182 260 176" /><path d="M40 192 C110 189 190 198 260 192" /><path d="M40 208 C110 199 190 214 260 208" /><path d="M40 224 C110 221 190 230 260 224" /><path d="M40 240 C110 231 190 246 260 240" /><path d="M40 256 C110 253 190 262 260 256" /><path d="M40 272 C110 263 190 278 260 272" /><path d="M40 288 C110 285 190 294 260 288" /><path d="M40 304 C110 295 190 310 260 304" /></g>
+      <rect class="beam" x="40" y="0" width="230" height="46" fill="url(#beam)"/>
+    </g>
+    <path class="draw" pathLength="1" d="M150 36 C144 100 160 160 150 220 C145 260 153 290 150 308" fill="none" stroke="#b84a39" stroke-width="3" stroke-dasharray="1 0"/>
+    <line x1="70" y1="62" x2="232" y2="54" stroke="#2c241e" stroke-dasharray="4 3"/>
+  </g>
+  <g class="callouts">
+    <line x1="252" y1="58" x2="320" y2="58" class="axis"/><text x="326" y="62" class="lbl lbl--b">асимметрия плеч</text>
+    <line x1="176" y1="150" x2="320" y2="150" class="axis"/><text x="326" y="154" class="lbl lbl--b">отклонение оси позвоночника</text>
+    <line x1="230" y1="250" x2="320" y2="250" class="axis"/><text x="326" y="254" class="lbl lbl--b">наклон и ротация таза</text>
+  </g>
+</svg></div>
+          <div class="eq-info">
+            <div class="eq-block rv" style="--d:3"><div class="kicker">Что измеряет</div><ul class="ticks"><li>3D-рельеф спины и ось позвоночника</li><li>Перекос плеч и таза, ротации</li><li>Пропорции и сегменты тела в динамике</li></ul></div>
+            <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>Осанка меняется медленно, поэтому важна безопасная регулярность. Без излучения скрининг становится частью каждого визита, а клиент видит изменения своими глазами.</p></div>
+            <div class="eq-fact rv" style="--d:5"><div class="eq-fact__num">0</div><div class="eq-fact__txt">доза излучения: метод работает на структурированном свете, а не на рентгене</div></div>
+            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры вендоров</span><div><span class="vchip">DIERS formetric</span><span class="vchip">Vitronic</span><span class="vchip">Fit3D</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot sans"><span>Безопасный скрининг</span><span>Повторные сравнения</span></div>
+    </section>
+    <!-- 13 -->
+    <section class="slide " data-title="Сенсорные корты и реакция">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">13 · Оборудование</div>
+          <h2 class="title rv" style="--d:1">Сенсорные корты и когнитивно-моторный тренинг</h2>
+          <p class="sub sans rv" style="--d:2">Реакция, внимание и решение в движении — измеримо и тренируемо</p>
+        </div>
+        <span class="badge sans">13 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="eq">
+          <div class="eq-visual rv" style="--d:2"><svg viewBox="0 0 520 330" class="eq-svg">
+  <rect width="520" height="330" fill="url(#g1)"/>
+  <path d="M30 300 L130 120 L390 120 L490 300 Z" fill="#2c241e" opacity=".92"/>
+  <g stroke="rgba(250,248,244,.12)"><line x1="30" y1="300" x2="130" y2="120"/><line x1="76" y1="300" x2="156" y2="120"/><line x1="122" y1="300" x2="182" y2="120"/><line x1="168" y1="300" x2="208" y2="120"/><line x1="214" y1="300" x2="234" y2="120"/><line x1="260" y1="300" x2="260" y2="120"/><line x1="306" y1="300" x2="286" y2="120"/><line x1="352" y1="300" x2="312" y2="120"/><line x1="398" y1="300" x2="338" y2="120"/><line x1="444" y1="300" x2="364" y2="120"/><line x1="490" y1="300" x2="390" y2="120"/></g>
+  <g class="pod" style="--d:0"><ellipse cx="90" cy="250" rx="34" ry="13" class="pod__base"/><ellipse cx="90" cy="246" rx="26" ry="9" class="pod__light"/></g><g class="pod" style="--d:3"><ellipse cx="200" cy="285" rx="34" ry="13" class="pod__base"/><ellipse cx="200" cy="281" rx="26" ry="9" class="pod__light"/></g><g class="pod" style="--d:1"><ellipse cx="330" cy="280" rx="34" ry="13" class="pod__base"/><ellipse cx="330" cy="276" rx="26" ry="9" class="pod__light"/></g><g class="pod" style="--d:4"><ellipse cx="440" cy="245" rx="34" ry="13" class="pod__base"/><ellipse cx="440" cy="241" rx="26" ry="9" class="pod__light"/></g><g class="pod" style="--d:2"><ellipse cx="140" cy="175" rx="34" ry="13" class="pod__base"/><ellipse cx="140" cy="171" rx="26" ry="9" class="pod__light"/></g><g class="pod" style="--d:5"><ellipse cx="380" cy="170" rx="34" ry="13" class="pod__base"/><ellipse cx="380" cy="166" rx="26" ry="9" class="pod__light"/></g><g class="pod" style="--d:6"><ellipse cx="260" cy="200" rx="34" ry="13" class="pod__base"/><ellipse cx="260" cy="196" rx="26" ry="9" class="pod__light"/></g>
+  <text x="260" y="104" text-anchor="middle" class="lbl lbl--b">свет → решение → касание: окно реакции 0–200 мс</text>
+</svg></div>
+          <div class="eq-info">
+            <div class="eq-block rv" style="--d:3"><div class="kicker">Что измеряет</div><ul class="ticks"><li>Время реакции на световой и звуковой стимул</li><li>Точность и скорость выбора решения</li><li>Прогресс по сценариям от сессии к сессии</li></ul></div>
+            <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>Падение — это задача на скорость: увидеть, решить, переставить ногу. Тренинг с непредсказуемыми стимулами нагружает именно эту цепочку и превращается в игру, к которой хочется возвращаться.</p></div>
+            <div class="eq-fact rv" style="--d:5"><div class="eq-fact__num">20+</div><div class="eq-fact__txt">режимов взаимодействия у интерактивных сенсоров с защитой IP67 — работают и в зале, и на улице<div class="eq-fact__src">biom.company-its.com</div></div></div>
+            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры вендоров</span><div><span class="vchip">ИТС (сенсорная платформа)</span><span class="vchip">Fitlight</span><span class="vchip">BlazePod</span><span class="vchip">Smartgoals</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot sans"><span>Реактивная среда</span><span>Геймификация удерживает клиента</span></div>
+    </section>
+    <!-- 14 -->
+    <section class="slide " data-title="Индивидуальные стельки: от скана до продукта">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">14 · Направление 02</div>
+          <h2 class="title rv" style="--d:1">Индивидуальные стельки: от данных к продукту</h2>
+          <p class="sub sans rv" style="--d:2">Диагностика превращается в физический продукт, который клиент носит каждый день</p>
+        </div>
+        <span class="badge sans">14 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="osteps"><div class="osteps__line"></div><div class="ostep rv" style="--d:2"><div class="ostep__icon"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V8l6-4 6 4v10"/><path d="M9 12h6" /></svg></div><div class="ostep__n">01</div><h4>Скан</h4><p>3D-форма стопы и голени</p></div><div class="ostep rv" style="--d:3"><div class="ostep__icon"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 6 2 9-4s6 0 9-6"/><circle cx="12" cy="13" r="1.5"/></svg></div><div class="ostep__n">02</div><h4>Давление</h4><p>Динамика в шаге: где пики</p></div><div class="ostep rv" style="--d:4"><div class="ostep__icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 15l3-6 3 4 2-3"/></svg></div><div class="ostep__n">03</div><h4>Дизайн</h4><p>CAD-модель под задачу</p></div><div class="ostep rv" style="--d:5"><div class="ostep__icon"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V9h10v11M9 9V5h6v4"/></svg></div><div class="ostep__n">04</div><h4>Производство</h4><p>Фрезеровка или 3D-печать</p></div><div class="ostep rv" style="--d:6"><div class="ostep__icon"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg></div><div class="ostep__n">05</div><h4>Контроль</h4><p>Повторный замер в стельке</p></div></div>
+        <div class="grid-3">
+          <article class="card rv" style="--d:7"><div class="kicker">Эталон рынка</div><h3>Orthema, Швейцария</h3><p>Основана в 1999 году, своё ЧПУ-производство, работает в 50+ странах, делала стельки для сборной Германии по футболу.</p></article>
+          <article class="card card--accent rv" style="--d:8"><div class="kicker">Уже в ОАЭ</div><h3>DISC, Абу-Даби</h3><p>После анализа походки клиника предлагает 3D-печатные ортезы — прямой маршрут «диагностика → продукт».</p></article>
+          <article class="card card--dark rv" style="--d:9"><div class="kicker">Наше решение</div><h3>Своё производство</h3><p>Скан и давление — в нашей лаборатории, производство — партнёрское на старте или собственное. Сроки и маржа — под контролем.</p></article>
+        </div>
+      </div>
+      <div class="foot sans"><span>Скан + давление: статика и динамика вместе</span><span>Повторяемый продукт с понятной экономикой</span></div>
+
+    </section>
+    <!-- 15 -->
+    <section class="slide " data-title="Падел — канал привлечения">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">15 · Канал</div>
+          <h2 class="title rv" style="--d:1">Падел — быстрый вход к активной аудитории</h2>
+          <p class="sub sans rv" style="--d:2">Один из каналов привлечения, а не весь проект</p>
+        </div>
+        <span class="badge sans">15 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="padel">
+          <div class="padel-stats">
+            <div class="stat stat--light rv" style="--d:2"><div class="stat__num">≈<span data-count="1000">0</span></div><div class="stat__txt">падел-кортов в ОАЭ — около 30% всех кортов Азии</div></div>
+            <div class="stat stat--light rv" style="--d:3"><div class="stat__num"><span data-count="24000" data-fmt="space">0</span></div><div class="stat__txt">зрителей на первом Dubai Premier Padel P1 в 2024 году</div></div>
+            <div class="stat stat--light rv" style="--d:4"><div class="stat__num">1 / <span data-count="10000" data-fmt="space">0</span></div><div class="stat__txt">корт на жителей: у ОАЭ одна из лучших плотностей в Азии (FIP)</div></div>
+          </div>
+          <div class="padel-offer rv" style="--d:5">
+            <div class="kicker">Что предлагаем клубу</div>
+            <h3>Скрининг-батарея за 20 минут</h3>
+            <div class="battery">
+              <span>Прыжок и RSI</span><span>Асимметрия ног</span><span>Реакция на свет</span><span>Баланс на одной ноге</span><span>Карта стопы</span>
+            </div>
+            <p>Клуб получает сервис для членов и турниров, игрок — понятный отчёт и план, мы — поток клиентов в лабораторию и на стельки.</p>
+          </div>
+        </div>
+      </div>
+      <div class="foot sans"><span>Источники: WAM (05.2025), FIP (03.2024)</span><span>Тот же подход — для беговых клубов, гольфа и фитнес-сетей</span></div>
+
+    </section>
+    <!-- 16 -->
+    <section class="slide " data-title="Маршрут клиента">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">16 · Маршрут клиента</div>
+          <h2 class="title rv" style="--d:1">Три шага от догадок к измеримому результату</h2>
+          <p class="sub sans rv" style="--d:2">Узнать → скорректировать → подтвердить, и так по кругу</p>
+        </div>
+        <span class="badge sans">16 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="journey"><div class="journey__line"><i></i></div><div class="jstep rv" style="--d:3"><div class="jstep__dot"></div><div class="jstep__when">День 0</div><h4>Базовый замер</h4><p>Платформы, давление, CPET, реакция → паспорт движения</p></div><div class="jstep rv" style="--d:4"><div class="jstep__dot"></div><div class="jstep__when">Недели 1–12</div><h4>Целевой курс</h4><p>2–3 занятия в неделю под выявленные дефициты</p></div><div class="jstep rv" style="--d:5"><div class="jstep__dot"></div><div class="jstep__when">Месяц 3</div><h4>Повторный замер</h4><p>Те же тесты — видно, что изменилось в цифрах</p></div><div class="jstep rv" style="--d:6"><div class="jstep__dot"></div><div class="jstep__when">Каждые 3–6 мес.</div><h4>Калибровка</h4><p>Поддержка 1 раз в неделю и корректировка программы</p></div></div>
+        <div class="report rv" style="--d:7">
+          <div class="report__head"><div class="kicker">Пример паспорта движения</div><span class="report__note">иллюстративные значения</span></div>
+          <div class="report__rows">
+            <div class="rrow"><span>Высота прыжка</span><div class="rbar"><i class="rbar__a" style="--w:58%"></i><i class="rbar__b" style="--w:71%"></i></div><b>+22%</b></div>
+            <div class="rrow"><span>Асимметрия ног</span><div class="rbar"><i class="rbar__a" style="--w:64%"></i><i class="rbar__b" style="--w:30%"></i></div><b>14% → 6%</b></div>
+            <div class="rrow"><span>Баланс: площадь CoP</span><div class="rbar"><i class="rbar__a" style="--w:70%"></i><i class="rbar__b" style="--w:48%"></i></div><b>−31%</b></div>
+            <div class="rrow"><span>Время реакции</span><div class="rbar"><i class="rbar__a" style="--w:66%"></i><i class="rbar__b" style="--w:54%"></i></div><b>−18%</b></div>
+          </div>
+          <div class="report__legend"><span><i class="lg-a"></i>День 0</span><span><i class="lg-b"></i>Месяц 3</span></div>
+        </div>
+        <div class="logic-gap rv" style="--d:8"><strong>Главный разрыв рынка</strong><span>Анализы крови не измеряют нагрузочный резерв, устойчивость опоры и скорость реакции. Мы закрываем именно эту часть.</span></div>
+      </div>
+      <div class="foot sans"><span>Контур оценки</span><span>Клиент возвращается за следующим замером</span></div>
+
+    </section>
+    <!-- 17 -->
+    <section class="slide " data-title="Мировые эталоны биомеханики">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">17 · Мировые эталоны</div>
+          <h2 class="title rv" style="--d:1">Где биомеханика — часть больничного протокола</h2>
+          
+        </div>
+        <span class="badge sans">17 / 23</span>
+      </div>
+      <div class="body sans"><div class="grid-3">
+        <article class="clinic  rv" style="--d:2">
+            <div class="clinic__top"><span class="mono">MC</span><span class="clinic__tag">Клиника · США</span></div>
+            <h3>Mayo Clinic Motion Analysis Lab</h3><div class="clinic__place">Рочестер, Миннесота</div>
+            <ul class="ticks"><li>2 системы захвата движения и 10 силовых платформ</li><li>Поверхностная и игольчатая ЭМГ, тесты силы</li><li>Изучает любое движение, не только ходьбу</li></ul>
+            <a class="clinic__link" href="https://www.mayo.edu/research/labs/motion-analysis" target="_blank" rel="noopener noreferrer">Сайт →</a>
+          </article>
+        <article class="clinic clinic--accent rv" style="--d:3">
+            <div class="clinic__top"><span class="mono">HL</span><span class="clinic__tag">Ортопедия · США</span></div>
+            <h3>HSS Leon Root Motion Lab</h3><div class="clinic__place">Hospital for Special Surgery, Нью-Йорк</div>
+            <ul class="ticks"><li>Одна из 11 лабораторий США с аккредитацией CMLA</li><li>4 силовые платформы в изолированном основании</li><li>Стельки с датчиками давления — оценка ортезов и обуви</li></ul>
+            <a class="clinic__link" href="https://www.hss.edu/departments/rehabilitation/motion-analysis-lab" target="_blank" rel="noopener noreferrer">Сайт →</a>
+          </article>
+        <article class="clinic  rv" style="--d:4">
+            <div class="clinic__top"><span class="mono">A</span><span class="clinic__tag">Спортмедицина · Катар</span></div>
+            <h3>Aspetar</h3><div class="clinic__place">Aspire Zone, Доха</div>
+            <ul class="ticks"><li>С 2007 года — первая ортопедическая и спортивная больница Залива</li><li>FIFA Medical Centre of Excellence с 2009 года</li><li>Лаборатория RAMAL: анализ движения для возврата в спорт</li></ul>
+            <a class="clinic__link" href="https://www.aspetar.com/en/services/diagnostic-and-evaluation/assessment-and-movement" target="_blank" rel="noopener noreferrer">Сайт →</a>
+          </article>
+      </div>
+      <div class="insight rv" style="--d:5"><span class="insight__k">Общее</span>Синхронный захват движения, силы и мышечной активности + повторная оценка, по которой врач принимает решение. Этот стандарт мы переносим в формат премиального медцентра.</div>
+      </div>
+      <div class="foot sans"><span>Бенчмарки</span><span>Источники: сайты клиник</span></div>
+
+    </section>
+    <!-- 18 -->
+    <section class="slide " data-title="Longevity-клиники мира">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">18 · Longevity в мире</div>
+          <h2 class="title rv" style="--d:1">Премиальные longevity-клиники уже меряют движение</h2>
+          <p class="sub sans rv" style="--d:2">Но чаще скринингом, чем инструментальной биомеханикой — это наше окно</p>
+        </div>
+        <span class="badge sans">18 / 23</span>
+      </div>
+      <div class="body sans"><div class="grid-2 lw">
+        <article class="clinic  rv" style="--d:2">
+            <div class="clinic__top"><span class="mono">B</span><span class="clinic__tag">Подписка · США</span></div>
+            <h3>Biograph</h3><div class="clinic__place">Сан-Матео и Нью-Йорк · сооснователь — Питер Аттиа</div>
+            <ul class="ticks"><li>Работает с 2020 года; членство от $7 500 в год</li><li>Первичный визит — 6 часов диагностики</li><li>VO2 max, сила хвата, DEXA, скрининг мобильности</li><li>Клиника в Нью-Йорке — 15 000 кв. футов</li></ul>
+            <a class="clinic__link" href="https://biograph.com/" target="_blank" rel="noopener noreferrer">Сайт →</a>
+          </article>
+        <article class="clinic clinic--accent rv" style="--d:3">
+            <div class="clinic__top"><span class="mono">UD</span><span class="clinic__tag">Университетская клиника · США</span></div>
+            <h3>UC Davis Longevity Blueprint</h3><div class="clinic__place">UC Davis Health, Калифорния</div>
+            <ul class="ticks"><li>Базовая программа — $950</li><li>DXA, VO2 max, функциональный тест движения и силы</li><li>Консультации нутрициолога и врача</li><li>Совмещённый визит около 2,5 часа</li></ul>
+            <a class="clinic__link" href="https://health.ucdavis.edu/sports-medicine/longevity-medicine/" target="_blank" rel="noopener noreferrer">Сайт →</a>
+          </article>
+      </div>
+      <div class="insight rv" style="--d:4"><span class="insight__k">Вывод</span>Движение уже стало стандартом premium-чекапа. Следующий шаг — инструментальная биомеханика с повторными замерами, которую пока предлагают единицы.</div>
+      </div>
+      <div class="foot sans"><span>Источники: Fortune, Spa Business, Fitt Insider, UC Davis Health</span><span>Цены — по открытым данным</span></div>
+
+    </section>
+    <!-- 19 -->
+    <section class="slide " data-title="Дубай: кто уже работает с движением">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">19 · Рынок Дубая</div>
+          <h2 class="title rv" style="--d:1">Кто в Дубае уже работает с движением</h2>
+          <p class="sub sans rv" style="--d:2">Биомеханика живёт в спортивных клиниках, longevity — в клиниках биохимии</p>
+        </div>
+        <span class="badge sans">19 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="dxb">
+          <article class="dxb-card dxb-card--hl rv" style="--d:2">
+            <div class="clinic__top"><span class="mono">DI</span><span class="clinic__tag">Биомеханика · DHCC, JLT, Абу-Даби</span></div>
+            <h3>DISC — Diversified Integrated Sports Clinic</h3>
+            <ul class="ticks"><li>Performance Lab: VALD ForceDecks (прыжок, баланс, асимметрия) и DynaMo (сила)</li><li>Анализ походки Dynexus: видео + сила + давление за один визит</li><li>3D-печатные ортезы и регулярные ретесты</li></ul>
+            <a class="clinic__link" href="https://dubai.disc-me.com/services/performance-lab" target="_blank" rel="noopener noreferrer">Сайт →</a>
+          </article>
+          <article class="dxb-card rv" style="--d:3"><div class="clinic__tag">Биомеханика · City Walk</div><h3>Valiant Clinic</h3><p>Услуга Biomechanics &amp; Gait Analysis в спортивной медицине и физиотерапии.</p></article>
+          <article class="dxb-card rv" style="--d:4"><div class="clinic__tag">Биомеханика · Al Wasl Rd</div><h3>UPANDRUNNING</h3><p>Медцентр с анализом биомеханики и походки для бегунов и спортсменов.</p></article>
+          <article class="dxb-card rv" style="--d:5"><div class="clinic__tag">Longevity · госпиталь</div><h3>King's College Hospital Dubai</h3><p>Longevity-программы на 3–6 месяцев: Dh17 500–32 500.</p></article>
+          <article class="dxb-card rv" style="--d:6"><div class="clinic__tag">Longevity · кардио</div><h3>GluCare</h3><p>VO2 max через 6-минутный инкрементальный степ-тест.</p></article>
+          <article class="dxb-card rv" style="--d:7"><div class="clinic__tag">Longevity · чекапы</div><h3>Sequoia Clinic</h3><p>Оценки здоровья от Dh999 до Dh13 999.</p></article>
+        </div>
+        <div class="insight rv" style="--d:8"><span class="insight__k">Белое пятно</span>Никто не соединяет полную биомеханику, производство стелек и longevity-маршрут внутри многопрофильного медцентра.</div>
+      </div>
+      <div class="foot sans"><span>Источники: сайты клиник, Doctify, Khaleej Times (11.2026)</span><span>Наша ниша — мост между двумя мирами</span></div>
+
+    </section>
+    <!-- 20 -->
+    <section class="slide " data-title="Карта позиционирования">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">20 · Позиционирование</div>
+          <h2 class="title rv" style="--d:1">Где мы на карте рынка</h2>
+          
+        </div>
+        <span class="badge sans">20 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="pos-wrap">
+          <div class="pos rv" style="--d:2">
+            <div class="pos__axis pos__axis--y"><span>Фокус на движении</span><span>Фокус на биохимии</span></div>
+            <div class="pos__grid">
+              <div class="pos__q">Спортивная физиотерапия<br/><small>есть замеры движения, но разово</small></div>
+              <div class="pos__q pos__q--us"><strong>Наша платформа</strong><br/><small>движение + контур повторных замеров + стельки</small></div>
+              <div class="pos__q">Лаборатории и капельницы<br/><small>разовые анализы</small></div>
+              <div class="pos__q">Longevity-клиники<br/><small>программы, но без инструментальной биомеханики</small></div>
+              <span class="pos__dot pos__dot--a"></span><span class="pos__dot pos__dot--b"></span><span class="pos__dot pos__dot--c"></span><span class="pos__dot pos__dot--us"></span>
+            </div>
+            <div class="pos__axis pos__axis--x"><span>Разовый тест</span><span>Контур с повторными замерами</span></div>
+          </div>
+          <div class="pos-side">
+            <div class="card rv" style="--d:3"><div class="kicker">Для инвестора</div><h3>Новая вертикаль, а не конкурент</h3><p>Биомеханика дополняет эстетику и общую медицину: те же клиенты 35–60, которые заботятся о себе, получают ещё одну причину возвращаться.</p></div>
+            <div class="card card--accent rv" style="--d:4"><div class="kicker">Защита позиции</div><h3>Данные накапливаются</h3><p>Каждый повторный замер делает паспорт клиента ценнее — уйти к конкуренту значит потерять историю.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot sans"><span>Схема качественная</span><span>Категории рынка, без оценки конкретных клиник</span></div>
+
+    </section>
+    <!-- 21 -->
+    <section class="slide " data-title="Видео-референсы вендоров">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">21 · Видео-вендоры</div>
+          <h2 class="title rv" style="--d:1">Оборудование в работе</h2>
+          <p class="sub sans rv" style="--d:2">Переключай вкладки, чтобы посмотреть ролики</p>
+        </div>
+        <span class="badge sans">21 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="vendor-tabs rv" style="--d:2" role="tablist">
+          <button type="button" class="vendor-tab is-active" data-vendor="globalspeed">Global Speed</button>
+          <button type="button" class="vendor-tab" data-vendor="tekscan">Стопа и сканер (2024)</button>
+          <button type="button" class="vendor-tab" data-vendor="delsys">Delsys Trigno (2025)</button>
+          <button type="button" class="vendor-tab" data-vendor="cases">Силовые платформы (2026)</button>
+        </div>
+        <div class="vendor-stage rv" style="--d:3">
+          <div class="media-frame"><iframe id="vendorFrame" data-src="https://www.youtube.com/embed/utDbwpLrG6g" title="Видео-референс" loading="lazy" allowfullscreen></iframe></div>
+          <div class="vendor-meta">
+            <div>
+              <div class="kicker" id="vendorKicker">Global Speed · Спринт и скорость</div>
+              <h3 id="vendorTitle">Global Speed — требуется видео клиента</h3>
+              <p id="vendorDesc">Свежего промо-ролика моложе 3 лет от Global Speed на YouTube нет — замени URL на свой видеофайл.</p>
+            </div>
+            <div id="vendorExtraLinks"><a class="btn" href="https://www.youtube.com/results?search_query=Global+Speed+timing+gates" target="_blank" rel="noopener">Поиск Global Speed</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot sans"><span>Медиа-слоты</span><span>Видео загружается при открытии слайда</span></div>
+
+    </section>
+    <!-- 22 -->
+    <section class="slide " data-title="Поэтапный запуск и регуляторика">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">22 · Запуск</div>
+          <h2 class="title rv" style="--d:1">Поэтапный запуск: от ядра к полной платформе</h2>
+          
+        </div>
+        <span class="badge sans">22 / 23</span>
+      </div>
+      <div class="body sans">
+        <div class="phases"><article class="phase rv" style="--d:2"><div class="phase__n">Фаза 1</div><h3>Диагностическое ядро</h3><ul class="ticks"><li>Силовые платформы и тест прыжка</li><li>Педобарография и стабилометрия</li><li>Сенсорный корт</li><li>Пилот с 1–2 падел-клубами</li></ul></article><article class="phase rv" style="--d:3"><div class="phase__n">Фаза 2</div><h3>Стельки и биомеханика</h3><ul class="ticks"><li>3D-скан стопы + динамическое давление</li><li>Партнёрское, затем своё производство</li><li>Анализ походки с видео</li></ul></article><article class="phase rv" style="--d:4"><div class="phase__n">Фаза 3</div><h3>Клиника и longevity</h3><ul class="ticks"><li>CPET и полный паспорт движения</li><li>Маршруты с врачами медцентра</li><li>Программы healthspan с калибровкой</li></ul></article></div>
+        <div class="grid-2">
+          <div class="reg rv" style="--d:5"><div class="kicker">Регуляторика</div><p>Медицинская часть — по лицензии DHA. С 2026 года longevity-услуги в Дубае требуют авторизации DLA. Конфигурацию лицензий прорабатываем с юристом до запуска.</p></div>
+          <div class="reg reg--accent rv" style="--d:6"><div class="kicker">Метрология и данные</div><p>Ежедневное обнуление, журналы калибровки, единый формат паспорта. Без этого повторный замер нельзя сравнить с базовым.</p></div>
+        </div>
+      </div>
+      <div class="foot sans"><span>Финансовая модель — отдельным документом</span><span>Каждая фаза окупает следующую по мере загрузки</span></div>
+
+    </section>
+    <!-- 23 -->
+    <section class="slide slide--cover slide--final" data-title="Формула вечного движения">
+      <div class="cover-photo cover-photo--final" aria-hidden="true"><img src="lab.jpg" alt="" /></div>
+      <div class="cover-inner">
+        <div class="cover-kicker sans rv" style="--d:0">Human Performance &amp; Biomechanics · Дубай</div>
+        <h1 class="cover-title rv" style="--d:1">Тело можно измерить.<br/><em>Значит, им можно управлять.</em></h1>
+        <div class="final-grid sans">
+          <div class="final-card rv" style="--d:3"><div class="kicker">Что предлагаем</div><p>Новую вертикаль медицинского центра: лаборатория движения, стельки и longevity-маршруты на одной платформе.</p></div>
+          <div class="final-card rv" style="--d:4"><div class="kicker">Кто запускает</div><p>Business Development &amp; Technical Project Manager: 13 лет в технических продажах измерительного оборудования (MTS Systems, HBK, ZwickRoell).</p></div>
+          <div class="final-card rv" style="--d:5"><div class="kicker">Следующий шаг</div><p>Выбор площадки и конфигурации фазы 1, затем спецификация оборудования и финансовая модель.</p></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+  <nav class="dock sans" aria-label="Навигация">
+    <div class="nav-group"><button id="gridBtn" type="button" class="btn">Сетка (G)</button><button id="fsBtn" type="button" class="btn">Полный экран (F)</button><span id="slideName" class="slide-name"></span></div>
+    <div class="nav-group">
+      <button id="prevBtn" type="button" class="btn">← Назад</button>
+      <span id="counter" class="counter">01 / 23</span>
+      <button id="nextBtn" type="button" class="btn btn--primary">Далее →</button>
+    </div>
+  </nav>
+  <div id="modal" class="modal sans" role="dialog" aria-modal="true" aria-label="Все слайды">
+    <div class="modal__inner">
+      <div class="modal__top"><div><div class="kicker" style="color:var(--sand)">Навигация</div><h2 class="title" style="color:#fbf9f5;">Все 23 слайда</h2></div><button id="closeBtn" type="button" class="btn">Закрыть (Esc)</button></div>
+      <div id="tiles" class="modal__grid"></div>
+    </div>
+  </div>
+  <script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let idx = 0;
+  const $ = id => document.getElementById(id);
+  const bar = $('bar'), counter = $('counter'), nameEl = $('slideName');
+  const prevBtn = $('prevBtn'), nextBtn = $('nextBtn'), modal = $('modal'), tiles = $('tiles');
+  const pad = n => String(n).padStart(2, '0');
+
+  // count-up numbers
+  const fmt = (v, el) => {
+    const dec = Number(el.dataset.dec || 0);
+    let s = v.toFixed(dec).replace('.', ',');
+    if (el.dataset.fmt === 'space') s = s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    return s;
+  };
+  const runCounters = slide => {
+    slide.querySelectorAll('[data-count]').forEach(el => {
+      const target = Number(el.dataset.count);
+      const t0 = performance.now() + 250, dur = 1400;
+      el.textContent = fmt(0, el);
+      const tick = now => {
+        const p = Math.min(1, Math.max(0, (now - t0) / dur));
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(target * e, el);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  };
+
+  // hero cycle
+  const heroCycle = $('heroCycle');
+  if (heroCycle) {
+    const items = [
+      ['Измеряем, как тело двигается', 'Сила, скорость, опора и выносливость в цифрах, а не на глаз.'],
+      ['Аппаратные комплексы и сенсорика', 'Силовые платформы, датчики давления, газоанализ и реактивные корты.'],
+      ['Спортивная медицина и реабилитация', 'Управляемое восстановление и профилактика травм через повторную калибровку.'],
+      ['Превентивное долголетие', 'Сохраняем рабочий ресурс тела и качество движения на десятилетия.']
+    ];
+    let k = 0;
+    setInterval(() => {
+      if (document.hidden || !slides[0].classList.contains('is-active')) return;
+      heroCycle.classList.add('is-switching');
+      setTimeout(() => {
+        k = (k + 1) % items.length;
+        $('heroCycleTitle').textContent = items[k][0];
+        $('heroCycleDesc').textContent = items[k][1];
+        heroCycle.classList.remove('is-switching');
+      }, 1000);
+    }, 4800);
+  }
+
+  // age curve
+  const slider = $('ageSlider');
+  if (slider) {
+    const minAge = 25, maxAge = 85, xL = 48, xR = 616, yT = 28, yB = 196;
+    const strengthAt = a => Math.max(36, 98 - Math.pow(Math.max(0, a - 25) / 60, 1.28) * 44);
+    const speedAt = a => Math.max(22, 99 - Math.pow(Math.max(0, a - 25) / 60, 1.05) * 68);
+    const protocolAt = a => Math.min(99, speedAt(a) + 6 + Math.max(0, (a - 38) / 47) * 16);
+    const toX = a => xL + ((a - minAge) / (maxAge - minAge)) * (xR - xL);
+    const toY = v => yB - ((v - 20) / 80) * (yB - yT);
+    const build = (fn, closed) => {
+      const p = [];
+      for (let a = minAge; a <= maxAge; a += 2) p.push(`${a === minAge ? 'M' : 'L'}${toX(a).toFixed(1)},${toY(fn(a)).toFixed(1)}`);
+      if (closed) p.push(`L${xR},${yB} L${xL},${yB} Z`);
+      return p.join(' ');
+    };
+    $('pathStrength').setAttribute('d', build(strengthAt));
+    $('pathBaseline').setAttribute('d', build(speedAt));
+    $('pathProtocol').setAttribute('d', build(protocolAt));
+    $('areaProtocol').setAttribute('d', build(protocolAt, true));
+    document.querySelector('.curve-ticks').innerHTML = [30, 40, 50, 60, 70, 80].map(a => `<text x="${toX(a)}" y="212" text-anchor="middle">${a}</text>`).join('');
+    const update = age => {
+      const x = toX(age), base = speedAt(age), proto = protocolAt(age), str = strengthAt(age);
+      $('curveAgeBadge').textContent = `Возраст: ${age} лет`;
+      $('ageSliderValue').textContent = `${age} лет`;
+      ['x1', 'x2'].forEach(a => $('markerLine').setAttribute(a, x.toFixed(1)));
+      $('dotBaseline').setAttribute('cx', x.toFixed(1)); $('dotBaseline').setAttribute('cy', toY(base).toFixed(1));
+      $('dotProtocol').setAttribute('cx', x.toFixed(1)); $('dotProtocol').setAttribute('cy', toY(proto).toFixed(1));
+      $('metricBaseline').textContent = `${Math.round(base)}%`;
+      $('descBaseline').textContent = `Отстаёт от силы на ${Math.round(str - base)} п.п.`;
+      $('metricLatency').textContent = `${Math.round(138 + Math.max(0, age - 25) * 1.35)} мс`;
+      $('descLatency').textContent = age < 40 ? 'Быстрый старт — фиксируем эталон.' : age < 60 ? 'Риск при смене опоры.' : 'Критично для защиты от падений.';
+      $('metricGain').textContent = `+${Math.round(proto - base)} п.п.`;
+      $('curvePlainSummary').textContent = age < 40 ? `В ${age} лет запас высокий — самое время записать свой эталон.` : age < 60 ? `В ${age} лет скорость уже падает быстрее силы.` : `В ${age} лет разрыв максимальный — скорость опоры решает.`;
+      document.querySelectorAll('.age-preset').forEach(b => b.classList.toggle('is-active', Number(b.dataset.age) === age));
+    };
+    document.querySelectorAll('.age-preset').forEach(b => b.addEventListener('click', () => { slider.value = b.dataset.age; update(Number(b.dataset.age)); }));
+    slider.addEventListener('input', e => update(Number(e.target.value)));
+    update(45);
+  }
+
+  // vendors video
+  const vendorData = {
+    globalspeed: { embed: 'https://www.youtube.com/embed/utDbwpLrG6g', kicker: 'Global Speed · Спринт и скорость', title: 'Global Speed — требуется видео клиента', desc: 'Свежего промо-ролика моложе 3 лет от Global Speed на YouTube нет — замени URL на свой видеофайл.', url: 'https://www.youtube.com/results?search_query=Global+Speed+timing+gates', btn: 'Поиск Global Speed' },
+    tekscan: { embed: 'https://www.youtube.com/embed/utDbwpLrG6g', kicker: 'Опора и стопа · 2024', title: 'X5 Foot Scanner & Insoles (2024)', desc: 'Короткий ролик сканирования стопы и кастомизации стелек (временная замена для Tekscan).', url: 'https://www.youtube.com/watch?v=utDbwpLrG6g', btn: 'Открыть на YouTube' },
+    delsys: { embed: 'https://www.youtube.com/embed/DkBTB5Xu7Cc', kicker: 'Delsys · 2025', title: 'Delsys Trigno Discover 2.0 (2025)', desc: 'Работа беспроводной ЭМГ-системы и настройка сенсоров.', url: 'https://www.youtube.com/watch?v=DkBTB5Xu7Cc', btn: 'Открыть на YouTube' },
+    cases: { embed: 'https://www.youtube.com/embed/qV2L2h0YP0s', kicker: 'Силовые платформы · 2026', title: 'PlateMate Force Plates (2026)', desc: 'Сверхкороткая демонстрация силовых платформ в зале (11 сек).', url: 'https://www.youtube.com/watch?v=qV2L2h0YP0s', btn: 'Открыть на YouTube' }
+  };
+  const frame = $('vendorFrame');
+  document.querySelectorAll('.vendor-tab').forEach(tab => tab.addEventListener('click', () => {
+    const it = vendorData[tab.dataset.vendor]; if (!it) return;
+    document.querySelectorAll('.vendor-tab').forEach(t => t.classList.toggle('is-active', t === tab));
+    frame.src = it.embed; frame.dataset.src = it.embed;
+    $('vendorKicker').textContent = it.kicker; $('vendorTitle').textContent = it.title; $('vendorDesc').textContent = it.desc;
+    $('vendorExtraLinks').innerHTML = `<a class="btn" href="${it.url}" target="_blank" rel="noopener">${it.btn}</a>`;
+  }));
+
+  // lab hotspots
+  const labFrame = $('labFrame');
+  if (labFrame) {
+    const spots = [
+      { x: 10, y: 50, tag: 'Видео', title: 'Высокоскоростной видеоанализ', desc: 'Камеры на штативах снимают движение во фронтальной и сагиттальной плоскостях. Видео синхронизировано с графиками сил — клиент видит технику и цифры на одном экране.', spec: 'Синхронное видео + данные датчиков', metrics: ['Техника движения', 'Компенсации', 'Наглядный отчёт'], go: 'Захват движения и силовые платформы' },
+      { x: 24.5, y: 57, tag: 'Нейромышечный отклик', title: 'Беспроводная ЭМГ', desc: 'Поверхностные датчики пишут электрическую активность мышц синхронно с платформами и камерами: видно, какая мышца включается первой и с каким опозданием.', spec: 'Беспроводные датчики · синхронизация с mocap', metrics: ['Время включения мышц', 'Амплитуда активации', 'Координация'], go: 'Прыжок, мощность и ЭМГ' },
+      { x: 33.5, y: 45, tag: 'Геометрия тела', title: '3D-сканер тела и позвоночника', desc: 'Оптическая стойка за секунды строит 3D-модель спины и тела. Без рентгеновского излучения, поэтому замер можно повторять при каждом визите.', spec: 'Бесконтактно · без излучения', metrics: ['Осанка и асимметрии', 'Пропорции тела', 'Динамика между замерами'], go: 'Оптическая топография и антропометрия' },
+      { x: 50.5, y: 72, tag: 'Динамика', title: 'Дорожка силовых платформ', desc: 'Платформы, утопленные в пол, фиксируют реакцию опоры при ходьбе, беге и прыжках. Клиент просто проходит по дорожке — без датчиков на теле.', spec: 'Сила по 3 осям · частота от 1000 Гц', metrics: ['Реакция опоры (GRF)', 'Импульс и RFD', 'Время контакта', 'Асимметрия'], go: 'Захват движения и силовые платформы' },
+      { x: 52, y: 42, tag: 'Цифровое ядро', title: 'Единый паспорт движения', desc: 'Все сигналы — камеры, платформы, ЭМГ, газоанализ — сводятся в один синхронный протокол и сравниваются с нормой и прошлыми замерами клиента.', spec: 'Повторная калибровка каждые 3–6 месяцев', metrics: ['Синхронизация сигналов', 'Сравнение с нормой', 'Отчёт клиенту'], go: 'Маршрут клиента' },
+      { x: 58, y: 24, tag: 'Кинематика', title: '3D-захват движения (Motion Capture)', desc: 'Инфракрасные камеры на потолочной ферме видят светоотражающие маркеры на теле и восстанавливают движение в 3D: каждый сустав, каждый сегмент.', spec: 'Типично 100–250 Гц · субмиллиметровая точность', metrics: ['Углы суставов', 'Траектории сегментов', 'Симметрия шага'], go: 'Захват движения и силовые платформы' },
+      { x: 68.5, y: 46, tag: 'Физиология', title: 'Спироэргометрия (CPET)', desc: 'Газоанализатор и велоэргометр: клиент дышит в маску под нарастающей нагрузкой, система по каждому вдоху считает потребление кислорода и выделение CO₂.', spec: 'Анализ газов breath-by-breath', metrics: ['VO2 max', 'Вентиляционные пороги', 'Пульсовые зоны'], go: 'Спироэргометрия (CPET)' },
+      { x: 82, y: 70, tag: 'Опора и баланс', title: 'Стабилометрическая платформа', desc: 'Платформа с поручнями записывает микроколебания центра давления в стойке: с открытыми и закрытыми глазами, на двух и на одной ноге.', spec: 'Тесты баланса и риска падений', metrics: ['Площадь колебаний CoP', 'Скорость CoP', 'Вклад зрения и вестибулярки'], go: 'Опора: педобарография и стабилометрия' },
+      { x: 93.5, y: 50, tag: 'Опора и баланс', title: 'Компьютерная педобарография', desc: 'Карта давления под стопой в статике и в шаге: где перегруз, как перекатывается стопа и нужна ли индивидуальная стелька.', spec: 'Матрица сенсоров давления', metrics: ['Пики давления', 'Траектория CoP в шаге', 'Подбор стелек'], go: 'Индивидуальные стельки: от скана до продукта' }
+    ];
+    const wrap = $('labSpots'), pop = $('labPop'), popBody = $('labPopBody'), countEl = $('labCount'), dotsEl = $('labDots'), tourBtn = $('labTour'), prevSpot = $('labPrev');
+    const visited = new Set(); let openIdx = -1, lastIdx = -1;
+    const plus = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    const buttons = spots.map((sp, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hotspot sans' + (sp.x > 80 ? ' hotspot--edge-r' : sp.x < 20 ? ' hotspot--edge-l' : '');
+      b.style.setProperty('--x', sp.x + '%'); b.style.setProperty('--y', sp.y + '%'); b.style.setProperty('--i', i);
+      b.setAttribute('aria-label', sp.title);
+      b.innerHTML = `<span class="hotspot__core">${plus}</span><span class="hotspot__label">${sp.title}</span>`;
+      b.addEventListener('click', e => { e.stopPropagation(); openIdx === i ? closePop() : openPop(i); });
+      wrap.appendChild(b); return b;
+    });
+    dotsEl.innerHTML = spots.map(() => '<i></i>').join('');
+    const updateProgress = () => {
+      countEl.textContent = `Изучено ${visited.size} / ${spots.length}`;
+      Array.from(dotsEl.children).forEach((d, k) => d.classList.toggle('is-on', visited.has(k)));
+      prevSpot.disabled = visited.size === 0;
+      tourBtn.textContent = visited.size === 0 ? 'Начать обзор →' : visited.size === spots.length ? 'Сначала ↺' : 'Следующий →';
+    };
+    const placePop = i => {
+      if (window.matchMedia('(max-width: 860px)').matches) return;
+      const fw = labFrame.clientWidth, fh = labFrame.clientHeight, pw = pop.offsetWidth, ph = pop.offsetHeight, gap = 30, m = 12;
+      const x = spots[i].x / 100 * fw, y = spots[i].y / 100 * fh;
+      let left = x < fw * 0.55 ? x + gap : x - gap - pw;
+      left = Math.max(m, Math.min(fw - pw - m, left));
+      let top = Math.max(m + 60, Math.min(fh - ph - m, y - ph / 2));
+      pop.style.left = left + 'px'; pop.style.top = top + 'px';
+    };
+    function openPop(i) {
+      const sp = spots[i];
+      openIdx = i; lastIdx = i; visited.add(i);
+      buttons.forEach((b, k) => { b.classList.toggle('is-open', k === i); b.classList.toggle('is-visited', visited.has(k)); });
+      popBody.innerHTML = `
+        <div class="lab-pop__tag"><span class="lab-pop__num">${pad(i + 1)}/${pad(spots.length)}</span>${sp.tag}</div>
+        <h3>${sp.title}</h3><p>${sp.desc}</p>
+        <div class="lab-pop__spec">${sp.spec}</div>
+        <div>
+          <div class="lab-pop__metrics">${sp.metrics.map(m => `<span>${m}</span>`).join('')}</div>
+          <div class="lab-pop__actions">
+            <button type="button" class="btn" data-go>Подробнее на слайде →</button>
+            <span class="lab-pop__nav"><button type="button" class="btn" data-prev>‹ Назад</button><button type="button" class="btn btn--primary" data-next>Далее ›</button></span>
+          </div>
+        </div>`;
+      popBody.querySelector('[data-go]').addEventListener('click', () => { const t = slides.findIndex(s => s.dataset.title === sp.go); if (t >= 0) render(t); });
+      popBody.querySelector('[data-next]').addEventListener('click', () => openPop((i + 1) % spots.length));
+      popBody.querySelector('[data-prev]').addEventListener('click', () => openPop((i - 1 + spots.length) % spots.length));
+      pop.classList.remove('is-open'); void pop.offsetWidth; placePop(i); pop.classList.add('is-open');
+      labFrame.classList.add('has-open'); updateProgress();
+    }
+    function closePop() { openIdx = -1; pop.classList.remove('is-open'); labFrame.classList.remove('has-open'); buttons.forEach(b => b.classList.remove('is-open')); }
+    pop.addEventListener('click', e => e.stopPropagation());
+    $('labPopClose').addEventListener('click', closePop);
+    labFrame.addEventListener('click', closePop);
+    tourBtn.addEventListener('click', () => {
+      if (visited.size === spots.length) { visited.clear(); buttons.forEach(b => b.classList.remove('is-visited')); return openPop(0); }
+      const n = spots.findIndex((_, k) => !visited.has(k) && k > openIdx);
+      openPop(n >= 0 ? n : spots.findIndex((_, k) => !visited.has(k)));
+    });
+    prevSpot.addEventListener('click', () => { const base = openIdx >= 0 ? openIdx : (lastIdx >= 0 ? lastIdx + 1 : 0); openPop((base - 1 + spots.length) % spots.length); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
+    document.addEventListener('deck:render', closePop);
+    window.addEventListener('resize', () => { if (openIdx >= 0) placePop(openIdx); });
+    updateProgress();
+  }
+
+  // navigation
+  function render(i) {
+    idx = Math.max(0, Math.min(total - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('is-active', k === idx));
+    counter.textContent = `${pad(idx + 1)} / ${pad(total)}`;
+    nameEl.textContent = slides[idx].dataset.title || '';
+    bar.style.width = `${((idx + 1) / total) * 100}%`;
+    prevBtn.disabled = idx === 0; nextBtn.disabled = idx === total - 1;
+    Array.from(tiles.children).forEach((t, k) => t.classList.toggle('is-current', k === idx));
+    if (frame) { const onVideo = slides[idx].contains(frame); if (onVideo && !frame.src) frame.src = frame.dataset.src; if (!onVideo && frame.src) frame.removeAttribute('src'); }
+    runCounters(slides[idx]);
+    try { history.replaceState(null, '', '#' + (idx + 1)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('deck:render', { detail: idx }));
+  }
+  slides.forEach((s, k) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tile';
+    b.innerHTML = `<small>${pad(k + 1)}</small><span>${s.dataset.title || ('Слайд ' + (k + 1))}</span>`;
+    b.addEventListener('click', () => { render(k); modal.classList.remove('is-open'); });
+    tiles.appendChild(b);
+  });
+  prevBtn.addEventListener('click', () => render(idx - 1));
+  nextBtn.addEventListener('click', () => render(idx + 1));
+  $('gridBtn').addEventListener('click', () => modal.classList.add('is-open'));
+  $('closeBtn').addEventListener('click', () => modal.classList.remove('is-open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('is-open'); });
+  const toggleFs = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); else document.exitFullscreen(); };
+  $('fsBtn').addEventListener('click', toggleFs);
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'Escape') return modal.classList.remove('is-open');
+    if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') { e.preventDefault(); return modal.classList.toggle('is-open'); }
+    if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') return toggleFs();
+    if (modal.classList.contains('is-open')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && e.target.tagName !== 'BUTTON')) { e.preventDefault(); render(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); render(idx - 1); }
+    if (e.key === 'Home') render(0);
+    if (e.key === 'End') render(total - 1);
+  });
+  let tx = null;
+  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60 && !e.target.closest('.lab-stage, input')) render(idx + (dx < 0 ? 1 : -1)); tx = null; });
+  const start = parseInt((location.hash || '').slice(1), 10);
+  render(Number.isFinite(start) ? start - 1 : 0);
+})();
+</script>
+</body>
+</html>
