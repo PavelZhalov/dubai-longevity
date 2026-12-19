@@ -282,8 +282,8 @@
 
 
     /* --- Slide 07: Lab map with hotspots --- */
-    .slide--lab { padding: 0; border: none; background: var(--chocolate); overflow: hidden; gap: 0; }
-    .lab-stage { position: absolute; inset: 0; container-type: size; display: flex; align-items: center; justify-content: center; }
+    .slide--lab { padding: 0; border: none; background: var(--chocolate); overflow: hidden; overflow: clip; gap: 0; }
+    .lab-stage { position: absolute; inset: 0; overflow: hidden; overflow: clip; container-type: size; display: flex; align-items: center; justify-content: center; }
     .lab-frame { position: relative; width: min(100cqw, calc(100cqh * 1.7769)); aspect-ratio: 1672 / 941; }
     .lab-frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 45%; }
     .slide--lab.is-active .lab-frame__img { animation: labReveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -320,6 +320,9 @@
       box-shadow: 0 6px 18px rgba(24, 20, 16, 0.2); transition: transform 0.2s ease;
     }
     .lab-tour:hover { transform: translateY(-1px); }
+    .lab-tour--ghost { background: rgba(250, 248, 244, 0.94); color: var(--espresso); border-color: var(--hairline); }
+    .lab-tour:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .lab-pop__nav { display: flex; gap: 6px; }
 
     .hotspot {
       position: absolute; left: var(--x); top: var(--y); z-index: 4;
@@ -356,10 +359,14 @@
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
     .hotspot:hover .hotspot__label, .hotspot:focus-visible .hotspot__label { opacity: 1; transform: translate(-50%, 0); }
+    .hotspot--edge-r .hotspot__label { left: auto; right: -6px; transform: translate(0, 4px); }
+    .hotspot--edge-l .hotspot__label { left: -6px; transform: translate(0, 4px); }
+    .hotspot--edge-r:hover .hotspot__label, .hotspot--edge-l:hover .hotspot__label,
+    .hotspot--edge-r:focus-visible .hotspot__label, .hotspot--edge-l:focus-visible .hotspot__label { transform: translate(0, 0); }
     .hotspot.is-open .hotspot__label { opacity: 0; }
 
     .lab-pop {
-      position: absolute; z-index: 8; width: 330px; max-width: calc(100% - 24px);
+      position: absolute; z-index: 8; width: 370px; max-width: calc(100% - 24px);
       background: var(--bg-card); color: var(--text-ink); border: 1px solid var(--hairline); border-radius: 14px;
       padding: 18px 20px 16px; box-shadow: 0 24px 60px rgba(24, 20, 16, 0.32);
       opacity: 0; visibility: hidden; transform: translateY(8px) scale(0.97);
@@ -379,7 +386,7 @@
     .lab-pop__metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .lab-pop__metrics span { font-size: 11.5px; font-weight: 600; padding: 5px 9px; border-radius: 999px; background: var(--bg-paper); border: 1px solid var(--hairline); color: var(--espresso); }
     .lab-pop__actions { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--hairline); padding-top: 12px; }
-    .lab-pop__actions .btn { padding: 7px 12px; font-size: 12px; }
+    .lab-pop__actions .btn { padding: 7px 12px; font-size: 12px; white-space: nowrap; }
     .lab-pop__body > * { animation: labPopItem 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .lab-pop__body > *:nth-child(2) { animation-delay: 0.04s; }
     .lab-pop__body > *:nth-child(3) { animation-delay: 0.08s; }
@@ -605,6 +612,7 @@
       </div>
       <div class="lab-foot sans">
         <div class="lab-progress"><span id="labCount">Изучено 0 / 9</span><span class="lab-dots" id="labDots"></span></div>
+        <button type="button" class="lab-tour lab-tour--ghost" id="labPrev" disabled>← Предыдущий</button>
         <button type="button" class="lab-tour" id="labTour">Начать обзор →</button>
       </div>
     </section>
@@ -1178,6 +1186,8 @@
         const countEl = document.getElementById('labCount');
         const dotsEl = document.getElementById('labDots');
         const tourBtn = document.getElementById('labTour');
+        const prevSpotBtn = document.getElementById('labPrev');
+        let lastIdx = -1;
         const visited = new Set();
         let openIdx = -1;
 
@@ -1185,7 +1195,7 @@
         const buttons = spots.map((sp, i) => {
           const b = document.createElement('button');
           b.type = 'button';
-          b.className = 'hotspot sans';
+          b.className = 'hotspot sans' + (sp.x > 80 ? ' hotspot--edge-r' : sp.x < 20 ? ' hotspot--edge-l' : '');
           b.style.setProperty('--x', sp.x + '%');
           b.style.setProperty('--y', sp.y + '%');
           b.style.setProperty('--i', i);
@@ -1200,6 +1210,7 @@
         const updateProgress = () => {
           countEl.textContent = `Изучено ${visited.size} / ${spots.length}`;
           Array.from(dotsEl.children).forEach((d, k) => d.classList.toggle('is-on', visited.has(k)));
+          prevSpotBtn.disabled = visited.size === 0;
           tourBtn.textContent = visited.size === 0 ? 'Начать обзор →' : visited.size === spots.length ? 'Сначала ↺' : 'Следующий →';
         };
 
@@ -1219,6 +1230,7 @@
         const openPop = i => {
           const sp = spots[i];
           openIdx = i;
+          lastIdx = i;
           visited.add(i);
           buttons.forEach((b, k) => { b.classList.toggle('is-open', k === i); b.classList.toggle('is-visited', visited.has(k)); });
           popBody.innerHTML = `
@@ -1230,7 +1242,10 @@
               <div class="lab-pop__metrics">${sp.metrics.map(m => `<span>${m}</span>`).join('')}</div>
               <div class="lab-pop__actions">
                 <button type="button" class="btn" data-lab-go>Подробнее на слайде →</button>
-                <button type="button" class="btn btn--primary" data-lab-next>Далее ›</button>
+                <span class="lab-pop__nav">
+                  <button type="button" class="btn" data-lab-prev aria-label="Предыдущий">‹ Назад</button>
+                  <button type="button" class="btn btn--primary" data-lab-next>Далее ›</button>
+                </span>
               </div>
             </div>`;
           popBody.querySelector('[data-lab-go]').addEventListener('click', () => {
@@ -1238,6 +1253,7 @@
             if (target >= 0) render(target);
           });
           popBody.querySelector('[data-lab-next]').addEventListener('click', () => openPop((i + 1) % spots.length));
+          popBody.querySelector('[data-lab-prev]').addEventListener('click', () => openPop((i - 1 + spots.length) % spots.length));
           pop.classList.remove('is-open');
           void pop.offsetWidth;
           placePop(i);
@@ -1260,6 +1276,10 @@
           if (visited.size === spots.length) { visited.clear(); buttons.forEach(b => b.classList.remove('is-visited')); return openPop(0); }
           const next = spots.findIndex((_, k) => !visited.has(k) && k > openIdx);
           openPop(next >= 0 ? next : spots.findIndex((_, k) => !visited.has(k)));
+        });
+        prevSpotBtn.addEventListener('click', () => {
+          const base = openIdx >= 0 ? openIdx : (lastIdx >= 0 ? lastIdx + 1 : 0);
+          openPop((base - 1 + spots.length) % spots.length);
         });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
         document.addEventListener('deck:render', closePop);
