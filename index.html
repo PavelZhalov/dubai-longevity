@@ -337,6 +337,12 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .report__legend i{display:inline-block;width:14px;height:7px;border-radius:4px;margin-right:6px;vertical-align:middle}
 .lg-a{background:var(--bg-card-alt)}.lg-b{background:var(--sage)}
 
+/* back to lab */
+.back-lab{position:fixed;left:50%;top:30px;z-index:46;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border-radius:999px;border:1px solid var(--espresso);background:var(--espresso);color:#faf8f4;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 12px 30px rgba(24,20,16,.3);opacity:0;visibility:hidden;transform:translate(-50%,-12px);transition:opacity .35s ease,transform .45s var(--ease),visibility 0s linear .45s}
+.back-lab.is-shown{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .35s ease .5s,transform .45s var(--ease) .5s,visibility 0s}
+.back-lab__arrow{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(250,248,244,.16);transition:transform .25s var(--ease)}
+.back-lab:hover .back-lab__arrow{transform:translateX(-3px)}
+
 /* speaker notes */
 .notes{display:none}
 .btn--notes{display:none}
@@ -1231,6 +1237,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <button id="nextBtn" type="button" class="btn btn--primary">Далее →</button>
     </div>
   </nav>
+  <button id="backToLab" type="button" class="back-lab sans" aria-label="Вернуться к карте лаборатории"><span class="back-lab__arrow">←</span> Вернуться к карте лаборатории</button>
   <div id="notesPanel" class="notes-panel sans" aria-live="polite">
     <div class="notes-panel__top"><div><span class="kicker">Заметки докладчика</span> <span id="notesSlide" class="notes-panel__slide"></span></div><button id="notesClose" type="button" class="btn">Скрыть (N)</button></div>
     <div id="notesBody" class="notes-panel__body"></div>
@@ -1367,6 +1374,21 @@ body.show-notes-ui .btn--notes{display:inline-block}
     ];
     const wrap = $('labSpots'), pop = $('labPop'), popBody = $('labPopBody'), countEl = $('labCount'), dotsEl = $('labDots'), tourBtn = $('labTour'), prevSpot = $('labPrev');
     const visited = new Set(); let openIdx = -1, lastIdx = -1;
+    let backState = null;
+    const backBtn = $('backToLab');
+    const goBack = () => {
+      if (!backState) return;
+      const st = backState; backState = null; backBtn.classList.remove('is-shown');
+      render(st.lab);
+      setTimeout(() => openPop(st.spot), 650);
+    };
+    backBtn.addEventListener('click', goBack);
+    document.addEventListener('keydown', e => { if (e.key === 'Backspace' && backState && idx === backState.target) { e.preventDefault(); goBack(); } });
+    document.addEventListener('deck:render', e => {
+      if (!backState) return;
+      if (e.detail === backState.target) backBtn.classList.add('is-shown');
+      else { backState = null; backBtn.classList.remove('is-shown'); }
+    });
     const plus = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
     const buttons = spots.map((sp, i) => {
       const b = document.createElement('button');
@@ -1409,7 +1431,13 @@ body.show-notes-ui .btn--notes{display:inline-block}
             <span class="lab-pop__nav"><button type="button" class="btn" data-prev>‹ Назад</button><button type="button" class="btn btn--primary" data-next>Далее ›</button></span>
           </div>
         </div>`;
-      popBody.querySelector('[data-go]').addEventListener('click', () => { const t = slides.findIndex(s => s.dataset.title === sp.go); if (t >= 0) render(t); });
+      popBody.querySelector('[data-go]').addEventListener('click', () => {
+        const t = slides.findIndex(s => s.dataset.title === sp.go);
+        if (t < 0) return;
+        const labIdx = slides.findIndex(s => s.contains(labFrame));
+        backState = { lab: labIdx, spot: i, target: t };
+        render(t);
+      });
       popBody.querySelector('[data-next]').addEventListener('click', () => openPop((i + 1) % spots.length));
       popBody.querySelector('[data-prev]').addEventListener('click', () => openPop((i - 1 + spots.length) % spots.length));
       pop.classList.remove('is-open'); void pop.offsetWidth; placePop(i); pop.classList.add('is-open');
