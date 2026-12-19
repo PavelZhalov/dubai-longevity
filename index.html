@@ -337,6 +337,21 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .report__legend i{display:inline-block;width:14px;height:7px;border-radius:4px;margin-right:6px;vertical-align:middle}
 .lg-a{background:var(--bg-card-alt)}.lg-b{background:var(--sage)}
 
+/* speaker notes */
+.notes{display:none}
+.btn--notes{display:none}
+body.show-notes-ui .btn--notes{display:inline-block}
+.notes-panel{position:fixed;left:16px;right:16px;bottom:72px;z-index:45;max-height:40vh;overflow:auto;background:rgba(250,248,244,.98);border:1px solid var(--accent-line);border-radius:14px;box-shadow:0 20px 50px rgba(24,20,16,.25);padding:14px 20px 16px;transform:translateY(16px);opacity:0;visibility:hidden;transition:opacity .25s,transform .3s var(--ease),visibility 0s linear .3s}
+.notes-panel.is-open{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s var(--ease),visibility 0s}
+.notes-panel__top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.notes-panel__slide{font-size:12.5px;color:var(--text-muted)}
+.notes-panel__body{font-size:14.5px;line-height:1.55;color:var(--text-ink)}
+.n-time{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--sage);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.n-key{font-weight:700;color:var(--espresso);margin-bottom:6px}
+.notes-panel__body ul{margin:0 0 8px;padding-left:20px}
+.notes-panel__body li{margin:3px 0}
+.n-tr{font-style:italic;color:var(--sage)}
+
 /* dock & modal */
 .dock{position:fixed;left:0;right:0;bottom:0;height:64px;background:var(--bg-linen);border-top:1px solid var(--hairline);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:40}
 .nav-group{display:flex;align-items:center;gap:10px}
@@ -447,6 +462,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
       <div class="cover-author rv" style="--d:5"><span class="cover-author__line"></span><div><div class="cover-author__k sans">Автор проекта</div><div class="cover-author__name">Павел Жаловский</div></div></div>
       <div class="cover-meta sans rv" style="--d:6"><span>← → листать</span><span>·</span><span>G сетка</span><span>·</span><span>F полный экран</span></div>
 
+      <aside class="notes" hidden><div class="n-time">30 сек</div><div class="n-key">Задать тему: долголетие, которое можно измерить.</div><ul><li>Представься одной фразой и дай подзаголовку на слайде смениться пару раз — не торопись.</li><li>«Сегодня покажу, как превратить longevity из набора анализов в измеримую программу движения.»</li><li>Слово-якорь — Longevity. Произнеси его здесь и потом возвращайся к нему на ключевых слайдах.</li></ul><div class="n-tr">Переход: «Начну с того, почему говорить об этом именно сейчас и именно в Дубае.»</div></aside>
     </section>
     <!-- 02 -->
     <section class="slide " data-title="Почему сейчас: Дубай запускает регулятор долголетия">
@@ -479,6 +495,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
       </div>
       <div class="foot sans"><span>Источники: Dubai Media Office, Al Tamimi, Khaleej Times (11.2026), WAM</span><span>Рынок получает правила — выигрывает тот, кто придёт с измеримым продуктом</span></div>
 
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Рынок получает правила — это окно для тех, кто придёт с измеримым продуктом.</div><ul><li>10 июня 2026 года Дубай создал Dubai Longevity Authority — первый в мире профильный регулятор сектора.</li><li>Стратегия утверждена в сентябре: цель — рост сектора 31% в год и более 35 млрд дирхамов активности за 10 лет.</li><li>Важно для инвестора: без авторизации DLA longevity-услуги в Дубае вести нельзя. Регулятор будет требовать доказательности — а у нас всё в цифрах.</li><li>Падел: около 1 000 кортов в ОАЭ — это наша будущая аудитория.</li></ul><div class="n-tr">Переход: «Но что именно должно входить в longevity-продукт?»</div></aside>
     </section>
     <!-- 03 -->
     <section class="slide " data-title="Формула: топливо + шасси + калибровка">
@@ -523,6 +540,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
       </div>
       <div class="foot sans"><span>Синергия слоёв</span><span>Дополняем медицинский центр, а не конкурируем с ним</span></div>
 
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Большинство клиник работают с «топливом», мы добавляем «шасси».</div><ul><li>Пройди по формуле слева направо: биохимия + биомеханика + калибровка = годы активной жизни.</li><li>Метафора автомобиля: анализы проверяют топливо, но не говорят, выдержит ли подвеска дорогу.</li><li>Подчеркни: мы не конкурируем с медцентром, а дополняем его — анализы и капельницы остаются.</li></ul><div class="n-tr">Переход: «Почему движение так важно — пять цифр.»</div></aside>
     </section>
     <!-- 04 -->
     <section class="slide slide--dark" data-title="Пять цифр, которые меняют взгляд на долголетие">
@@ -557,6 +575,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
           </article></div></div>
       <div class="foot sans"><span>Все цифры — из рецензируемых исследований и данных ВОЗ</span><span>Каждую из этих метрик измеряет оборудование лаборатории</span></div>
 
+      <aside class="notes" hidden><div class="n-time">1,5 мин</div><div class="n-key">Движение предсказывает продолжительность жизни не хуже анализов, и его можно тренировать.</div><ul><li>Не читай все цифры. Выбери две самые сильные: сила хвата (сильнее предиктор, чем давление) и ×5 по кардиоформе.</li><li>Цифры появляются счётчиком — сделай паузу, дай им «добежать».</li><li>Если спросят про источники: JAMA, The Lancet, ВОЗ — подписаны под каждой карточкой.</li><li>Мысль: всё это лаборатория измеряет за один визит.</li></ul><div class="n-tr">Переход: «Самое неочевидное — что с возрастом раньше всего уходит.»</div></aside>
     </section>
     <!-- 05 -->
     <section class="slide " data-title="Скорость уходит раньше силы">
@@ -609,6 +628,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
       </div>
       <div class="foot sans"><span>Схема построена на типичных темпах: сила −1–2%/год, мощность −3–4%/год после 40</span><span>Значения иллюстративные, не диагноз</span></div>
 
+      <aside class="notes" hidden><div class="n-time">1–1,5 мин</div><div class="n-key">Скорость и мощность уходят раньше силы — именно они защищают от падений.</div><ul><li>Интерактив: нажми пресеты 32 → 45 → 60 → 75 и покажи, как растёт разрыв.</li><li>Сила теряется на 1–2% в год, мощность — на 3–4% после 40. Поэтому человек «вроде сильный», но не успевает поймать равновесие.</li><li>Зелёная линия — эффект протокола: разрыв можно сокращать.</li><li>Оговорка: модель иллюстративная, это не диагноз.</li></ul><div class="n-tr">Переход: «Как мы это упаковываем в бизнес.»</div></aside>
     </section>
     <!-- 06 -->
     <section class="slide " data-title="Платформа: три направления">
@@ -624,19 +644,19 @@ input[type=range]{accent-color:var(--sage);width:100%}
         <div class="pillars">
           <article class="pillar rv" style="--d:2">
             <div class="pillar__num">01</div>
-            <h3>Sports Diagnostics &amp; Human Performance</h3>
+            <h3>Спортивная диагностика и физическая форма</h3>
             <p>Силовые платформы, реактивные сенсорные корты, спироэргометрия. Профиль мощности, реакции и выносливости.</p>
             <div class="pillar__eq"><span>Силовые платформы</span><span>Сенсорный корт</span><span>CPET</span></div><div class="pillar__who">Для кого: спортивные клубы, падел, амбициозные любители 30–55</div>
           </article>
           <article class="pillar pillar--accent rv" style="--d:3">
             <div class="pillar__num">02</div>
-            <h3>Biomechanics &amp; Custom Orthotics</h3>
+            <h3>Биомеханика и индивидуальные стельки</h3>
             <p>Педобарография, 3D-скан стопы, анализ походки и собственное производство индивидуальных стелек.</p>
             <div class="pillar__eq"><span>Педобарография</span><span>3D-скан стопы</span><span>Производство</span></div><div class="pillar__who">Для кого: бегуны, люди с болью в стопе, колене и спине, ежедневная носка</div>
           </article>
           <article class="pillar pillar--dark rv" style="--d:4">
             <div class="pillar__num">03</div>
-            <h3>Clinical Integration &amp; Longevity</h3>
+            <h3>Клиническая интеграция и долголетие</h3>
             <p>Маршруты с врачами многопрофильного центра: базовый замер, программа, повторная калибровка каждые 3–6 месяцев.</p>
             <div class="pillar__eq"><span>Паспорт движения</span><span>Стабилометрия</span><span>Топография</span></div><div class="pillar__who">Для кого: пациенты центра 40+, программы healthspan и восстановления</div>
           </article>
@@ -645,6 +665,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
       </div>
       <div class="foot sans"><span>Human Performance &amp; Biomechanics</span><span>Новая вертикаль в экосистеме медицинского центра</span></div>
 
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Одна платформа — три направления, запускаются поэтапно на общих данных.</div><ul><li>01 — спортивная диагностика: клубы, падел, амбициозные любители.</li><li>02 — биомеханика и собственные стельки: диагностика превращается в физический продукт.</li><li>03 — клиническая интеграция: маршруты с врачами центра, пациенты 40+.</li><li>Акцент для инвестора: это новая вертикаль внутри его экосистемы, клиенты пересекаются с эстетикой.</li></ul><div class="n-tr">Переход: «Давай заглянем в саму лабораторию.»</div></aside>
     </section>
     <!-- 07 -->
     <section class="slide slide--lab" data-title="Карта лаборатории">
@@ -673,6 +694,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
         <button type="button" class="lab-tour" id="labTour">Начать обзор →</button>
       </div>
 
+      <aside class="notes" hidden><div class="n-time">1,5–2 мин</div><div class="n-key">Показать, как выглядит лаборатория и что делает каждый комплекс.</div><ul><li>Нажми «Начать обзор» и пройди 3–4 точки, не все девять: дорожка силовых платформ, захват движения, CPET, педобарография.</li><li>По каждой точке одна фраза: что измеряет и что это даёт клиенту.</li><li>Кнопка «Подробнее на слайде» уводит вперёд — на живом показе лучше не прыгать, а листать по порядку.</li></ul><div class="n-tr">Переход: «Теперь коротко по каждому типу оборудования.»</div></aside>
     </section>
     <!-- 08 -->
     <section class="slide " data-title="Захват движения и силовые платформы">
@@ -721,6 +743,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
         </div>
       </div>
       <div class="foot sans"><span>Кинематика + кинетика</span><span>Синхронный захват</span></div>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Захват движения и платформы видят нагрузку задолго до боли.</div><ul><li>Две кривые-горба — удар пяткой и толчок; асимметрия между ногами видна сразу.</li><li>Эталон — Mayo Clinic: 10 силовых платформ и 2 системы захвата движения в одной лаборатории.</li><li>Вендоры — Vicon, Qualisys, Bertec, AMTI, Kistler: мир хорошо известный, поставки и сервис понятны.</li></ul><div class="n-tr">Переход: «Следующее — мощность и скорость включения мышц.»</div></aside>
     </section>
     <!-- 09 -->
     <section class="slide " data-title="Прыжок, мощность и ЭМГ">
@@ -758,6 +781,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
         </div>
       </div>
       <div class="foot sans"><span>Сило-скоростной профиль</span><span>Объективный ретест</span></div>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Не «насколько сильный», а «насколько быстро включается».</div><ul><li>Тест прыжка занимает минуты: высота, скорость нарастания силы, асимметрия ног.</li><li>ЭМГ показывает, какая мышца включается первой и с каким опозданием.</li><li>Связь с longevity: именно мощность ловит человека, когда нога соскальзывает.</li><li>VALD ForceDecks уже используют в Дубае — это проверенный рынком инструмент.</li></ul><div class="n-tr">Переход: «От мощности — к опоре.»</div></aside>
     </section>
     <!-- 10 -->
     <section class="slide " data-title="Опора: педобарография и стабилометрия">
@@ -811,6 +835,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
         </div>
       </div>
       <div class="foot sans"><span>Сенсорика опоры</span><span>Основа для стелек</span></div>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Баланс — первая линия защиты от падений, а карта стопы — основа стелек.</div><ul><li>Слева — давление под стопой и траектория перекатывания, справа — колебания в стойке.</li><li>Падения — 684 000 смертей в год в мире по данным ВОЗ.</li><li>Мостик к направлению 02: эти же данные идут в дизайн индивидуальной стельки.</li></ul><div class="n-tr">Переход: «Отдельно — выносливость.»</div></aside>
     </section>
     <!-- 11 -->
     <section class="slide " data-title="Спироэргометрия (CPET)">
@@ -845,6 +870,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
         </div>
       </div>
       <div class="foot sans"><span>Метаболизм</span><span>Точные пороги</span></div>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">CPET превращает «больше кардио» в точные зоны пульса.</div><ul><li>Газоанализ по каждому вдоху на дорожке или велоэргометре: VO2 max и два порога.</li><li>Разница в смертности между низкой и элитной кардиоформой — в пять раз.</li><li>Это то, что уже предлагают премиальные longevity-клиники — у нас это часть общей картины, а не отдельный тест.</li></ul><div class="n-tr">Переход: «Геометрия тела — без рентгена.»</div></aside>
     </section>
     <!-- 12 -->
     <section class="slide " data-title="Оптическая топография и антропометрия">
@@ -886,6 +912,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
         </div>
       </div>
       <div class="foot sans"><span>Безопасный скрининг</span><span>Повторные сравнения</span></div>
+      <aside class="notes" hidden><div class="n-time">45 сек</div><div class="n-key">Безопасный скрининг, который можно повторять каждый визит.</div><ul><li>Оптическая топография строит рельеф спины на структурированном свете — без излучения.</li><li>Клиент видит изменения осанки своими глазами — это сильно удерживает.</li><li>Хорошо стыкуется с эстетическим направлением инвестора: визуальный результат.</li></ul><div class="n-tr">Переход: «И самое игровое — реакция.»</div></aside>
     </section>
     <!-- 13 -->
     <section class="slide " data-title="Сенсорные корты и реакция">
@@ -915,6 +942,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
         </div>
       </div>
       <div class="foot sans"><span>Реактивная среда</span><span>Геймификация удерживает клиента</span></div>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Падение — задача на скорость решения, и её можно тренировать как игру.</div><ul><li>Сенсоры загораются непредсказуемо, человек должен увидеть, решить и коснуться.</li><li>Геймификация удерживает клиента: к игре возвращаются охотнее, чем к упражнениям.</li><li>Сенсорная платформа подходит и для реабилитации, и для падела, и для 60+.</li></ul><div class="n-tr">Переход: «Теперь — как диагностика превращается в продукт.»</div></aside>
     </section>
     <!-- 14 -->
     <section class="slide " data-title="Индивидуальные стельки: от скана до продукта">
@@ -936,6 +964,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
       </div>
       <div class="foot sans"><span>Скан + давление: статика и динамика вместе</span><span>Повторяемый продукт с понятной экономикой</span></div>
 
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Стельки — повторяемый физический продукт с понятной экономикой.</div><ul><li>Пройди по пяти шагам: скан → давление → дизайн → производство → контроль.</li><li>Эталон — швейцарская Orthema: своё ЧПУ-производство, 50+ стран.</li><li>В ОАЭ DISC уже связывает анализ походки с 3D-печатными ортезами — модель работает.</li><li>Наш план: сначала партнёрское производство, затем своё.</li></ul><div class="n-tr">Переход: «Откуда возьмём первых клиентов.»</div></aside>
     </section>
     <!-- 15 -->
     <section class="slide " data-title="Падел — канал привлечения">
@@ -966,6 +995,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
       </div>
       <div class="foot sans"><span>Источники: WAM (05.2025), FIP (03.2024)</span><span>Тот же подход — для беговых клубов, гольфа и фитнес-сетей</span></div>
 
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Падел — быстрый вход к активной аудитории, но не весь проект.</div><ul><li>Около 1 000 кортов в ОАЭ, на первом Dubai Premier Padel P1 было 24 000 зрителей.</li><li>Предложение клубу: 20-минутная скрининг-батарея — прыжок, асимметрия, реакция, баланс, стопа.</li><li>Подчеркни: это один из каналов. Тот же формат работает с беговыми клубами, гольфом, фитнес-сетями.</li></ul><div class="n-tr">Переход: «Что происходит с клиентом после первого визита.»</div></aside>
     </section>
     <!-- 16 -->
     <section class="slide " data-title="Маршрут клиента">
@@ -993,6 +1023,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
       </div>
       <div class="foot sans"><span>Контур оценки</span><span>Клиент возвращается за следующим замером</span></div>
 
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Клиент возвращается за следующим замером — это и есть бизнес-модель.</div><ul><li>День 0 — базовый замер, 12 недель — курс, месяц 3 — повторный замер, далее калибровка каждые 3–6 месяцев.</li><li>Покажи пример паспорта: было → стало. Оговорись, что значения иллюстративные.</li><li>Главный тезис внизу: анализы крови не измеряют нагрузочный резерв, опору и реакцию — эту часть закрываем мы.</li></ul><div class="n-tr">Переход: «Кто в мире уже так работает.»</div></aside>
     </section>
     <!-- 17 -->
     <section class="slide " data-title="Мировые эталоны биомеханики">
@@ -1028,6 +1059,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
       </div>
       <div class="foot sans"><span>Бенчмарки</span><span>Источники: сайты клиник</span></div>
 
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">В лучших больницах мира биомеханика — часть протокола.</div><ul><li>Mayo Clinic, HSS в Нью-Йорке, Aspetar в Дохе — по одной фразе о каждой.</li><li>Aspetar — ближайший к нам пример из региона, FIFA Medical Centre of Excellence.</li><li>Мысль: мы переносим больничный стандарт в формат премиального медцентра.</li></ul><div class="n-tr">Переход: «А что делают сами longevity-клиники?»</div></aside>
     </section>
     <!-- 18 -->
     <section class="slide " data-title="Longevity-клиники мира">
@@ -1057,6 +1089,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
       </div>
       <div class="foot sans"><span>Источники: Fortune, Spa Business, Fitt Insider, UC Davis Health</span><span>Цены — по открытым данным</span></div>
 
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Премиальные longevity-клиники уже меряют движение, но скринингом.</div><ul><li>Biograph Питера Аттиа: от $7 500 в год, 6 часов диагностики, VO2 max и сила хвата.</li><li>UC Davis: базовая программа за $950 включает функциональный тест движения.</li><li>Вывод: движение стало стандартом чекапа, а инструментальная биомеханика с повторными замерами — пока редкость. Это наше окно.</li></ul><div class="n-tr">Переход: «И главное — что происходит в Дубае.»</div></aside>
     </section>
     <!-- 19 -->
     <section class="slide " data-title="Дубай: кто уже работает с движением">
@@ -1086,6 +1119,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
       </div>
       <div class="foot sans"><span>Источники: сайты клиник, Doctify, Khaleej Times (11.2026)</span><span>Наша ниша — мост между двумя мирами</span></div>
 
+      <aside class="notes" hidden><div class="n-time">1–1,5 мин</div><div class="n-key">В Дубае биомеханика и longevity существуют раздельно — мы их соединяем.</div><ul><li>DISC — самый сильный игрок в биомеханике: VALD, анализ походки Dynexus, ортезы.</li><li>Longevity-клиники (King&#x27;s College Hospital, GluCare, Sequoia) работают в основном с биохимией и кардио.</li><li>Белое пятно: никто не объединяет полную биомеханику, стельки и longevity-маршрут внутри многопрофильного медцентра.</li><li>Говори о конкурентах уважительно — инвестор может их знать лично.</li></ul><div class="n-tr">Переход: «Вот как это выглядит на карте рынка.»</div></aside>
     </section>
     <!-- 20 -->
     <section class="slide " data-title="Карта позиционирования">
@@ -1118,6 +1152,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
       </div>
       <div class="foot sans"><span>Схема качественная</span><span>Категории рынка, без оценки конкретных клиник</span></div>
 
+      <aside class="notes" hidden><div class="n-time">45 сек</div><div class="n-key">Мы — в правом верхнем углу: движение + контур повторных замеров.</div><ul><li>Две оси: фокус (биохимия ↔ движение) и формат (разовый тест ↔ контур).</li><li>Для инвестора: те же клиенты 35–60, которые уже ходят на эстетику, получают ещё одну причину возвращаться.</li><li>Защита позиции — данные: чем больше замеров, тем ценнее паспорт клиента.</li></ul><div class="n-tr">Переход: «Пара коротких видео, как оборудование работает вживую.»</div></aside>
     </section>
     <!-- 21 -->
     <section class="slide " data-title="Видео-референсы вендоров">
@@ -1150,6 +1185,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
       </div>
       <div class="foot sans"><span>Медиа-слоты</span><span>Видео загружается при открытии слайда</span></div>
 
+      <aside class="notes" hidden><div class="n-time">1 мин, по желанию</div><div class="n-key">Показать оборудование в работе.</div><ul><li>Включи один ролик (Delsys или силовые платформы), не все.</li><li>Если время поджимает — пропусти слайд.</li><li>Перед показом проверь интернет: видео грузятся с YouTube.</li></ul><div class="n-tr">Переход: «Как мы предлагаем запускаться.»</div></aside>
     </section>
     <!-- 22 -->
     <section class="slide " data-title="Поэтапный запуск и регуляторика">
@@ -1170,6 +1206,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
       </div>
       <div class="foot sans"><span>Финансовая модель — отдельным документом</span><span>Каждая фаза окупает следующую по мере загрузки</span></div>
 
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Поэтапный запуск снижает риск: каждая фаза окупает следующую.</div><ul><li>Фаза 1 — диагностическое ядро и пилот с 1–2 падел-клубами.</li><li>Фаза 2 — стельки и анализ походки. Фаза 3 — CPET и маршруты с врачами.</li><li>Регуляторика: медицинская часть по лицензии DHA, longevity-услуги требуют авторизации DLA — прорабатываем с юристом до запуска.</li><li>Финансовую модель предложи показать отдельной встречей.</li></ul><div class="n-tr">Переход: «И последнее.»</div></aside>
     </section>
     <!-- 23 -->
     <section class="slide slide--cover slide--final" data-title="Формула вечного движения">
@@ -1183,16 +1220,21 @@ input[type=range]{accent-color:var(--sage);width:100%}
         </div>
       </div>
 
+      <aside class="notes" hidden><div class="n-time">30 сек</div><div class="n-key">Закрыть одной мыслью и договориться о следующем шаге.</div><ul><li>Прочитай заголовок вслух: «Тело можно измерить. Значит, им можно управлять.»</li><li>Назови конкретный следующий шаг: выбор площадки и конфигурации фазы 1.</li><li>Замолчи и дай инвестору задать вопросы.</li></ul><div class="n-tr">Переход: Вопросы и обсуждение.</div></aside>
     </section>
   </main>
   <nav class="dock sans" aria-label="Навигация">
-    <div class="nav-group"><button id="gridBtn" type="button" class="btn">Сетка (G)</button><button id="fsBtn" type="button" class="btn">Полный экран (F)</button><span id="slideName" class="slide-name"></span></div>
+    <div class="nav-group"><button id="gridBtn" type="button" class="btn">Сетка (G)</button><button id="fsBtn" type="button" class="btn">Полный экран (F)</button><button id="notesBtn" type="button" class="btn btn--notes">Заметки (N)</button><button id="presBtn" type="button" class="btn btn--notes">Окно докладчика (P)</button><span id="slideName" class="slide-name"></span></div>
     <div class="nav-group">
       <button id="prevBtn" type="button" class="btn">← Назад</button>
       <span id="counter" class="counter">01 / 23</span>
       <button id="nextBtn" type="button" class="btn btn--primary">Далее →</button>
     </div>
   </nav>
+  <div id="notesPanel" class="notes-panel sans" aria-live="polite">
+    <div class="notes-panel__top"><div><span class="kicker">Заметки докладчика</span> <span id="notesSlide" class="notes-panel__slide"></span></div><button id="notesClose" type="button" class="btn">Скрыть (N)</button></div>
+    <div id="notesBody" class="notes-panel__body"></div>
+  </div>
   <div id="modal" class="modal sans" role="dialog" aria-modal="true" aria-label="Все слайды">
     <div class="modal__inner">
       <div class="modal__top"><div><div class="kicker" style="color:var(--sand)">Навигация</div><h2 class="title" style="color:#fbf9f5;">Все 23 слайда</h2></div><button id="closeBtn" type="button" class="btn">Закрыть (Esc)</button></div>
@@ -1389,6 +1431,47 @@ input[type=range]{accent-color:var(--sage);width:100%}
     updateProgress();
   }
 
+  // speaker notes
+  const notesPanel = $('notesPanel'), notesBody = $('notesBody');
+  if (/[?&]notes/.test(location.search)) document.body.classList.add('show-notes-ui');
+  let presWin = null;
+  const noteOf = i => { const a = slides[i] && slides[i].querySelector('.notes'); return a ? a.innerHTML : ''; };
+  const presHTML = i => `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Докладчик · ${pad(i + 1)}/${pad(total)}</title>
+    <style>body{margin:0;font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;background:#2b241e;color:#f3efe8;padding:28px 34px}
+    .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(250,248,244,.15);padding-bottom:12px;margin-bottom:16px}
+    h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:34px;margin:0}.num{color:#b79c72;font-weight:700}
+    .clock{font-variant-numeric:tabular-nums;color:#b79c72;font-size:22px;font-weight:600}
+    .n-time{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#4a6355;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+    .n-key{font-size:22px;font-weight:700;margin-bottom:12px;color:#e9dcc3}ul{font-size:20px;line-height:1.55;padding-left:24px;margin:0 0 14px}li{margin:6px 0}
+    .n-tr{font-size:18px;font-style:italic;color:#a8c5b4}.next{margin-top:22px;font-size:15px;color:#a99d8a}.hint{margin-top:18px;font-size:12px;color:#7d7262}</style></head>
+    <body><div class="top"><div><span class="num">${pad(i + 1)} / ${pad(total)}</span> <h1>${slides[i].dataset.title || ''}</h1></div><div class="clock" id="clk">00:00</div></div>
+    <div>${noteOf(i)}</div><div class="next">Следующий: ${slides[i + 1] ? slides[i + 1].dataset.title : '— конец —'}</div>
+    <div class="hint">← → листать слайды из этого окна</div></body></html>`;
+  let presStart = null;
+  const updateNotes = () => {
+    notesBody.innerHTML = noteOf(idx);
+    $('notesSlide').textContent = `${pad(idx + 1)} · ${slides[idx].dataset.title || ''}`;
+    if (presWin && !presWin.closed) {
+      presWin.document.open(); presWin.document.write(presHTML(idx)); presWin.document.close();
+      presWin.document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') render(idx + 1); if (e.key === 'ArrowLeft') render(idx - 1); });
+    }
+  };
+  const toggleNotes = () => { notesPanel.classList.toggle('is-open'); updateNotes(); };
+  const openPresenter = () => {
+    presWin = window.open('', 'presenterNotes', 'width=900,height=640');
+    if (!presWin) return alert('Разреши всплывающие окна для этой страницы, чтобы открыть окно докладчика.');
+    presStart = Date.now(); updateNotes();
+  };
+  setInterval(() => {
+    if (!presWin || presWin.closed || !presStart) return;
+    const el = presWin.document.getElementById('clk'); if (!el) return;
+    const s = Math.floor((Date.now() - presStart) / 1000); el.textContent = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+  }, 1000);
+  $('notesBtn').addEventListener('click', toggleNotes);
+  $('notesClose').addEventListener('click', toggleNotes);
+  $('presBtn').addEventListener('click', openPresenter);
+  document.addEventListener('deck:render', updateNotes);
+
   // navigation
   function render(i) {
     idx = Math.max(0, Math.min(total - 1, i));
@@ -1422,6 +1505,8 @@ input[type=range]{accent-color:var(--sage);width:100%}
     if (e.key === 'Escape') return modal.classList.remove('is-open');
     if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') { e.preventDefault(); return modal.classList.toggle('is-open'); }
     if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') return toggleFs();
+    if (e.key === 'n' || e.key === 'N' || e.key === 'т' || e.key === 'Т') return toggleNotes();
+    if (e.key === 'p' || e.key === 'P' || e.key === 'з' || e.key === 'З') return openPresenter();
     if (modal.classList.contains('is-open')) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && e.target.tagName !== 'BUTTON')) { e.preventDefault(); render(idx + 1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); render(idx - 1); }
