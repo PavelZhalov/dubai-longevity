@@ -133,9 +133,9 @@
       filter: blur(0px);
       transform: translate3d(0, 0, 0);
       transition:
-        opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 1.6s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 1.0s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.0s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.0s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform, filter;
     }
     .hero-cycle.is-switching {
@@ -847,8 +847,8 @@
               heroCycleDesc.textContent = heroSlides[termIdx].desc;
               heroCycle.classList.remove('is-switching');
               scheduleNextHero();
-            }, 1600);
-          }, 5200);
+            }, 1000);
+          }, 3800);
         };
 
         document.addEventListener('visibilitychange', () => {
