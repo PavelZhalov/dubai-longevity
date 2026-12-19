@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -82,10 +82,10 @@
       height: 100%;
       object-fit: cover;
       object-position: 74% center;
-      opacity: 0.56;
-      filter: grayscale(60%) contrast(1.08) brightness(0.92);
+      opacity: 0.58;
+      filter: grayscale(52%) contrast(1.06) brightness(0.94);
       transform-origin: center;
-      animation: slowPanZoom 28s ease-in-out infinite alternate;
+      animation: slowPanZoom 38s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       will-change: transform, opacity;
     }
     .cover-photo-layer::after {
@@ -93,58 +93,71 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(104deg, rgba(43, 36, 30, 0.92) 16%, rgba(43, 36, 30, 0.54) 54%, rgba(74, 99, 85, 0.22) 100%),
-        radial-gradient(circle at 82% 28%, rgba(183, 156, 114, 0.20), transparent 55%);
+        linear-gradient(104deg, rgba(43, 36, 30, 0.90) 16%, rgba(43, 36, 30, 0.50) 54%, rgba(74, 99, 85, 0.18) 100%),
+        radial-gradient(circle at 82% 28%, rgba(183, 156, 114, 0.22), transparent 55%);
     }
     @keyframes slowPanZoom {
-      0% { transform: scale(1.02) translate(0, 0); opacity: 0.50; }
-      50% { transform: scale(1.08) translate(-1.4%, -0.9%); opacity: 0.62; }
-      100% { transform: scale(1.05) translate(1.2%, 0.8%); opacity: 0.54; }
+      0% { transform: scale(1.01) translate3d(0, 0, 0); opacity: 0.52; }
+      50% { transform: scale(1.06) translate3d(-1.1%, -0.7%, 0); opacity: 0.64; }
+      100% { transform: scale(1.03) translate3d(0.9%, 0.5%, 0); opacity: 0.56; }
     }
 
     .cover-kicker {
-      font-size: clamp(12px, 1.05vw, 15px);
-      font-weight: 600;
-      letter-spacing: 0.16em;
+      font-size: clamp(11px, 0.95vw, 14px);
+      font-weight: 500;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--sand);
-      margin: 0 0 18px;
+      margin: 0 0 20px;
     }
     .cover-title {
       font-family: "Cormorant Garamond", Georgia, serif;
       margin: 0;
-      font-size: clamp(38px, 4.9vw, 76px);
-      font-weight: 500;
-      line-height: 1.06;
-      letter-spacing: -0.015em;
-      color: #f3ede2;
+      font-size: clamp(42px, 5.2vw, 82px);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: 0.005em;
+      color: #f6f1e7;
+      text-shadow: 0 10px 30px rgba(24, 20, 16, 0.35);
       white-space: nowrap;
     }
 
     .hero-cycle {
-      margin: 28px 0 0;
+      margin: 30px 0 0;
       max-width: 820px;
       min-height: 88px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      gap: 10px;
+      opacity: 1;
+      filter: blur(0px);
+      transform: translate3d(0, 0, 0);
+      transition:
+        opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform, filter;
     }
     .hero-cycle.is-switching {
       opacity: 0;
-      transform: translateY(-4px);
+      filter: blur(5px);
+      transform: translate3d(0, -10px, 0);
     }
     .hero-cycle__title {
-      font-size: clamp(20px, 2.1vw, 30px);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(24px, 2.35vw, 34px);
       font-weight: 500;
+      letter-spacing: 0.01em;
       color: #f3ede2;
-      line-height: 1.2;
+      line-height: 1.18;
     }
     .hero-cycle__desc {
-      font-size: clamp(15px, 1.3vw, 19px);
-      font-weight: 400;
-      color: #d6cec0;
-      line-height: 1.45;
+      font-family: "Inter", sans-serif;
+      font-size: clamp(14.5px, 1.2vw, 17.5px);
+      font-weight: 300;
+      letter-spacing: 0.01em;
+      color: #dbd3c5;
+      line-height: 1.55;
     }
 
     /* --- Inner slides styles --- */
@@ -834,8 +847,8 @@
               heroCycleDesc.textContent = heroSlides[termIdx].desc;
               heroCycle.classList.remove('is-switching');
               scheduleNextHero();
-            }, 950);
-          }, 4200);
+            }, 1600);
+          }, 5200);
         };
 
         document.addEventListener('visibilitychange', () => {
