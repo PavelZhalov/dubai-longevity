@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Формула вечного движения · 22 слайда</title>
+  <title>Формула вечного движения · 23 слайда</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -280,6 +280,117 @@
     .tile.is-current { border-color: var(--sage); border-width: 2px; }
     .tile small { color: var(--sage); font-weight: 700; }
 
+
+    /* --- Slide 07: Lab map with hotspots --- */
+    .slide--lab { padding: 0; border: none; background: var(--chocolate); overflow: hidden; gap: 0; }
+    .lab-stage { position: absolute; inset: 0; container-type: size; display: flex; align-items: center; justify-content: center; }
+    .lab-frame { position: relative; width: min(100cqw, calc(100cqh * 1.7769)); aspect-ratio: 1672 / 941; }
+    .lab-frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 45%; }
+    .slide--lab.is-active .lab-frame__img { animation: labReveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes labReveal { from { transform: scale(1.07); filter: blur(6px) saturate(0.7); opacity: 0.6; } to { transform: scale(1); filter: none; opacity: 1; } }
+    .lab-dim { position: absolute; inset: 0; background: rgba(24, 20, 16, 0.34); opacity: 0; transition: opacity 0.35s ease; pointer-events: none; }
+    .lab-frame.has-open .lab-dim { opacity: 1; }
+
+    .lab-head {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 6; pointer-events: none;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+      padding: 22px 30px 48px;
+      background: linear-gradient(180deg, rgba(250, 248, 244, 0.95) 0%, rgba(250, 248, 244, 0.78) 55%, rgba(250, 248, 244, 0) 100%);
+    }
+    .slide--lab.is-active .lab-head > * { animation: labFadeDown 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both; }
+    @keyframes labFadeDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+    .lab-foot {
+      position: absolute; left: 22px; bottom: 18px; z-index: 6;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .slide--lab.is-active .lab-foot { animation: labFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.8s both; }
+    @keyframes labFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .lab-progress {
+      display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px;
+      background: rgba(250, 248, 244, 0.94); border: 1px solid var(--hairline);
+      font-size: 12.5px; font-weight: 600; color: var(--espresso); box-shadow: 0 6px 18px rgba(24, 20, 16, 0.14);
+    }
+    .lab-dots { display: flex; gap: 4px; }
+    .lab-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--bg-card-alt); transition: background 0.3s ease, transform 0.3s ease; }
+    .lab-dots i.is-on { background: var(--sage); transform: scale(1.15); }
+    .lab-tour {
+      appearance: none; border: 1px solid var(--espresso); background: var(--espresso); color: #faf8f4;
+      border-radius: 999px; padding: 8px 16px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(24, 20, 16, 0.2); transition: transform 0.2s ease;
+    }
+    .lab-tour:hover { transform: translateY(-1px); }
+
+    .hotspot {
+      position: absolute; left: var(--x); top: var(--y); z-index: 4;
+      width: 36px; height: 36px; margin: -18px 0 0 -18px; padding: 0;
+      border: none; background: transparent; cursor: pointer; opacity: 0;
+    }
+    .slide--lab.is-active .hotspot { animation: hotspotIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(1s + var(--i) * 0.09s); }
+    @keyframes hotspotIn { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
+    .hotspot::before {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      border: 2px solid rgba(250, 248, 244, 0.95);
+      animation: hotspotPulse 2.6s ease-out infinite; animation-delay: calc(var(--i) * 0.28s);
+      pointer-events: none;
+    }
+    @keyframes hotspotPulse { 0% { transform: scale(1); opacity: 0.85; } 80%, 100% { transform: scale(2.3); opacity: 0; } }
+    .hotspot__core {
+      position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(250, 248, 244, 0.97); color: var(--espresso);
+      box-shadow: 0 6px 18px rgba(24, 20, 16, 0.32), 0 0 0 1px rgba(44, 36, 30, 0.12);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, color 0.25s ease;
+    }
+    .hotspot__core svg { width: 16px; height: 16px; }
+    .hotspot:hover .hotspot__core, .hotspot:focus-visible .hotspot__core { transform: scale(1.14); }
+    .hotspot:focus-visible { outline: none; }
+    .hotspot:focus-visible .hotspot__core { box-shadow: 0 0 0 3px var(--sand), 0 6px 18px rgba(24, 20, 16, 0.32); }
+    .hotspot.is-visited .hotspot__core { background: var(--sage); color: #faf8f4; }
+    .hotspot.is-open .hotspot__core { background: var(--espresso); color: #faf8f4; transform: rotate(45deg) scale(1.1); }
+    .hotspot.is-open::before { animation: none; opacity: 0; }
+    .hotspot__label {
+      position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%, 4px);
+      white-space: nowrap; pointer-events: none; opacity: 0;
+      padding: 5px 10px; border-radius: 6px; background: rgba(43, 36, 30, 0.92); color: #f7f4ed;
+      font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .hotspot:hover .hotspot__label, .hotspot:focus-visible .hotspot__label { opacity: 1; transform: translate(-50%, 0); }
+    .hotspot.is-open .hotspot__label { opacity: 0; }
+
+    .lab-pop {
+      position: absolute; z-index: 8; width: 330px; max-width: calc(100% - 24px);
+      background: var(--bg-card); color: var(--text-ink); border: 1px solid var(--hairline); border-radius: 14px;
+      padding: 18px 20px 16px; box-shadow: 0 24px 60px rgba(24, 20, 16, 0.32);
+      opacity: 0; visibility: hidden; transform: translateY(8px) scale(0.97);
+      transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.35s;
+    }
+    .lab-pop.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s; }
+    .lab-pop__close {
+      position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid var(--hairline); background: var(--bg-paper); color: var(--espresso);
+      font-size: 16px; line-height: 1; cursor: pointer;
+    }
+    .lab-pop__tag { display: inline-flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); }
+    .lab-pop__num { font-variant-numeric: tabular-nums; color: var(--sand); }
+    .lab-pop h3 { margin: 6px 34px 8px 0; font-size: 19px; font-weight: 600; line-height: 1.2; color: var(--espresso); }
+    .lab-pop p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.55; color: var(--text-muted); }
+    .lab-pop__spec { font-size: 12px; font-weight: 600; color: var(--espresso); padding: 7px 10px; border-radius: 8px; background: var(--bg-linen); border: 1px solid var(--accent-line); margin-bottom: 10px; }
+    .lab-pop__metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .lab-pop__metrics span { font-size: 11.5px; font-weight: 600; padding: 5px 9px; border-radius: 999px; background: var(--bg-paper); border: 1px solid var(--hairline); color: var(--espresso); }
+    .lab-pop__actions { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--hairline); padding-top: 12px; }
+    .lab-pop__actions .btn { padding: 7px 12px; font-size: 12px; }
+    .lab-pop__body > * { animation: labPopItem 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .lab-pop__body > *:nth-child(2) { animation-delay: 0.04s; }
+    .lab-pop__body > *:nth-child(3) { animation-delay: 0.08s; }
+    .lab-pop__body > *:nth-child(4) { animation-delay: 0.12s; }
+    .lab-pop__body > *:nth-child(5) { animation-delay: 0.16s; }
+    @keyframes labPopItem { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide--lab.is-active .lab-frame__img, .hotspot::before { animation: none; }
+    }
+
     @media (max-width: 768px) {
       html, body { overflow: auto; }
       .stage { height: auto; min-height: 100vh; }
@@ -287,6 +398,12 @@
       .slide--cover { padding: 36px 28px; min-height: 460px; }
       .cover-title { white-space: normal; font-size: clamp(28px, 7.5vw, 42px); }
       .grid-2, .grid-3, .grid-4, .demo-wrap, .leaders, .curve-layout, .vendor-stage { grid-template-columns: 1fr; }
+      .slide--lab { aspect-ratio: 16 / 9; min-height: 0; padding: 0; }
+      .lab-head { padding: 10px 14px 24px; }
+      .lab-head .sub, .lab-head .badge { display: none; }
+      .lab-foot { left: 10px; bottom: 8px; }
+      .hotspot { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+      .lab-pop { position: fixed; left: 12px !important; right: 12px; top: auto !important; bottom: 76px; width: auto; max-width: none; }
     }
   </style>
 </head>
@@ -320,7 +437,7 @@
           <div class="kicker sans">02 · Расшифровка концепции</div>
           <h2 class="title">Что значит «Формула вечного движения»</h2>
         </div>
-        <span class="badge sans">02 / 22</span>
+        <span class="badge sans">02 / 23</span>
       </div>
       <div class="body sans" style="justify-content: stretch; gap: 22px; padding: 6px 0;">
         <div style="background: var(--chocolate); color: #f7f4ed; border-radius: 14px; padding: 38px 36px; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 14px; flex: 0.9;">
@@ -352,7 +469,7 @@
           <div class="kicker sans">03 · Биохимия и биомеханика</div>
           <h2 class="title">Longevity — это не только анализы</h2>
         </div>
-        <span class="badge sans">03 / 22</span>
+        <span class="badge sans">03 / 23</span>
       </div>
       <div class="body sans">
         <div class="grid-3">
@@ -378,7 +495,7 @@
 
     <!-- 04 -->
     <section class="slide" data-title="Три шага от догадок к измеримому результату">
-      <div class="head"><div><div class="kicker sans">04 · Логика работы</div><h2 class="title">Три шага от догадок к измеримому результату</h2></div><span class="badge sans">04 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">04 · Логика работы</div><h2 class="title">Три шага от догадок к измеримому результату</h2></div><span class="badge sans">04 / 23</span></div>
       <div class="body sans">
         <div class="grid-3">
           <article class="logic-card"><div class="kicker">01 · Узнать</div><h3 class="logic-card__hl logic-card__hl--1">Где тело теряет ресурс</h3><p>Сенсорные корты, педобарография, стабилометрия, спироэргометрия и топография фиксируют исходный профиль.</p><div class="pillar__foot">Базовый замер</div></article>
@@ -392,7 +509,7 @@
 
     <!-- 05 -->
     <section class="slide" data-title="Демография и лидеры долголетия">
-      <div class="head"><div><div class="kicker sans">05 · Макроконтекст</div><h2 class="title">Медианный возраст населения</h2></div><span class="badge sans">05 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">05 · Макроконтекст</div><h2 class="title">Медианный возраст населения</h2></div><span class="badge sans">05 / 23</span></div>
       <div class="body sans">
         <div class="demo-wrap">
           <div id="demoList" class="demo-list"></div>
@@ -465,9 +582,36 @@
       <div class="foot sans"><span>Схематичная иллюстрация модели</span><span>Контроль каждые 3–6 мес.</span></div>
     </section>
 
+    <!-- 07 · Lab map -->
+    <section class="slide slide--lab" data-title="Карта лаборатории">
+      <div class="lab-stage">
+        <div class="lab-frame" id="labFrame">
+          <img class="lab-frame__img" src="lab.jpg" alt="Биомеханическая лаборатория: камеры захвата движения, дорожка силовых платформ, ЭМГ, спироэргометрия, стабилометрия" />
+          <div class="lab-dim"></div>
+          <div id="labSpots"></div>
+          <div class="lab-pop sans" id="labPop" role="dialog" aria-live="polite">
+            <button type="button" class="lab-pop__close" id="labPopClose" aria-label="Закрыть">×</button>
+            <div class="lab-pop__body" id="labPopBody"></div>
+          </div>
+        </div>
+      </div>
+      <div class="lab-head">
+        <div>
+          <div class="kicker sans">07 · Лаборатория</div>
+          <h2 class="title">Карта биомеханической лаборатории</h2>
+          <p class="sub sans">Нажмите «+», чтобы узнать, что измеряет каждый комплекс</p>
+        </div>
+        <span class="badge sans">07 / 23</span>
+      </div>
+      <div class="lab-foot sans">
+        <div class="lab-progress"><span id="labCount">Изучено 0 / 9</span><span class="lab-dots" id="labDots"></span></div>
+        <button type="button" class="lab-tour" id="labTour">Начать обзор →</button>
+      </div>
+    </section>
+
     <!-- 07 -->
     <section class="slide" data-title="Сенсорные корты и реактивный пол">
-      <div class="head"><div><div class="kicker sans">07 · Среда</div><h2 class="title">Сенсорные корты и реактивный пол</h2></div><span class="badge sans">07 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">08 · Среда</div><h2 class="title">Сенсорные корты и реактивный пол</h2></div><span class="badge sans">08 / 23</span></div>
       <div class="body sans"><div class="grid-3">
         <div class="card"><img class="equip-img" src="https://placehold.co/640x360/eae4d7/2c241e?text=Reactive+Floor+Sensors" alt="Реактивный пол" /><h3>Миллисекундный трекинг</h3><p>Контактные зоны фиксируют старт и точность.</p></div>
         <div class="card card--accent"><img class="equip-img" src="https://placehold.co/640x360/dfd7c6/2c241e?text=Light+Reaction+Pods" alt="Световые стимулы" /><h3>Непредсказуемые стимулы</h3><p>Световые паттерны нагружают ЦНС.</p></div>
@@ -478,7 +622,7 @@
 
     <!-- 08 -->
     <section class="slide" data-title="Динамика и кинематика">
-      <div class="head"><div><div class="kicker sans">08 · Анализ движений</div><h2 class="title">Динамические и кинематические параметры</h2></div><span class="badge sans">08 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">09 · Анализ движений</div><h2 class="title">Динамические и кинематические параметры</h2></div><span class="badge sans">09 / 23</span></div>
       <div class="body sans"><div class="grid-2">
         <div class="card"><img class="equip-img" src="https://placehold.co/640x360/eae4d7/2c241e?text=Force+Plates+3D+GRF" alt="Силовые платформы" /><h3>Анализ динамических параметров</h3><p>Реакция опоры, импульсы, моменты сил и ускорения.</p></div>
         <div class="card card--accent"><img class="equip-img" src="https://placehold.co/640x360/dfd7c6/2c241e?text=3D+Motion+Capture+Kinematics" alt="3D-кинематика" /><h3>Анализ кинематических параметров</h3><p>Углы суставов, траектории сегментов и симметрия шага.</p></div>
@@ -488,7 +632,7 @@
 
     <!-- 09 -->
     <section class="slide" data-title="Прыжки и сило-скоростной профиль">
-      <div class="head"><div><div class="kicker sans">09 · Мощность</div><h2 class="title">Анализ прыжков и сило-скоростные тесты</h2></div><span class="badge sans">09 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">10 · Мощность</div><h2 class="title">Анализ прыжков и сило-скоростные тесты</h2></div><span class="badge sans">10 / 23</span></div>
       <div class="body sans"><div class="grid-3">
         <div class="card"><img class="equip-img" src="https://placehold.co/640x360/eae4d7/2c241e?text=RSI+%2F+RFD+Jump+Test" alt="Прыжки" /><h3>Анализ прыжков</h3><p>Высота, время контакта, реактивный индекс RSI.</p></div>
         <div class="card card--accent"><img class="equip-img" src="https://placehold.co/640x360/dfd7c6/2c241e?text=Force-Velocity+Profiling" alt="Сила-скорость" /><h3>Силовые и скоростные тесты</h3><p>Кривая сила–скорость и профиль взрывного усилия.</p></div>
@@ -499,7 +643,7 @@
 
     <!-- 10 -->
     <section class="slide" data-title="Опора, педобарография и стабилометрия">
-      <div class="head"><div><div class="kicker sans">10 · Опора</div><h2 class="title">Давление тела, педобарография и стабилометрия</h2></div><span class="badge sans">10 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">11 · Опора</div><h2 class="title">Давление тела, педобарография и стабилометрия</h2></div><span class="badge sans">11 / 23</span></div>
       <div class="body sans">
         <div class="grid-3">
           <div class="card"><img class="equip-img" src="https://placehold.co/640x360/eae4d7/2c241e?text=Pressure+Mapping" alt="Давление тела" /><h3>Давление опоры</h3><p>Распределение нагрузки по зонам стопы.</p></div>
@@ -512,7 +656,7 @@
 
     <!-- 11 -->
     <section class="slide" data-title="Кардио-респираторный и пульсовой контур">
-      <div class="head"><div><div class="kicker sans">11 · Физиология</div><h2 class="title">Спироэргометрия и мониторы сердечного ритма</h2></div><span class="badge sans">11 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">12 · Физиология</div><h2 class="title">Спироэргометрия и мониторы сердечного ритма</h2></div><span class="badge sans">12 / 23</span></div>
       <div class="body sans"><div class="grid-2">
         <div class="card"><img class="equip-img" src="https://placehold.co/640x360/eae4d7/2c241e?text=CPET+VO2+Max+Mask" alt="CPET" /><h3>Спироэргометрия (CPET)</h3><p>VO2 max, вентиляционные пороги и экономичность.</p></div>
         <div class="card card--accent"><img class="equip-img" src="https://placehold.co/640x360/dfd7c6/2c241e?text=HR+Telemetry+%26+Recovery" alt="Пульс" /><h3>Мониторы сердечного ритма</h3><p>Пульсовой профиль, зоны нагрузки и восстановление.</p></div>
@@ -522,7 +666,7 @@
 
     <!-- 12 -->
     <section class="slide" data-title="Антропометрия и топография позвоночника">
-      <div class="head"><div><div class="kicker sans">12 · Геометрия</div><h2 class="title">Антропометрия и оптическая топография</h2></div><span class="badge sans">12 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">13 · Геометрия</div><h2 class="title">Антропометрия и оптическая топография</h2></div><span class="badge sans">13 / 23</span></div>
       <div class="body sans"><div class="grid-2">
         <div class="card"><img class="equip-img" src="https://placehold.co/640x360/eae4d7/2c241e?text=3D+Body+Anthropometry" alt="Антропометрия" /><h3>Антропометрия</h3><p>Пропорции, сегменты тела и динамика состава.</p></div>
         <div class="card card--accent"><img class="equip-img" src="https://placehold.co/640x360/dfd7c6/2c241e?text=Optical+Spine+Topography" alt="Топография позвоночника" /><h3>Оптическая топография</h3><p>Бесконтактная 3D-геометрия спины без излучения.</p></div>
@@ -532,7 +676,7 @@
 
     <!-- 13 -->
     <section class="slide" data-title="Когнитивно-моторный тренинг и тренажёры">
-      <div class="head"><div><div class="kicker sans">13 · Тренинг</div><h2 class="title">Когнитивно-моторный тренинг и тренажёры</h2></div><span class="badge sans">13 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">14 · Тренинг</div><h2 class="title">Когнитивно-моторный тренинг и тренажёры</h2></div><span class="badge sans">14 / 23</span></div>
       <div class="body sans"><div class="grid-3">
         <div class="card"><img class="equip-img" src="https://placehold.co/640x360/eae4d7/2c241e?text=Dual-Task+Training" alt="Двойные задачи" /><h3>Когнитивно-моторный</h3><p>Двойные задачи и решения в движении.</p></div>
         <div class="card card--accent"><img class="equip-img" src="https://placehold.co/640x360/dfd7c6/2c241e?text=Smart+Strength+Machines" alt="Тренажёры" /><h3>Спортивные тренажёры</h3><p>Управляемое сопротивление и скорость.</p></div>
@@ -543,7 +687,7 @@
 
     <!-- 14 -->
     <section class="slide" data-title="Специализированные клинические контуры">
-      <div class="head"><div><div class="kicker sans">14 · Спецнаправления</div><h2 class="title">Протезы, стоматология и ритейл-подометрия</h2></div><span class="badge sans">14 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">15 · Спецнаправления</div><h2 class="title">Протезы, стоматология и ритейл-подометрия</h2></div><span class="badge sans">15 / 23</span></div>
       <div class="body sans"><div class="grid-3">
         <div class="card"><img class="equip-img" src="https://placehold.co/640x360/eae4d7/2c241e?text=Prosthetics+Gait+Analysis" alt="Протезы" /><h3>Анализ протезов</h3><p>Симметрия, ударные пики и адаптация.</p></div>
         <div class="card card--accent"><img class="equip-img" src="https://placehold.co/640x360/dfd7c6/2c241e?text=Dental+Occlusion+T-Scan" alt="Стоматология" /><h3>Стоматология</h3><p>Связь окклюзии и постурального баланса.</p></div>
@@ -554,7 +698,7 @@
 
     <!-- 15 -->
     <section class="slide" data-title="Каталог железа · Часть 1">
-      <div class="head"><div><div class="kicker sans">15 · Каталог (1/2)</div><h2 class="title">Диагностика движений, опоры и физиологии</h2></div><span class="badge sans">15 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">16 · Каталог (1/2)</div><h2 class="title">Диагностика движений, опоры и физиологии</h2></div><span class="badge sans">16 / 23</span></div>
       <div class="body sans">
         <div class="chips">
           <span class="chip">Анализ динамических параметров движений</span>
@@ -576,7 +720,7 @@
 
     <!-- 16 -->
     <section class="slide" data-title="Клиники ОАЭ в процессах">
-      <div class="head"><div><div class="kicker sans">16 · Опыт ОАЭ</div><h2 class="title">Клиники ОАЭ, где биомеханика уже в процессах</h2></div><span class="badge sans">16 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">17 · Опыт ОАЭ</div><h2 class="title">Клиники ОАЭ, где биомеханика уже в процессах</h2></div><span class="badge sans">17 / 23</span></div>
       <div class="body sans"><div class="grid-3">
         <article class="card">
           <a href="https://dubai.disc-me.com/" target="_blank" rel="noopener noreferrer" title="Открыть сайт DISC Dubai" class="equip-img" style="display:flex;align-items:center;justify-content:center;background:#eae4d7;padding:20px;text-decoration:none;transition:transform 0.18s ease, box-shadow 0.18s ease;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 20px rgba(44,36,30,0.12)';" onmouseout="this.style.transform='none';this.style.boxShadow='none';">
@@ -620,7 +764,7 @@
 
     <!-- 17 -->
     <section class="slide" data-title="Мировые эталоны в процессах">
-      <div class="head"><div><div class="kicker sans">17 · Мировой контекст</div><h2 class="title">Мировые эталоны биомеханических центров</h2></div><span class="badge sans">17 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">18 · Мировой контекст</div><h2 class="title">Мировые эталоны биомеханических центров</h2></div><span class="badge sans">18 / 23</span></div>
       <div class="body sans"><div class="grid-3">
         <article class="card">
           <a href="https://www.aspetar.com/" target="_blank" rel="noopener noreferrer" title="Открыть сайт Aspetar" class="equip-img" style="display:flex;align-items:center;justify-content:center;background:#eae4d7;padding:20px;text-decoration:none;transition:transform 0.18s ease, box-shadow 0.18s ease;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 20px rgba(44,36,30,0.12)';" onmouseout="this.style.transform='none';this.style.boxShadow='none';">
@@ -662,7 +806,7 @@
 
     <!-- 18 -->
     <section class="slide" data-title="Интегрированные решения и архитектура">
-      <div class="head"><div><div class="kicker sans">18 · Архитектура</div><h2 class="title">Интегрированные решения и единый SDK</h2></div><span class="badge sans">18 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">19 · Архитектура</div><h2 class="title">Интегрированные решения и единый SDK</h2></div><span class="badge sans">19 / 23</span></div>
       <div class="body sans"><div class="grid-2">
         <div class="card card--accent"><img class="equip-img" src="https://placehold.co/640x360/dfd7c6/2c241e?text=Unified+SDK+%26+Sync" alt="SDK" /><h3>Интегрированные решения</h3><p>Единый программно-аппаратный контур для лабораторий и клиник.</p></div>
         <div class="card"><img class="equip-img" src="https://placehold.co/640x360/eae4d7/2c241e?text=Vet+Orthopedics+Gait" alt="Ветеринарная ортопедия" /><h3>Ветеринарная ортопедия</h3><p>Горизонтальный модуль анализа походки и разгрузки в реабилитации.</p></div>
@@ -672,7 +816,7 @@
 
     <!-- 19 -->
     <section class="slide" data-title="Конвейер данных и метрология">
-      <div class="head"><div><div class="kicker sans">19 · Цифровое ядро</div><h2 class="title">Конвейер данных и контроль качества</h2></div><span class="badge sans">19 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">20 · Цифровое ядро</div><h2 class="title">Конвейер данных и контроль качества</h2></div><span class="badge sans">20 / 23</span></div>
       <div class="body sans"><div class="grid-2">
         <div class="card"><img class="equip-img" src="https://placehold.co/640x360/eae4d7/2c241e?text=Digital+Motion+Passport" alt="Единый паспорт" /><h3>Единый паспорт</h3><p>Синхронизация сигналов, нормализация и сравнение с базой.</p></div>
         <div class="card card--accent"><img class="equip-img" src="https://placehold.co/640x360/dfd7c6/2c241e?text=Calibration+%26+QA" alt="Метрология" /><h3>Метрологическая дисциплина</h3><p>Ежедневное обнуление, журналы дрейфа и калибровка.</p></div>
@@ -684,10 +828,10 @@
     <section class="slide" data-title="Видео-референсы вендоров">
       <div class="head">
         <div>
-          <div class="kicker sans">20 · Видео-вендоры</div>
+          <div class="kicker sans">21 · Видео-вендоры</div>
           <h2 class="title">Global Speed, сканер стопы, Delsys, платформы</h2>
         </div>
-        <span class="badge sans">20 / 22</span>
+        <span class="badge sans">21 / 23</span>
       </div>
       <div class="body sans">
         <div class="vendor-tabs" role="tablist">
@@ -717,7 +861,7 @@
 
     <!-- 21 -->
     <section class="slide" data-title="Сравнение методов оценки опоры">
-      <div class="head"><div><div class="kicker sans">21 · Сводка</div><h2 class="title">Сравнение методов оценки опоры</h2></div><span class="badge sans">21 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">22 · Сводка</div><h2 class="title">Сравнение методов оценки опоры</h2></div><span class="badge sans">22 / 23</span></div>
       <div class="body sans">
         <table>
           <thead><tr><th>Направление</th><th>Что измеряет</th><th>Применение</th></tr></thead>
@@ -733,7 +877,7 @@
 
     <!-- 22 -->
     <section class="slide" data-title="Каталог железа · Часть 2">
-      <div class="head"><div><div class="kicker sans">22 · Каталог (2/2)</div><h2 class="title">Среды, тренажёры и прикладные модули</h2></div><span class="badge sans">22 / 22</span></div>
+      <div class="head"><div><div class="kicker sans">23 · Каталог (2/2)</div><h2 class="title">Среды, тренажёры и прикладные модули</h2></div><span class="badge sans">23 / 23</span></div>
       <div class="body sans">
         <div class="chips">
           <span class="chip">Ветеринарная ортопедия</span>
@@ -757,7 +901,7 @@
     <div class="nav-group"><button id="gridBtn" type="button" class="btn">Сетка (G)</button></div>
     <div class="nav-group">
       <button id="prevBtn" type="button" class="btn">← Назад</button>
-      <span id="counter" class="counter">01 / 22</span>
+      <span id="counter" class="counter">01 / 23</span>
       <button id="nextBtn" type="button" class="btn btn--primary">Далее →</button>
     </div>
   </nav>
@@ -765,7 +909,7 @@
   <div id="modal" class="modal sans" role="dialog" aria-modal="true" aria-label="Все слайды">
     <div class="modal__inner">
       <div class="modal__top">
-        <div><div class="kicker">Навигация</div><h2 class="title" style="color:#fbf9f5;">Все 22 слайда</h2></div>
+        <div><div class="kicker">Навигация</div><h2 class="title" style="color:#fbf9f5;">Все 23 слайда</h2></div>
         <button id="closeBtn" type="button" class="btn">Закрыть (Esc)</button>
       </div>
       <div id="tiles" class="modal__grid"></div>
@@ -985,6 +1129,144 @@
         });
       });
 
+
+      // Slide 07: lab map hotspots
+      const labFrame = document.getElementById('labFrame');
+      if (labFrame) {
+        const spots = [
+          { x: 10, y: 50, tag: 'Видео', title: 'Высокоскоростной видеоанализ',
+            desc: 'Камеры на штативах снимают движение во фронтальной и сагиттальной плоскостях. Видео синхронизировано с графиками сил — клиент видит свою технику и цифры на одном экране.',
+            spec: 'Синхронное видео + данные датчиков',
+            metrics: ['Техника движения', 'Компенсации', 'Наглядный отчёт'], go: 'Динамика и кинематика' },
+          { x: 24.5, y: 57, tag: 'Нейромышечный отклик', title: 'Беспроводная ЭМГ',
+            desc: 'Поверхностные датчики на мышцах пишут их электрическую активность синхронно с платформами и камерами: видно, какая мышца включается первой и с каким опозданием.',
+            spec: 'Беспроводные датчики · синхронизация с mocap',
+            metrics: ['Время включения мышц', 'Амплитуда активации', 'Координация'], go: 'Прыжки и сило-скоростной профиль' },
+          { x: 33.5, y: 45, tag: 'Геометрия тела', title: '3D-сканер тела и позвоночника',
+            desc: 'Оптическая стойка за секунды строит 3D-модель спины и тела. Без рентгеновского излучения, поэтому замер можно повторять при каждом визите.',
+            spec: 'Бесконтактно · без излучения',
+            metrics: ['Осанка и асимметрии', 'Пропорции тела', 'Динамика между замерами'], go: 'Антропометрия и топография позвоночника' },
+          { x: 50.5, y: 72, tag: 'Динамика', title: 'Дорожка силовых платформ',
+            desc: 'Платформы, утопленные в пол, фиксируют реакцию опоры при ходьбе, беге и прыжках. Клиент просто проходит по дорожке — без датчиков на теле.',
+            spec: 'Сила по 3 осям · частота от 1000 Гц',
+            metrics: ['Реакция опоры (GRF)', 'Импульс и RFD', 'Время контакта', 'Асимметрия'], go: 'Динамика и кинематика' },
+          { x: 52, y: 42, tag: 'Цифровое ядро', title: 'Единый паспорт движения',
+            desc: 'Все сигналы — камеры, платформы, ЭМГ, газоанализ — сводятся в один синхронный протокол и сравниваются с нормой и прошлыми замерами клиента.',
+            spec: 'Повторная калибровка каждые 3–6 месяцев',
+            metrics: ['Синхронизация сигналов', 'Сравнение с нормой', 'Отчёт клиенту'], go: 'Конвейер данных и метрология' },
+          { x: 58, y: 24, tag: 'Кинематика', title: '3D-захват движения (Motion Capture)',
+            desc: 'Инфракрасные камеры на потолочной ферме видят светоотражающие маркеры на теле и восстанавливают движение в 3D: каждый сустав, каждый сегмент.',
+            spec: 'Типично 100–250 Гц · субмиллиметровая точность',
+            metrics: ['Углы суставов', 'Траектории сегментов', 'Симметрия шага'], go: 'Динамика и кинематика' },
+          { x: 68.5, y: 46, tag: 'Физиология', title: 'Спироэргометрия (CPET)',
+            desc: 'Газоанализатор и велоэргометр: клиент дышит в маску под нарастающей нагрузкой, система по каждому вдоху считает потребление кислорода и выделение CO₂.',
+            spec: 'Анализ газов breath-by-breath',
+            metrics: ['VO2 max', 'Вентиляционные пороги', 'Пульсовые зоны'], go: 'Кардио-респираторный и пульсовой контур' },
+          { x: 82, y: 70, tag: 'Опора и баланс', title: 'Стабилометрическая платформа',
+            desc: 'Платформа с поручнями записывает микроколебания центра давления в стойке: с открытыми и закрытыми глазами, на двух и на одной ноге.',
+            spec: 'Тесты баланса и риска падений',
+            metrics: ['Площадь колебаний CoP', 'Скорость CoP', 'Вклад зрения и вестибулярки'], go: 'Опора, педобарография и стабилометрия' },
+          { x: 93.5, y: 50, tag: 'Опора и баланс', title: 'Компьютерная педобарография',
+            desc: 'Карта давления под стопой в статике и в шаге: где перегруз, как перекатывается стопа и нужна ли индивидуальная стелька.',
+            spec: 'Матрица сенсоров давления',
+            metrics: ['Пики давления', 'Траектория CoP в шаге', 'Подбор стелек'], go: 'Опора, педобарография и стабилометрия' }
+        ];
+
+        const spotsWrap = document.getElementById('labSpots');
+        const pop = document.getElementById('labPop');
+        const popBody = document.getElementById('labPopBody');
+        const countEl = document.getElementById('labCount');
+        const dotsEl = document.getElementById('labDots');
+        const tourBtn = document.getElementById('labTour');
+        const visited = new Set();
+        let openIdx = -1;
+
+        const plus = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+        const buttons = spots.map((sp, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'hotspot sans';
+          b.style.setProperty('--x', sp.x + '%');
+          b.style.setProperty('--y', sp.y + '%');
+          b.style.setProperty('--i', i);
+          b.setAttribute('aria-label', sp.title);
+          b.innerHTML = `<span class="hotspot__core">${plus}</span><span class="hotspot__label">${sp.title}</span>`;
+          b.addEventListener('click', e => { e.stopPropagation(); openIdx === i ? closePop() : openPop(i); });
+          spotsWrap.appendChild(b);
+          return b;
+        });
+        dotsEl.innerHTML = spots.map(() => '<i></i>').join('');
+
+        const updateProgress = () => {
+          countEl.textContent = `Изучено ${visited.size} / ${spots.length}`;
+          Array.from(dotsEl.children).forEach((d, k) => d.classList.toggle('is-on', visited.has(k)));
+          tourBtn.textContent = visited.size === 0 ? 'Начать обзор →' : visited.size === spots.length ? 'Сначала ↺' : 'Следующий →';
+        };
+
+        const placePop = i => {
+          const fw = labFrame.clientWidth, fh = labFrame.clientHeight;
+          if (window.matchMedia('(max-width: 768px)').matches) return;
+          const pw = pop.offsetWidth, ph = pop.offsetHeight, gap = 30, m = 12;
+          const x = spots[i].x / 100 * fw, y = spots[i].y / 100 * fh;
+          let left = x < fw * 0.55 ? x + gap : x - gap - pw;
+          left = Math.max(m, Math.min(fw - pw - m, left));
+          let top = y - ph / 2;
+          top = Math.max(m + 60, Math.min(fh - ph - m, top));
+          pop.style.left = left + 'px';
+          pop.style.top = top + 'px';
+        };
+
+        const openPop = i => {
+          const sp = spots[i];
+          openIdx = i;
+          visited.add(i);
+          buttons.forEach((b, k) => { b.classList.toggle('is-open', k === i); b.classList.toggle('is-visited', visited.has(k)); });
+          popBody.innerHTML = `
+            <div class="lab-pop__tag"><span class="lab-pop__num">${String(i + 1).padStart(2, '0')}/${String(spots.length).padStart(2, '0')}</span>${sp.tag}</div>
+            <h3>${sp.title}</h3>
+            <p>${sp.desc}</p>
+            <div class="lab-pop__spec">${sp.spec}</div>
+            <div>
+              <div class="lab-pop__metrics">${sp.metrics.map(m => `<span>${m}</span>`).join('')}</div>
+              <div class="lab-pop__actions">
+                <button type="button" class="btn" data-lab-go>Подробнее на слайде →</button>
+                <button type="button" class="btn btn--primary" data-lab-next>Далее ›</button>
+              </div>
+            </div>`;
+          popBody.querySelector('[data-lab-go]').addEventListener('click', () => {
+            const target = slides.findIndex(s => s.dataset.title === sp.go);
+            if (target >= 0) render(target);
+          });
+          popBody.querySelector('[data-lab-next]').addEventListener('click', () => openPop((i + 1) % spots.length));
+          pop.classList.remove('is-open');
+          void pop.offsetWidth;
+          placePop(i);
+          pop.classList.add('is-open');
+          labFrame.classList.add('has-open');
+          updateProgress();
+        };
+
+        const closePop = () => {
+          openIdx = -1;
+          pop.classList.remove('is-open');
+          labFrame.classList.remove('has-open');
+          buttons.forEach(b => b.classList.remove('is-open'));
+        };
+
+        pop.addEventListener('click', e => e.stopPropagation());
+        document.getElementById('labPopClose').addEventListener('click', closePop);
+        labFrame.addEventListener('click', closePop);
+        tourBtn.addEventListener('click', () => {
+          if (visited.size === spots.length) { visited.clear(); buttons.forEach(b => b.classList.remove('is-visited')); return openPop(0); }
+          const next = spots.findIndex((_, k) => !visited.has(k) && k > openIdx);
+          openPop(next >= 0 ? next : spots.findIndex((_, k) => !visited.has(k)));
+        });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
+        document.addEventListener('deck:render', closePop);
+        window.addEventListener('resize', () => { if (openIdx >= 0) placePop(openIdx); });
+        updateProgress();
+      }
+
       function render(i) {
         idx = Math.max(0, Math.min(total - 1, i));
         slides.forEach((s, k) => s.classList.toggle('is-active', k === idx));
@@ -993,6 +1275,7 @@
         prevBtn.disabled = idx === 0;
         nextBtn.disabled = idx === total - 1;
         Array.from(tiles.children).forEach((t, k) => t.classList.toggle('is-current', k === idx));
+        document.dispatchEvent(new CustomEvent('deck:render', { detail: idx }));
       }
 
       slides.forEach((s, k) => {
