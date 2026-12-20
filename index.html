@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Формула вечного движения · 23 слайда</title>
+  <title>Формула вечного движения · 24 слайда</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -247,8 +247,9 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .ostep2 h4{margin:0;font-size:15px;color:var(--espresso)}
 .ostep2 p{margin:0;font-size:12px;color:var(--text-muted);line-height:1.4;max-width:190px}
 .oill-scan{animation:none}
-.slide.is-active .oill-scan{animation:oscan 2.8s ease-in-out infinite}
-@keyframes oscan{0%{transform:translateY(10px)}50%{transform:translateY(92px)}100%{transform:translateY(10px)}}
+.slide.is-active .oill-scan{animation:oscan 3.2s ease-in-out infinite}
+.slide.is-active .oill-even circle{animation:heat 3s ease-in-out infinite}
+@keyframes oscan{0%{transform:translateX(30px)}50%{transform:translateX(136px)}100%{transform:translateX(30px)}}
 .oill-heat circle{opacity:.3}
 .slide.is-active .oill-heat circle{animation:heat 2.6s ease-in-out infinite;animation-delay:calc(var(--d,0)*.35s)}
 .slide.is-active .oill-arch{animation:archPulse 2.4s ease-in-out infinite}
@@ -274,6 +275,27 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .tech__col p{font-size:12px;line-height:1.4}
 .tech__note{font-size:11.5px;color:var(--sage);font-weight:600}
 
+.disc{display:grid;grid-template-columns:.9fr 1.25fr 1fr;gap:14px;flex:1;min-height:0}
+.disc-stats{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:10px}
+.dstat{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.dstat__n{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;line-height:1;color:var(--sage);font-variant-numeric:tabular-nums}
+.dstat__t{font-size:12px;line-height:1.35;color:var(--text-muted)}
+.disc-flow{background:var(--bg-linen);border:1px solid var(--accent-line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.disc-flow .kicker{margin:0}
+.dflow{list-style:none;margin:0;padding:0;counter-reset:f;display:flex;flex-direction:column;gap:14px}
+.dflow li{counter-increment:f;display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:start}
+.dflow li::before{content:counter(f);grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--sage);color:#faf8f4;display:grid;place-items:center;font-size:12px;font-weight:700}
+.dflow b{font-size:15px;color:var(--espresso)}
+.dflow span{font-size:13px;color:var(--text-muted);line-height:1.4}
+.dflow__note{font-size:12px;font-weight:600;color:var(--sage);border-top:1px dashed var(--hairline);padding-top:7px}
+.dflow__p{margin:0;font-size:12.5px;line-height:1.45;color:var(--text-muted)}
+.disc-lessons{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
+.dlesson{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.dlesson .kicker{margin:0}
+.dlesson p{margin:0;font-size:13px;line-height:1.45;color:var(--text-ink)}
+.dlesson--dark{background:var(--chocolate);border-color:var(--chocolate)}
+.dlesson--dark .kicker{color:var(--sand)}.dlesson--dark p{color:#e7e0d3}
+.padel-proof{font-size:12.5px;font-weight:600;color:#a8c5b4;border-top:1px solid rgba(250,248,244,.14);padding-top:10px}
 /* padel */
 .padel{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;flex:1}
 .padel-stats{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
@@ -496,7 +518,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
   .stage{height:auto;min-height:100vh;align-items:flex-start}
   .slide{aspect-ratio:auto;max-height:none;overflow:visible}
   .slide--cover{padding:40px 26px;min-height:480px}
-  .report__rows,.grid-2,.grid-3,.facts,.now-grid,.now-stats,.curve-layout,.pillars,.eq,.osteps,.padel,.journey,.dxb,.pos-wrap,.phases,.vendor-stage,.final-grid{grid-template-columns:1fr}
+  .disc,.report__rows,.grid-2,.grid-3,.facts,.now-grid,.now-stats,.curve-layout,.pillars,.eq,.osteps,.padel,.journey,.dxb,.pos-wrap,.phases,.vendor-stage,.final-grid{grid-template-columns:1fr}
   .dxb-card--hl{grid-row:auto}.formula{flex-wrap:wrap}.slide-name{display:none}
   .slide--lab{aspect-ratio:auto;min-height:0;padding:0;background:var(--bg-card);border:1px solid var(--hairline)}
   .slide--lab .lab-head{position:static;order:0;padding:18px 18px 12px;background:none;pointer-events:auto}
@@ -548,7 +570,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Дубай делает долголетие отдельной отраслью</h2>
           <p class="sub sans rv" style="--d:2">В июне 2026 года появился первый в мире профильный регулятор сектора</p>
         </div>
-        <span class="badge sans">02 / 23</span>
+        <span class="badge sans">02 / 24</span>
       </div>
       <div class="body sans">
         <div class="now-grid">
@@ -581,7 +603,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Longevity — это не только анализы</h2>
           <p class="sub sans rv" style="--d:2">Большинство клиник работают с «топливом». Мы добавляем «шасси» и замыкаем контур</p>
         </div>
-        <span class="badge sans">03 / 23</span>
+        <span class="badge sans">03 / 24</span>
       </div>
       <div class="body sans body--fill">
         <div class="formula rv" style="--d:2">
@@ -626,7 +648,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Пять цифр, которые меняют взгляд на долголетие</h2>
           <p class="sub sans rv" style="--d:2">Движение предсказывает продолжительность жизни не хуже анализов — и его можно тренировать</p>
         </div>
-        <span class="badge sans">04 / 23</span>
+        <span class="badge sans">04 / 24</span>
       </div>
       <div class="body sans body--fill"><div class="facts"><article class="fact rv" style="--d:2">
             <div class="fact__num">−<span data-count="12">0</span>%</div>
@@ -721,7 +743,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Одна платформа — три направления</h2>
           <p class="sub sans rv" style="--d:2">Запускаются поэтапно, работают на общих данных и общем оборудовании</p>
         </div>
-        <span class="badge sans">06 / 23</span>
+        <span class="badge sans">06 / 24</span>
       </div>
       <div class="body sans">
         <div class="pillars">
@@ -769,7 +791,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title">Карта биомеханической лаборатории</h2>
           <p class="sub sans">Нажми «+», чтобы узнать, что измеряет каждый комплекс</p>
         </div>
-        <span class="badge sans">07 / 23</span>
+        <span class="badge sans">07 / 24</span>
       </div>
       <div class="lab-foot sans">
         <div class="lab-progress"><span id="labCount">Изучено 0 / 9</span><span class="lab-dots" id="labDots"></span></div>
@@ -787,7 +809,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Захват движения и силовые платформы</h2>
           <p class="sub sans rv" style="--d:2">Как человек идёт, бежит и приземляется — в 3D и в ньютонах</p>
         </div>
-        <span class="badge sans">08 / 23</span>
+        <span class="badge sans">08 / 24</span>
       </div>
       <div class="body sans">
         <div class="eq">
@@ -849,7 +871,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Прыжок, мощность и нейромышечный отклик</h2>
           <p class="sub sans rv" style="--d:2">Не «насколько сильный», а «насколько быстро включается»</p>
         </div>
-        <span class="badge sans">09 / 23</span>
+        <span class="badge sans">09 / 24</span>
       </div>
       <div class="body sans">
         <div class="eq">
@@ -886,7 +908,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Опора: педобарография и стабилометрия</h2>
           <p class="sub sans rv" style="--d:2">Где перегружена стопа и насколько устойчиво человек стоит</p>
         </div>
-        <span class="badge sans">10 / 23</span>
+        <span class="badge sans">10 / 24</span>
       </div>
       <div class="body sans">
         <div class="eq">
@@ -939,7 +961,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Спироэргометрия: VO2 max и пороги</h2>
           <p class="sub sans rv" style="--d:2">Газоанализ по каждому вдоху под нарастающей нагрузкой</p>
         </div>
-        <span class="badge sans">11 / 23</span>
+        <span class="badge sans">11 / 24</span>
       </div>
       <div class="body sans">
         <div class="eq">
@@ -974,7 +996,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Оптическая топография спины и антропометрия</h2>
           <p class="sub sans rv" style="--d:2">Геометрия тела без рентгена — можно повторять хоть каждый месяц</p>
         </div>
-        <span class="badge sans">12 / 23</span>
+        <span class="badge sans">12 / 24</span>
       </div>
       <div class="body sans">
         <div class="eq">
@@ -1015,7 +1037,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Сенсорные корты и когнитивно-моторный тренинг</h2>
           <p class="sub sans rv" style="--d:2">Реакция, внимание и решение в движении — измеримо и тренируемо</p>
         </div>
-        <span class="badge sans">13 / 23</span>
+        <span class="badge sans">13 / 24</span>
       </div>
       <div class="body sans">
         <div class="eq">
@@ -1044,7 +1066,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Оборудование в работе</h2>
           <p class="sub sans rv" style="--d:2">Переключай вкладки, чтобы посмотреть ролики</p>
         </div>
-        <span class="badge sans">14 / 23</span>
+        <span class="badge sans">14 / 24</span>
       </div>
       <div class="body sans">
         <div class="vendor-tabs rv" style="--d:2" role="tablist">
@@ -1077,16 +1099,19 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Индивидуальные стельки: от данных к продукту</h2>
           <p class="sub sans rv" style="--d:2">Диагностика превращается в физический продукт, который клиент носит каждый день</p>
         </div>
-        <span class="badge sans">15 / 23</span>
+        <span class="badge sans">15 / 24</span>
       </div>
       <div class="body sans">
         <div class="osteps2"><div class="osteps2__line"></div><div class="ostep2 rv" style="--d:2">
             <div class="ostep2__pic"><svg viewBox="0 0 160 150" class="oill">
-   <rect x="20" y="112" width="120" height="16" rx="4" fill="#2c241e"/>
-   <rect x="28" y="108" width="104" height="5" rx="2" fill="#4a6355"/>
-   <path d="M40 106 C30 104 30 90 40 82 C46 77 50 70 50 60 L50 30 L74 30 L74 58 C75 70 86 78 102 84 C118 90 132 92 135 99 C137 104 134 106 128 106 Z" fill="#f5f2eb" stroke="#2c241e" stroke-width="1.6" stroke-linejoin="round"/>
-   <g class="oill-scan"><rect x="20" y="0" width="120" height="3" fill="#b79c72" opacity=".9"/><rect x="20" y="3" width="120" height="16" fill="url(#oscanG)"/></g>
-   <defs><linearGradient id="oscanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b79c72" stop-opacity=".45"/><stop offset="1" stop-color="#b79c72" stop-opacity="0"/></linearGradient></defs>
+   <defs><linearGradient id="obeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b79c72" stop-opacity="0"/><stop offset=".5" stop-color="#e0b866" stop-opacity=".9"/><stop offset="1" stop-color="#b79c72" stop-opacity="0"/></linearGradient>
+   <clipPath id="oglass"><rect x="18" y="104" width="124" height="8"/></clipPath></defs>
+   <path d="M40 104 C30 102 30 88 40 80 C46 75 50 68 50 58 L50 28 L74 28 L74 56 C75 68 86 76 102 82 C118 88 132 90 135 97 C137 102 134 104 128 104 Z" fill="#f5f2eb" stroke="#2c241e" stroke-width="1.6" stroke-linejoin="round"/>
+   <rect x="14" y="104" width="132" height="8" rx="2" fill="#cfe0d6" stroke="#4a6355" stroke-width="1.2"/>
+   <rect x="14" y="112" width="132" height="20" rx="4" fill="#2c241e"/>
+   <g clip-path="url(#oglass)"><g class="oill-scan"><rect x="-10" y="104" width="20" height="8" fill="url(#obeam)"/></g></g>
+   <g class="oill-scan"><line x1="0" y1="112" x2="0" y2="130" stroke="#e0b866" stroke-width="2"/><path d="M0 112 L-14 104 L14 104 Z" fill="#e0b866" opacity=".25"/></g>
+   <text x="80" y="146" text-anchor="middle" class="lbl" font-size="10">скан снизу: от пятки к носку</text>
  </svg></div>
             <div class="ostep2__n">01</div><h4>Скан</h4><p>3D-форма стопы — до 5 минут на обе ноги</p>
           </div><div class="ostep2 rv" style="--d:3">
@@ -1128,12 +1153,20 @@ body.show-notes-ui .btn--notes{display:inline-block}
             <div class="ostep2__n">04</div><h4>Производство</h4><p>Фрезеровка ЧПУ или 3D-печать</p>
           </div><div class="ostep2 rv" style="--d:6">
             <div class="ostep2__pic"><svg viewBox="0 0 160 150" class="oill">
-   <path d="M18 96 C18 70 40 58 62 56 L104 52 C122 50 138 62 142 80 L146 108 C146 116 140 120 132 120 L30 120 C22 120 18 114 18 106 Z" fill="#f5f2eb" stroke="#2c241e" stroke-width="1.6"/>
-   <path d="M30 112 C50 104 90 104 134 110" fill="none" stroke="#4a6355" stroke-width="4" stroke-linecap="round"/>
-   <circle cx="118" cy="38" r="20" fill="#4a6355"/>
-   <path class="oill-tick" d="M108 38 L116 46 L130 30" fill="none" stroke="#faf8f4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+   <defs><radialGradient id="oheat2"><stop offset="0" stop-color="#c0392b"/><stop offset=".5" stop-color="#e0a93b"/><stop offset="1" stop-color="#7fb08f" stop-opacity="0"/></radialGradient>
+   <radialGradient id="oeven"><stop offset="0" stop-color="#7fb08f"/><stop offset="1" stop-color="#7fb08f" stop-opacity="0"/></radialGradient>
+   <clipPath id="oc1"><path transform="translate(-14,4) scale(.78)" d="M60 12 C78 12 86 26 86 44 C86 62 80 74 80 90 C80 108 84 124 74 136 C66 146 52 146 46 136 C38 124 42 108 40 92 C38 74 34 62 34 44 C34 26 42 12 60 12 Z"/></clipPath>
+   <clipPath id="oc2"><path transform="translate(58,4) scale(.78)" d="M60 12 C78 12 86 26 86 44 C86 62 80 74 80 90 C80 108 84 124 74 136 C66 146 52 146 46 136 C38 124 42 108 40 92 C38 74 34 62 34 44 C34 26 42 12 60 12 Z"/></clipPath></defs>
+   <path transform="translate(-14,4) scale(.78)" d="M60 12 C78 12 86 26 86 44 C86 62 80 74 80 90 C80 108 84 124 74 136 C66 146 52 146 46 136 C38 124 42 108 40 92 C38 74 34 62 34 44 C34 26 42 12 60 12 Z" fill="#eae4d7" stroke="#2c241e" stroke-width="2"/>
+   <g clip-path="url(#oc1)"><circle cx="36" cy="106" r="20" fill="url(#oheat2)"/><circle cx="38" cy="38" r="20" fill="url(#oheat2)"/></g>
+   <path transform="translate(58,4) scale(.78)" d="M60 12 C78 12 86 26 86 44 C86 62 80 74 80 90 C80 108 84 124 74 136 C66 146 52 146 46 136 C38 124 42 108 40 92 C38 74 34 62 34 44 C34 26 42 12 60 12 Z" fill="#eae4d7" stroke="#2c241e" stroke-width="2"/>
+   <g clip-path="url(#oc2)" class="oill-even"><circle cx="108" cy="106" r="26" fill="url(#oeven)"/><circle cx="104" cy="70" r="26" fill="url(#oeven)"/><circle cx="110" cy="38" r="24" fill="url(#oeven)"/></g>
+   <path d="M66 70 L80 70" stroke="#b79c72" stroke-width="2"/><path d="M78 65 L84 70 L78 75" fill="none" stroke="#b79c72" stroke-width="2" stroke-linecap="round"/>
+   <text x="33" y="146" text-anchor="middle" class="lbl" font-size="10">без стельки</text>
+   <text x="105" y="146" text-anchor="middle" class="lbl" font-size="10">в стельке</text>
+   <circle cx="136" cy="18" r="11" fill="#4a6355"/><path class="oill-tick" d="M131 18 L135 22 L142 14" fill="none" stroke="#faf8f4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
  </svg></div>
-            <div class="ostep2__n">05</div><h4>Контроль</h4><p>Повторный замер уже в стельке</p>
+            <div class="ostep2__n">05</div><h4>Контроль</h4><p>Замер в стельке: пики давления ушли</p>
           </div></div>
         <div class="ortho-cards">
           <article class="ocard rv" style="--d:8">
@@ -1171,7 +1204,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Три шага от догадок к измеримому результату</h2>
           <p class="sub sans rv" style="--d:2">Узнать → скорректировать → подтвердить, и так по кругу</p>
         </div>
-        <span class="badge sans">16 / 23</span>
+        <span class="badge sans">16 / 24</span>
       </div>
       <div class="body sans">
         <div class="journey"><div class="journey__line"><i></i></div><div class="jstep rv" style="--d:3"><div class="jstep__dot"></div><div class="jstep__when">День 0</div><h4>Базовый замер</h4><p>Платформы, давление, CPET, реакция → паспорт здоровья</p></div><div class="jstep rv" style="--d:4"><div class="jstep__dot"></div><div class="jstep__when">Недели 1–12</div><h4>Целевой курс</h4><p>2–3 занятия в неделю под выявленные дефициты</p></div><div class="jstep rv" style="--d:5"><div class="jstep__dot"></div><div class="jstep__when">Месяц 3</div><h4>Повторный замер</h4><p>Те же тесты — видно, что изменилось в цифрах</p></div><div class="jstep rv" style="--d:6"><div class="jstep__dot"></div><div class="jstep__when">Каждые 3–6 мес.</div><h4>Калибровка</h4><p>Поддержка 1 раз в неделю и корректировка программы</p></div></div>
@@ -1199,7 +1232,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Падел — быстрый вход к активной аудитории</h2>
           <p class="sub sans rv" style="--d:2">Один из каналов привлечения, а не весь проект</p>
         </div>
-        <span class="badge sans">17 / 23</span>
+        <span class="badge sans">17 / 24</span>
       </div>
       <div class="body sans">
         <div class="padel">
@@ -1215,6 +1248,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
               <span>Прыжок и RSI</span><span>Асимметрия ног</span><span>Реакция на свет</span><span>Баланс на одной ноге</span><span>Карта стопы</span>
             </div>
             <p>Клуб получает сервис для членов и турниров, игрок — понятный отчёт и план, мы — поток клиентов в лабораторию и на стельки.</p>
+            <div class="padel-proof">Прецедент в Дубае: у DISC есть клиника прямо в падел-клубе Central Padel</div>
           </div>
         </div>
       </div>
@@ -1230,7 +1264,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Где биомеханика — часть больничного протокола</h2>
           
         </div>
-        <span class="badge sans">18 / 23</span>
+        <span class="badge sans">18 / 24</span>
       </div>
       <div class="body sans"><div class="grid-3">
         <article class="clinic  rv" style="--d:2">
@@ -1266,7 +1300,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Премиальные longevity-клиники уже меряют движение</h2>
           <p class="sub sans rv" style="--d:2">Но чаще скринингом, чем инструментальной биомеханикой — это наше окно</p>
         </div>
-        <span class="badge sans">19 / 23</span>
+        <span class="badge sans">19 / 24</span>
       </div>
       <div class="body sans"><div class="grid-2 lw">
         <article class="clinic  rv" style="--d:2">
@@ -1296,7 +1330,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Кто в Дубае уже работает с движением</h2>
           <p class="sub sans rv" style="--d:2">Биомеханика живёт в спортивных клиниках, longevity — в клиниках биохимии</p>
         </div>
-        <span class="badge sans">20 / 23</span>
+        <span class="badge sans">20 / 24</span>
       </div>
       <div class="body sans">
         <div class="dxb">
@@ -1316,17 +1350,58 @@ body.show-notes-ui .btn--notes{display:inline-block}
       </div>
       <div class="foot sans"><span>Источники: сайты клиник, Doctify, Khaleej Times (11.2026)</span><span>Наша ниша — мост между двумя мирами</span></div>
 
-      <aside class="notes" hidden><div class="n-time">1–1,5 мин</div><div class="n-key">В Дубае биомеханика и longevity существуют раздельно — мы их соединяем.</div><ul><li>DISC — самый сильный игрок в биомеханике: VALD, анализ походки Dynexus, ортезы.</li><li>Longevity-клиники (King&#x27;s College Hospital, GluCare, Sequoia) работают в основном с биохимией и кардио.</li><li>Белое пятно: никто не объединяет полную биомеханику, стельки и longevity-маршрут внутри многопрофильного медцентра.</li><li>Говори о конкурентах уважительно — инвестор может их знать лично.</li></ul><div class="n-tr">Переход: «Вот как это выглядит на карте рынка.»</div></aside>
+      <aside class="notes" hidden><div class="n-time">1–1,5 мин</div><div class="n-key">В Дубае биомеханика и longevity существуют раздельно — мы их соединяем.</div><ul><li>DISC — самый сильный игрок в биомеханике: VALD, анализ походки Dynexus, ортезы.</li><li>Longevity-клиники (King&#x27;s College Hospital, GluCare, Sequoia) работают в основном с биохимией и кардио.</li><li>Белое пятно: никто не объединяет полную биомеханику, стельки и longevity-маршрут внутри многопрофильного медцентра.</li><li>Говори о конкурентах уважительно — инвестор может их знать лично.</li></ul><div class="n-tr">Переход: «Посмотрим подробнее на самого сильного игрока — DISC.»</div></aside>
     </section>
     <!-- 21 -->
+    <section class="slide " data-title="Кейс DISC: модель уже работает в Дубае">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">21 · Кейс</div>
+          <h2 class="title rv" style="--d:1">DISC: модель уже работает в Дубае</h2>
+          <p class="sub sans rv" style="--d:2">Ближайший аналог на рынке — и лучшее доказательство спроса</p>
+        </div>
+        <span class="badge sans">21 / 24</span>
+      </div>
+      <div class="body sans">
+        <div class="disc">
+          <div class="disc-stats">
+            <div class="dstat rv" style="--d:2"><div class="dstat__n">2014</div><div class="dstat__t">основана в Dubai Healthcare City</div></div>
+            <div class="dstat rv" style="--d:3"><div class="dstat__n"><span data-count="3">0</span> страны</div><div class="dstat__t">Дубай, Абу-Даби, Кувейт</div></div>
+            <div class="dstat rv" style="--d:4"><div class="dstat__n"><span data-count="4.97" data-dec="2">0</span></div><div class="dstat__t">рейтинг на Doctify, лидер по отзывам в биомеханике Дубая</div></div>
+            <div class="dstat rv" style="--d:5"><div class="dstat__n"><span data-count="7">0</span></div><div class="dstat__t">страховых компаний ОАЭ с прямой оплатой</div></div>
+          </div>
+          <div class="disc-flow rv" style="--d:6">
+            <div class="kicker">Как у них устроены стельки</div>
+            <ol class="dflow">
+              <li><b>Скан</b><span>Коврик давления и 3D-скан стопы</span></li>
+              <li><b>Анализ походки Dynexus</b><span>Видео, силовые платформы и давление за один визит</span></li>
+              <li><b>3D-печать</b><span>Индивидуальная стелька по данным</span></li>
+              <li><b>Примерка и контроль</b><span>Вместе с планом физиотерапии</span></li>
+            </ol>
+            <div class="dflow__note">Стельки только по объективным данным и никогда отдельно от программы</div>
+            <div class="kicker" style="margin-top:4px">Performance Lab</div>
+            <p class="dflow__p">VALD ForceDecks и DynaMo: прыжок, баланс, асимметрия, сила. Регулярные ретесты по тем же тестам.</p>
+          </div>
+          <div class="disc-lessons">
+            <div class="dlesson rv" style="--d:7"><div class="kicker">Спрос подтверждён</div><p>Клиенты платят за биомеханику и стельки, страховые компании оплачивают услуги напрямую.</p></div>
+            <div class="dlesson rv" style="--d:8"><div class="kicker">Падел работает как канал</div><p>У DISC есть отдельная клиника прямо в падел-клубе Central Padel в Аль-Кузе.</p></div>
+            <div class="dlesson dlesson--dark rv" style="--d:9"><div class="kicker">Куда они движутся</div><p>Программы долголетия и партнёрство с NADclinic с 2024 года. Рынок идёт к связке «движение + longevity» — важно войти сейчас.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot sans"><span>Источники: сайты DISC Group, Doctify, Okadoc, Business Wire (01.2024)</span><span>Конкурент и одновременно доказательство модели</span></div>
+
+      <aside class="notes" hidden><div class="n-time">1,5 мин</div><div class="n-key">DISC доказывает, что модель работает в Дубае, — и показывает, куда движется рынок.</div><ul><li>Говори о DISC с уважением: это не слабый конкурент, а подтверждение спроса.</li><li>С 2014 года, три страны, рейтинг 4,97 на Doctify, прямая оплата от семи страховых — клиенты и страховые уже платят за биомеханику.</li><li>Их маршрут стелек почти совпадает с нашим: скан и давление → анализ походки → 3D-печать → контроль. Значит, продукт понятен рынку.</li><li>Клиника прямо в Central Padel — живое подтверждение, что падел работает как канал.</li><li>Риск и окно: DISC тоже идёт в longevity (программы долголетия, партнёрство с NADclinic). Наше отличие — вертикаль внутри многопрофильного медцентра и полный набор оборудования: сенсорные корты, CPET, стабилометрия, собственное производство.</li></ul><div class="n-tr">Переход: «Вот как это выглядит на карте рынка.»</div></aside>
+    </section>
+    <!-- 22 -->
     <section class="slide " data-title="Карта позиционирования">
       <div class="head">
         <div>
-          <div class="kicker sans rv" style="--d:0">21 · Позиционирование</div>
+          <div class="kicker sans rv" style="--d:0">22 · Позиционирование</div>
           <h2 class="title rv" style="--d:1">Где мы на карте рынка</h2>
           
         </div>
-        <span class="badge sans">21 / 23</span>
+        <span class="badge sans">22 / 24</span>
       </div>
       <div class="body sans">
         <div class="pos-wrap">
@@ -1351,15 +1426,15 @@ body.show-notes-ui .btn--notes{display:inline-block}
 
       <aside class="notes" hidden><div class="n-time">45 сек</div><div class="n-key">Мы — в правом верхнем углу: движение + контур повторных замеров.</div><ul><li>Две оси: фокус (биохимия ↔ движение) и формат (разовый тест ↔ контур).</li><li>Для инвестора: те же клиенты 35–60, которые уже ходят на эстетику, получают ещё одну причину возвращаться.</li><li>Защита позиции — данные: чем больше замеров, тем ценнее паспорт клиента.</li></ul><div class="n-tr">Переход: «Как мы предлагаем запускаться.»</div></aside>
     </section>
-    <!-- 22 -->
+    <!-- 23 -->
     <section class="slide " data-title="Поэтапный запуск и регуляторика">
       <div class="head">
         <div>
-          <div class="kicker sans rv" style="--d:0">22 · Запуск</div>
+          <div class="kicker sans rv" style="--d:0">23 · Запуск</div>
           <h2 class="title rv" style="--d:1">Поэтапный запуск: от ядра к полной платформе</h2>
           
         </div>
-        <span class="badge sans">22 / 23</span>
+        <span class="badge sans">23 / 24</span>
       </div>
       <div class="body sans">
         <div class="phases"><article class="phase rv" style="--d:2"><div class="phase__n">Фаза 1</div><h3>Диагностическое ядро</h3><ul class="ticks"><li>Силовые платформы и тест прыжка</li><li>Педобарография и стабилометрия</li><li>Сенсорный корт</li><li>Пилот с 1–2 падел-клубами</li></ul></article><article class="phase rv" style="--d:3"><div class="phase__n">Фаза 2</div><h3>Стельки и биомеханика</h3><ul class="ticks"><li>3D-скан стопы + динамическое давление</li><li>Партнёрское, затем своё производство</li><li>Анализ походки с видео</li></ul></article><article class="phase rv" style="--d:4"><div class="phase__n">Фаза 3</div><h3>Клиника и longevity</h3><ul class="ticks"><li>CPET и полный паспорт здоровья</li><li>Маршруты с врачами медцентра</li><li>Программы healthspan с калибровкой</li></ul></article></div>
@@ -1372,7 +1447,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
 
       <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Поэтапный запуск снижает риск: каждая фаза окупает следующую.</div><ul><li>Фаза 1 — диагностическое ядро и пилот с 1–2 падел-клубами.</li><li>Фаза 2 — стельки и анализ походки. Фаза 3 — CPET и маршруты с врачами.</li><li>Регуляторика: медицинская часть по лицензии DHA, longevity-услуги требуют авторизации DLA — прорабатываем с юристом до запуска.</li><li>Финансовую модель предложи показать отдельной встречей.</li></ul><div class="n-tr">Переход: «И последнее.»</div></aside>
     </section>
-    <!-- 23 -->
+    <!-- 24 -->
     <section class="slide slide--cover slide--final" data-title="Формула вечного движения">
       <div class="cover-photo cover-photo--final" aria-hidden="true"><img src="lab.jpg" alt="" /></div>
       <div class="cover-inner">
@@ -1387,7 +1462,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
     <div class="nav-group"><button id="gridBtn" type="button" class="btn">Сетка (G)</button><button id="fsBtn" type="button" class="btn">Полный экран (F)</button><button id="notesBtn" type="button" class="btn btn--notes">Заметки (N)</button><button id="presBtn" type="button" class="btn btn--notes">Окно докладчика (P)</button><span id="slideName" class="slide-name"></span></div>
     <div class="nav-group">
       <button id="prevBtn" type="button" class="btn">← Назад</button>
-      <span id="counter" class="counter">01 / 23</span>
+      <span id="counter" class="counter">01 / 24</span>
       <button id="nextBtn" type="button" class="btn btn--primary">Далее →</button>
     </div>
   </nav>
@@ -1398,7 +1473,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
   </div>
   <div id="modal" class="modal sans" role="dialog" aria-modal="true" aria-label="Все слайды">
     <div class="modal__inner">
-      <div class="modal__top"><div><div class="kicker" style="color:var(--sand)">Навигация</div><h2 class="title" style="color:#fbf9f5;">Все 23 слайда</h2></div><button id="closeBtn" type="button" class="btn">Закрыть (Esc)</button></div>
+      <div class="modal__top"><div><div class="kicker" style="color:var(--sand)">Навигация</div><h2 class="title" style="color:#fbf9f5;">Все 24 слайда</h2></div><button id="closeBtn" type="button" class="btn">Закрыть (Esc)</button></div>
       <div id="tiles" class="modal__grid"></div>
     </div>
   </div>
