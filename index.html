@@ -156,9 +156,15 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .curve-metric__desc{font-size:12px;color:var(--text-muted);line-height:1.4}
 .curve-metric--dark .curve-metric__desc{color:#d6cec0}
 
-.defn{display:flex;gap:12px;align-items:baseline;background:var(--bg-linen);border-left:3px solid var(--sand);border-radius:6px;padding:8px 12px;font-size:12.5px;line-height:1.45;color:var(--text-ink)}
-.defn__k{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:600;color:var(--espresso);white-space:nowrap}
-.defn b{font-weight:600;color:var(--sage)}
+.defn{display:grid;grid-template-columns:auto 1px 1fr;align-items:center;gap:16px;background:var(--bg-linen);border:1px solid var(--accent-line);border-radius:10px;padding:10px 16px}
+.defn__term{display:flex;flex-direction:column;gap:1px}
+.defn__lbl{font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
+.defn__k{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:500;line-height:1;color:var(--espresso)}
+.defn__sep{align-self:stretch;background:var(--accent-line)}
+.defn__body{display:flex;flex-direction:column;gap:4px}
+.defn__line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:500;color:var(--text-ink)}
+.defn__f{font-size:12px;font-weight:600;color:#faf8f4;background:var(--sage);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.defn__ex{font-size:12px;color:var(--text-muted)}
 /* pillars */
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;flex:1}
 .pillar{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;transition:transform .35s var(--ease)}
@@ -620,7 +626,14 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <div class="body sans">
         <div class="curve-layout">
           <div class="curve-panel rv" style="--d:2">
-            <div class="defn"><span class="defn__k">Мощность</span><span>способность быстро развить усилие: <b>сила × скорость движения</b>. Например, резко встать со стула или сделать быстрый шаг, чтобы не упасть.</span></div>
+            <div class="defn">
+              <div class="defn__term"><span class="defn__lbl">Определение</span><span class="defn__k">Мощность</span></div>
+              <span class="defn__sep"></span>
+              <div class="defn__body">
+                <div class="defn__line">Способность быстро развить усилие <span class="defn__f">сила × скорость движения</span></div>
+                <div class="defn__ex">Например, резко встать со стула или сделать быстрый шаг, чтобы не упасть</div>
+              </div>
+            </div>
             <div class="curve-legend"><span><i style="background:#c88a2b"></i>Сила</span><span><i style="background:#b84a39"></i>Мощность без тренировок</span><span><i style="background:#2d7a62"></i>Мощность с тренировкой</span></div>
             <div class="curve-svg-wrap">
               <svg viewBox="0 0 650 225" role="img" aria-label="Кривая возраста и реакции">
