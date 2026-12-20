@@ -366,6 +366,8 @@ input[type=range]{accent-color:var(--sage);width:100%}
 
 .court-ph{position:relative;margin:0;width:100%;aspect-ratio:1000/646;flex:none;border-radius:10px;overflow:hidden;background:#dfe6ee}
 .court-ph img{width:100%;height:100%;display:block}
+.court-play{position:absolute;right:10px;bottom:8px;border:0;cursor:pointer;font:600 12px/1 Inter,system-ui,sans-serif;color:#2a221c;background:#d6be96;padding:7px 12px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.court-play:hover{background:#e6d3b0}
 .court-ph figcaption{position:absolute;left:10px;bottom:8px;font-size:11px;color:#fff;background:rgba(20,24,30,.55);padding:3px 8px;border-radius:20px;letter-spacing:.02em}
 .court-spot{position:absolute;width:9%;aspect-ratio:2.2/1;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(255,236,150,.95),rgba(255,200,60,.55) 55%,transparent);mix-blend-mode:screen;pointer-events:none}
 .slide.is-active .court-spot{animation:courtPulse 4s ease-in-out infinite;animation-delay:calc(var(--i)*1s + .8s)}
@@ -457,7 +459,8 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .vendor-tab.is-active{background:var(--sage);color:#faf8f4;border-color:var(--sage)}
 .vendor-stage{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;align-items:stretch}
 .media-frame{width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--hairline);background:var(--chocolate)}
-.media-frame iframe{width:100%;height:100%;border:0}
+.media-frame iframe,.media-frame video{width:100%;height:100%;border:0;display:block;object-fit:cover;background:#000}
+.media-frame [hidden]{display:none}
 .vendor-meta{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-size:13px}
 .vendor-meta h3{margin:4px 0 6px;font-size:16px}
 .vendor-meta p{margin:0;color:var(--text-muted);line-height:1.45}
@@ -1197,7 +1200,7 @@ body.m{background:#efe9df;overflow-x:hidden}
       </div>
       <div class="body sans">
         <div class="eq">
-          <div class="eq-visual rv" style="--d:2"><figure class="court-ph"><img src="court.jpg" alt="Сенсорная платформа ИТС" loading="lazy"><span class="court-spot" style="left:50.5%;top:65.2%;--i:0"></span><span class="court-spot" style="left:77.5%;top:58.5%;--i:1"></span><span class="court-spot" style="left:76.3%;top:75.5%;--i:2"></span><span class="court-spot" style="left:12.2%;top:72%;--i:3"></span><figcaption>Сенсорная платформа ИТС · модульная площадка 42&nbsp;м²</figcaption></figure><div class="court-flow"><div><b>Стимул</b><span>внезапный сигнал</span></div><i>→</i><div><b>Выбор</b><span>куда двигаться</span></div><i>→</i><div><b>Ускорение</b><span>рывок в зону</span></div><i>→</i><div><b>Точность</b><span>касание цели</span></div></div></div>
+          <div class="eq-visual rv" style="--d:2"><figure class="court-ph"><img src="court.jpg" alt="Сенсорная платформа ИТС" loading="lazy"><span class="court-spot" style="left:50.5%;top:65.2%;--i:0"></span><span class="court-spot" style="left:77.5%;top:58.5%;--i:1"></span><span class="court-spot" style="left:76.3%;top:75.5%;--i:2"></span><span class="court-spot" style="left:12.2%;top:72%;--i:3"></span><figcaption>Сенсорная платформа ИТС · модульная площадка 42&nbsp;м²</figcaption><button type="button" class="court-play">▶ Видео</button></figure><div class="court-flow"><div><b>Стимул</b><span>внезапный сигнал</span></div><i>→</i><div><b>Выбор</b><span>куда двигаться</span></div><i>→</i><div><b>Ускорение</b><span>рывок в зону</span></div><i>→</i><div><b>Точность</b><span>касание цели</span></div></div></div>
           <div class="eq-info">
             <div class="eq-block rv" style="--d:3"><div class="kicker">Что измеряет</div><ul class="ticks"><li>Время реакции и скорость выбора решения: точность до 0,001&nbsp;с и 0,01&nbsp;м</li><li>Смена направления, частота шагов, высота прыжка</li><li>Прогресс по сценариям от сессии к сессии, несколько человек одновременно</li></ul></div>
             <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>Падение — это задача на скорость: увидеть, решить, переставить ногу. Платформа тренирует эту цепочку как игру и используется в реабилитации после травм, в нейрореабилитации и для профилактики возрастного снижения функций.</p></div>
@@ -1221,26 +1224,26 @@ body.m{background:#efe9df;overflow-x:hidden}
       </div>
       <div class="body sans">
         <div class="vendor-tabs rv" style="--d:2" role="tablist">
-          <button type="button" class="vendor-tab is-active" data-vendor="globalspeed">Global Speed</button>
+          <button type="button" class="vendor-tab is-active" data-vendor="its">Сенсорный корт ИТС</button>
           <button type="button" class="vendor-tab" data-vendor="tekscan">Стопа и сканер (2024)</button>
           <button type="button" class="vendor-tab" data-vendor="delsys">Delsys Trigno (2025)</button>
           <button type="button" class="vendor-tab" data-vendor="cases">Силовые платформы (2026)</button>
         </div>
         <div class="vendor-stage rv" style="--d:3">
-          <div class="media-frame"><iframe id="vendorFrame" data-src="https://www.youtube.com/embed/utDbwpLrG6g" title="Видео-референс" loading="lazy" allowfullscreen></iframe></div>
+          <div class="media-frame"><video id="vendorVideo" src="court.mp4" poster="court_video.jpg" controls playsinline preload="none"></video><iframe id="vendorFrame" data-src="" title="Видео-референс" loading="lazy" allowfullscreen hidden></iframe></div>
           <div class="vendor-meta">
             <div>
-              <div class="kicker" id="vendorKicker">Global Speed · Спринт и скорость</div>
-              <h3 id="vendorTitle">Global Speed — требуется видео клиента</h3>
-              <p id="vendorDesc">Свежего промо-ролика моложе 3 лет от Global Speed на YouTube нет — замени URL на свой видеофайл.</p>
+              <div class="kicker" id="vendorKicker">ИТС · Сенсорная платформа</div>
+              <h3 id="vendorTitle">Сенсорный корт в работе</h3>
+              <p id="vendorDesc">Платформа в футбольном клубе: тесты реакции, смены направления и прыжка, тренировка команды и отзыв тренера. 1,5 минуты.</p>
             </div>
-            <div id="vendorExtraLinks"><a class="btn" href="https://www.youtube.com/results?search_query=Global+Speed+timing+gates" target="_blank" rel="noopener">Поиск Global Speed</a></div>
+            <div id="vendorExtraLinks"><a class="btn" href="https://biom.company-its.com/" target="_blank" rel="noopener">Сайт ИТС</a></div>
           </div>
         </div>
       </div>
       <div class="foot sans"><span>Медиа-слоты</span><span>Видео загружается при открытии слайда</span></div>
 
-      <aside class="notes" hidden><div class="n-time">1 мин, по желанию</div><div class="n-key">Показать оборудование в работе.</div><ul><li>Включи один ролик (Delsys или силовые платформы), не все.</li><li>Если время поджимает — пропусти слайд.</li><li>Перед показом проверь интернет: видео грузятся с YouTube.</li></ul><div class="n-tr">Переход: «Теперь — как диагностика превращается в продукт.»</div></aside>
+      <aside class="notes" hidden><div class="n-time">1 мин, по желанию</div><div class="n-key">Показать оборудование в работе.</div><ul><li>Включи один ролик (Delsys или силовые платформы), не все.</li><li>Если время поджимает — пропусти слайд.</li><li>Первая вкладка — ролик ИТС с сенсорным кортом в футбольном клубе, он лежит на сайте. Остальные вкладки грузятся с YouTube: перед показом проверь интернет.</li></ul><div class="n-tr">Переход: «Теперь — как диагностика превращается в продукт.»</div></aside>
     </section>
     <!-- 15 -->
     <section class="slide " data-title="Индивидуальные стельки: от скана до продукта">
@@ -1797,7 +1800,7 @@ body.m{background:#efe9df;overflow-x:hidden}
 
   // vendors video
   const vendorData = {
-    globalspeed: { embed: 'https://www.youtube.com/embed/utDbwpLrG6g', kicker: 'Global Speed · Спринт и скорость', title: 'Global Speed — требуется видео клиента', desc: 'Свежего промо-ролика моложе 3 лет от Global Speed на YouTube нет — замени URL на свой видеофайл.', url: 'https://www.youtube.com/results?search_query=Global+Speed+timing+gates', btn: 'Поиск Global Speed' },
+    its: { video: true, kicker: 'ИТС · Сенсорная платформа', title: 'Сенсорный корт в работе', desc: 'Платформа в футбольном клубе: тесты реакции, смены направления и прыжка, тренировка команды и отзыв тренера. 1,5 минуты.', url: 'https://biom.company-its.com/', btn: 'Сайт ИТС' },
     tekscan: { embed: 'https://www.youtube.com/embed/utDbwpLrG6g', kicker: 'Опора и стопа · 2024', title: 'X5 Foot Scanner & Insoles (2024)', desc: 'Короткий ролик сканирования стопы и кастомизации стелек (временная замена для Tekscan).', url: 'https://www.youtube.com/watch?v=utDbwpLrG6g', btn: 'Открыть на YouTube' },
     delsys: { embed: 'https://www.youtube.com/embed/DkBTB5Xu7Cc', kicker: 'Delsys · 2025', title: 'Delsys Trigno Discover 2.0 (2025)', desc: 'Работа беспроводной ЭМГ-системы и настройка сенсоров.', url: 'https://www.youtube.com/watch?v=DkBTB5Xu7Cc', btn: 'Открыть на YouTube' },
     cases: { embed: 'https://www.youtube.com/embed/qV2L2h0YP0s', kicker: 'Силовые платформы · 2026', title: 'PlateMate Force Plates (2026)', desc: 'Сверхкороткая демонстрация силовых платформ в зале (11 сек).', url: 'https://www.youtube.com/watch?v=qV2L2h0YP0s', btn: 'Открыть на YouTube' }
@@ -1806,9 +1809,19 @@ body.m{background:#efe9df;overflow-x:hidden}
   document.querySelectorAll('.vendor-tab').forEach(tab => tab.addEventListener('click', () => {
     const it = vendorData[tab.dataset.vendor]; if (!it) return;
     document.querySelectorAll('.vendor-tab').forEach(t => t.classList.toggle('is-active', t === tab));
-    frame.src = it.embed; frame.dataset.src = it.embed;
+    const vv = $('vendorVideo');
+    if (it.video) { frame.removeAttribute('src'); frame.dataset.src = ''; frame.hidden = true; vv.hidden = false; }
+    else { vv.pause(); vv.hidden = true; frame.hidden = false; frame.src = it.embed; frame.dataset.src = it.embed; }
     $('vendorKicker').textContent = it.kicker; $('vendorTitle').textContent = it.title; $('vendorDesc').textContent = it.desc;
     $('vendorExtraLinks').innerHTML = `<a class="btn" href="${it.url}" target="_blank" rel="noopener">${it.btn}</a>`;
+  }));
+
+  // slide 13 -> video slide
+  document.querySelectorAll('.court-play').forEach(b => b.addEventListener('click', () => {
+    const vv = $('vendorVideo'); if (!vv) return;
+    const k = slides.findIndex(sl => sl.contains(vv)); if (k < 0) return;
+    const t = document.querySelector('.vendor-tab[data-vendor=its]'); if (t) t.click();
+    render(k); setTimeout(() => vv.play().catch(() => {}), 500);
   }));
 
   // lab hotspots
@@ -1966,7 +1979,8 @@ body.m{background:#efe9df;overflow-x:hidden}
     bar.style.width = `${((idx + 1) / total) * 100}%`;
     prevBtn.disabled = idx === 0; nextBtn.disabled = idx === total - 1;
     Array.from(tiles.children).forEach((t, k) => t.classList.toggle('is-current', k === idx));
-    if (frame) { const onVideo = slides[idx].contains(frame); if (onVideo && !frame.src) frame.src = frame.dataset.src; if (!onVideo && frame.src) frame.removeAttribute('src'); }
+    if (frame) { const onVideo = slides[idx].contains(frame); if (onVideo && !frame.src && frame.dataset.src) frame.src = frame.dataset.src; if (!onVideo && frame.src) frame.removeAttribute('src'); }
+    const vvid = $('vendorVideo'); if (vvid && !slides[idx].contains(vvid) && !vvid.paused) vvid.pause();
     if (!IS_M || !seen.has(idx)) { seen.add(idx); runCounters(slides[idx]); }
     try { history.replaceState(null, '', '#' + (idx + 1)); } catch (e) {}
     document.dispatchEvent(new CustomEvent('deck:render', { detail: idx }));
