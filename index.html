@@ -156,15 +156,13 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .curve-metric__desc{font-size:12px;color:var(--text-muted);line-height:1.4}
 .curve-metric--dark .curve-metric__desc{color:#d6cec0}
 
-.defn{display:grid;grid-template-columns:auto 1px 1fr;align-items:center;gap:16px;background:var(--bg-linen);border:1px solid var(--accent-line);border-radius:10px;padding:10px 16px}
-.defn__term{display:flex;flex-direction:column;gap:1px}
-.defn__lbl{font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
-.defn__k{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:500;line-height:1;color:var(--espresso)}
-.defn__sep{align-self:stretch;background:var(--accent-line)}
-.defn__body{display:flex;flex-direction:column;gap:4px}
-.defn__line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:500;color:var(--text-ink)}
-.defn__f{font-size:12px;font-weight:600;color:#faf8f4;background:var(--sage);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.defn__ex{font-size:12px;color:var(--text-muted)}
+.eqn{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;column-gap:14px;row-gap:8px;padding:12px 18px 10px;border-radius:10px;background:linear-gradient(180deg,var(--bg-card),var(--bg-linen));border:1px solid var(--hairline)}
+.eqn__t{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
+.eqn__w{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:500;line-height:1;color:var(--espresso)}
+.eqn__t--main .eqn__w{color:var(--sage);font-weight:600}
+.eqn__d{font-size:11px;line-height:1.3;color:var(--text-muted)}
+.eqn__op{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;line-height:1;color:var(--sand)}
+.eqn__ex{grid-column:1/-1;text-align:center;font-size:11.5px;color:var(--text-muted);border-top:1px dashed var(--hairline);padding-top:7px}
 /* pillars */
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;flex:1}
 .pillar{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;transition:transform .35s var(--ease)}
@@ -626,13 +624,13 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <div class="body sans">
         <div class="curve-layout">
           <div class="curve-panel rv" style="--d:2">
-            <div class="defn">
-              <div class="defn__term"><span class="defn__lbl">Определение</span><span class="defn__k">Мощность</span></div>
-              <span class="defn__sep"></span>
-              <div class="defn__body">
-                <div class="defn__line">Способность быстро развить усилие <span class="defn__f">сила × скорость движения</span></div>
-                <div class="defn__ex">Например, резко встать со стула или сделать быстрый шаг, чтобы не упасть</div>
-              </div>
+            <div class="eqn">
+              <div class="eqn__t eqn__t--main"><span class="eqn__w">Мощность</span><span class="eqn__d">как быстро тело развивает усилие</span></div>
+              <span class="eqn__op">=</span>
+              <div class="eqn__t"><span class="eqn__w">Сила</span><span class="eqn__d">сколько усилия дают мышцы</span></div>
+              <span class="eqn__op">×</span>
+              <div class="eqn__t"><span class="eqn__w">Скорость</span><span class="eqn__d">как быстро идёт движение</span></div>
+              <div class="eqn__ex">Мощность нужна, чтобы резко встать со стула или успеть сделать шаг и не упасть</div>
             </div>
             <div class="curve-legend"><span><i style="background:#c88a2b"></i>Сила</span><span><i style="background:#b84a39"></i>Мощность без тренировок</span><span><i style="background:#2d7a62"></i>Мощность с тренировкой</span></div>
             <div class="curve-svg-wrap">
