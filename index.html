@@ -234,6 +234,46 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .ostep h4{margin:0;font-size:15px;color:var(--espresso)}
 .ostep p{margin:0;font-size:12.5px;color:var(--text-muted);line-height:1.4}
 
+
+.osteps2{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.osteps2__line{position:absolute;left:6%;right:6%;top:72px;height:2px;background:var(--bg-card-alt);overflow:hidden;z-index:0}
+.osteps2__line::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sage),var(--sand));transform-origin:left;transform:scaleX(0)}
+.slide.is-active .osteps2__line::after{animation:grow 1.8s var(--ease) .4s forwards}
+.ostep2{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
+.ostep2__pic{width:100%;max-width:172px;aspect-ratio:160/150;background:var(--bg-paper);border:1px solid var(--hairline);border-radius:14px;padding:8px;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.ostep2:hover .ostep2__pic{transform:translateY(-4px);box-shadow:0 12px 26px rgba(44,36,30,.12)}
+.oill{width:100%;height:100%;display:block}
+.ostep2__n{font-size:10.5px;font-weight:700;color:var(--sand);letter-spacing:.12em;margin-top:6px}
+.ostep2 h4{margin:0;font-size:15px;color:var(--espresso)}
+.ostep2 p{margin:0;font-size:12px;color:var(--text-muted);line-height:1.4;max-width:190px}
+.oill-scan{animation:none}
+.slide.is-active .oill-scan{animation:oscan 2.8s ease-in-out infinite}
+@keyframes oscan{0%{transform:translateY(10px)}50%{transform:translateY(92px)}100%{transform:translateY(10px)}}
+.oill-heat circle{opacity:.3}
+.slide.is-active .oill-heat circle{animation:heat 2.6s ease-in-out infinite;animation-delay:calc(var(--d,0)*.35s)}
+.slide.is-active .oill-arch{animation:archPulse 2.4s ease-in-out infinite}
+@keyframes archPulse{50%{stroke-width:5;stroke:#c88a2b}}
+.slide.is-active .oill-spindle{animation:spindle 2.6s ease-in-out infinite}
+@keyframes spindle{0%,100%{transform:translateX(-26px)}50%{transform:translateX(26px)}}
+.slide.is-active .oill-chips circle{animation:chips 1.3s ease-out infinite}
+@keyframes chips{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+.oill-tick{stroke-dasharray:1;stroke-dashoffset:1}
+.slide.is-active .oill-tick{animation:draw 1s var(--ease) 1.6s forwards}
+.ortho-cards{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px}
+.ocard{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:12px;padding:15px 18px;display:flex;flex-direction:column;gap:7px}
+.ocard .kicker{margin:0}
+.ocard h3{margin:0;font-size:16.5px;color:var(--espresso)}
+.ocard p{margin:0;font-size:13px;line-height:1.5;color:var(--text-muted)}
+.ocard .ticks{font-size:12.5px;gap:4px}
+.ocard--accent{background:var(--bg-linen);border-color:var(--accent-line)}
+.ocard--dark{background:var(--chocolate);border-color:var(--chocolate)}
+.ocard--dark .kicker{color:var(--sand)}.ocard--dark h3{color:#f3ede2}.ocard--dark p{color:#d6cec0}
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tech__col{background:var(--bg-card);border:1px solid var(--hairline);border-radius:8px;padding:8px 10px}
+.tech__col h4{margin:0 0 3px;font-size:13.5px;color:var(--espresso)}
+.tech__col p{font-size:12px;line-height:1.4}
+.tech__note{font-size:11.5px;color:var(--sage);font-weight:600}
+
 /* padel */
 .padel{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;flex:1}
 .padel-stats{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
@@ -1040,16 +1080,88 @@ body.show-notes-ui .btn--notes{display:inline-block}
         <span class="badge sans">15 / 23</span>
       </div>
       <div class="body sans">
-        <div class="osteps"><div class="osteps__line"></div><div class="ostep rv" style="--d:2"><div class="ostep__icon"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V8l6-4 6 4v10"/><path d="M9 12h6" /></svg></div><div class="ostep__n">01</div><h4>Скан</h4><p>3D-форма стопы и голени</p></div><div class="ostep rv" style="--d:3"><div class="ostep__icon"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 6 2 9-4s6 0 9-6"/><circle cx="12" cy="13" r="1.5"/></svg></div><div class="ostep__n">02</div><h4>Давление</h4><p>Динамика в шаге: где пики</p></div><div class="ostep rv" style="--d:4"><div class="ostep__icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 15l3-6 3 4 2-3"/></svg></div><div class="ostep__n">03</div><h4>Дизайн</h4><p>CAD-модель под задачу</p></div><div class="ostep rv" style="--d:5"><div class="ostep__icon"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V9h10v11M9 9V5h6v4"/></svg></div><div class="ostep__n">04</div><h4>Производство</h4><p>Фрезеровка или 3D-печать</p></div><div class="ostep rv" style="--d:6"><div class="ostep__icon"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg></div><div class="ostep__n">05</div><h4>Контроль</h4><p>Повторный замер в стельке</p></div></div>
-        <div class="grid-3">
-          <article class="card rv" style="--d:7"><div class="kicker">Эталон рынка</div><h3>Orthema, Швейцария</h3><p>Основана в 1999 году, своё ЧПУ-производство, работает в 50+ странах, делала стельки для сборной Германии по футболу.</p></article>
-          <article class="card card--accent rv" style="--d:8"><div class="kicker">Уже в ОАЭ</div><h3>DISC, Абу-Даби</h3><p>После анализа походки клиника предлагает 3D-печатные ортезы — прямой маршрут «диагностика → продукт».</p></article>
-          <article class="card card--dark rv" style="--d:9"><div class="kicker">Наше решение</div><h3>Своё производство</h3><p>Скан и давление — в нашей лаборатории, производство — партнёрское на старте или собственное. Сроки и маржа — под контролем.</p></article>
+        <div class="osteps2"><div class="osteps2__line"></div><div class="ostep2 rv" style="--d:2">
+            <div class="ostep2__pic"><svg viewBox="0 0 160 150" class="oill">
+   <rect x="20" y="112" width="120" height="16" rx="4" fill="#2c241e"/>
+   <rect x="28" y="108" width="104" height="5" rx="2" fill="#4a6355"/>
+   <path d="M40 106 C30 104 30 90 40 82 C46 77 50 70 50 60 L50 30 L74 30 L74 58 C75 70 86 78 102 84 C118 90 132 92 135 99 C137 104 134 106 128 106 Z" fill="#f5f2eb" stroke="#2c241e" stroke-width="1.6" stroke-linejoin="round"/>
+   <g class="oill-scan"><rect x="20" y="0" width="120" height="3" fill="#b79c72" opacity=".9"/><rect x="20" y="3" width="120" height="16" fill="url(#oscanG)"/></g>
+   <defs><linearGradient id="oscanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b79c72" stop-opacity=".45"/><stop offset="1" stop-color="#b79c72" stop-opacity="0"/></linearGradient></defs>
+ </svg></div>
+            <div class="ostep2__n">01</div><h4>Скан</h4><p>3D-форма стопы — до 5 минут на обе ноги</p>
+          </div><div class="ostep2 rv" style="--d:3">
+            <div class="ostep2__pic"><svg viewBox="0 0 160 150" class="oill">
+   <defs><radialGradient id="oheat"><stop offset="0" stop-color="#c0392b"/><stop offset=".5" stop-color="#e0a93b"/><stop offset="1" stop-color="#7fb08f" stop-opacity="0"/></radialGradient>
+   <clipPath id="oclip"><path transform="translate(20,0)" d="M60 12 C78 12 86 26 86 44 C86 62 80 74 80 90 C80 108 84 124 74 136 C66 146 52 146 46 136 C38 124 42 108 40 92 C38 74 34 62 34 44 C34 26 42 12 60 12 Z"/></clipPath></defs>
+   <g transform="translate(20,0)"><path d="M60 12 C78 12 86 26 86 44 C86 62 80 74 80 90 C80 108 84 124 74 136 C66 146 52 146 46 136 C38 124 42 108 40 92 C38 74 34 62 34 44 C34 26 42 12 60 12 Z" fill="#eae4d7" stroke="#2c241e" stroke-width="1.6"/></g>
+   <g clip-path="url(#oclip)" class="oill-heat">
+     <circle cx="80" cy="128" r="22" fill="url(#oheat)"/><circle cx="84" cy="46" r="24" fill="url(#oheat)" style="--d:1"/>
+     <circle cx="92" cy="22" r="12" fill="url(#oheat)" style="--d:2"/><circle cx="70" cy="88" r="14" fill="url(#oheat)" opacity=".6" style="--d:1.5"/>
+   </g>
+ </svg></div>
+            <div class="ostep2__n">02</div><h4>Давление</h4><p>Где пики нагрузки в статике и в шаге</p>
+          </div><div class="ostep2 rv" style="--d:4">
+            <div class="ostep2__pic"><svg viewBox="0 0 160 150" class="oill">
+   <g transform="translate(20,0)"><path d="M60 12 C78 12 86 26 86 44 C86 62 80 74 80 90 C80 108 84 124 74 136 C66 146 52 146 46 136 C38 124 42 108 40 92 C38 74 34 62 34 44 C34 26 42 12 60 12 Z" fill="#faf8f4" stroke="#4a6355" stroke-width="1.6"/>
+     <g fill="none" stroke="#4a6355" stroke-width=".8" opacity=".6">
+       <path d="M44 40 C54 36 66 36 78 40"/><path d="M42 60 C54 56 66 56 80 60"/><path d="M41 80 C54 76 66 76 80 80"/>
+       <path d="M42 100 C54 96 66 96 80 100"/><path d="M46 120 C54 116 66 116 76 120"/>
+       <path d="M60 14 L60 144" stroke-dasharray="2 3"/>
+     </g>
+     <path class="oill-arch" d="M40 92 C46 84 50 82 56 86" fill="none" stroke="#b79c72" stroke-width="3" stroke-linecap="round"/>
+   </g>
+   <g stroke="#2c241e" stroke-width=".8"><line x1="118" y1="12" x2="118" y2="146"/><line x1="114" y1="12" x2="122" y2="12"/><line x1="114" y1="146" x2="122" y2="146"/></g>
+   <text x="128" y="82" class="lbl" font-size="10">мм</text>
+ </svg></div>
+            <div class="ostep2__n">03</div><h4>Дизайн</h4><p>CAD-модель: своды, разгрузка, материалы</p>
+          </div><div class="ostep2 rv" style="--d:5">
+            <div class="ostep2__pic"><svg viewBox="0 0 160 150" class="oill">
+   <rect x="16" y="96" width="128" height="34" rx="4" fill="#dfd7c6" stroke="#2c241e" stroke-width="1.4"/>
+   <path d="M30 96 C46 84 66 86 80 92 C94 98 112 100 130 96" fill="#eae4d7" stroke="#4a6355" stroke-width="1.6"/>
+   <g class="oill-spindle">
+     <rect x="70" y="18" width="20" height="40" rx="3" fill="#2c241e"/>
+     <rect x="77" y="58" width="6" height="22" fill="#56524b"/>
+     <path d="M76 80 L84 80 L80 90 Z" fill="#b79c72"/>
+   </g>
+   <g class="oill-chips" fill="#b79c72"><circle cx="70" cy="92" r="1.6"/><circle cx="92" cy="90" r="1.4"/><circle cx="64" cy="86" r="1.2"/><circle cx="96" cy="84" r="1.3"/></g>
+ </svg></div>
+            <div class="ostep2__n">04</div><h4>Производство</h4><p>Фрезеровка ЧПУ или 3D-печать</p>
+          </div><div class="ostep2 rv" style="--d:6">
+            <div class="ostep2__pic"><svg viewBox="0 0 160 150" class="oill">
+   <path d="M18 96 C18 70 40 58 62 56 L104 52 C122 50 138 62 142 80 L146 108 C146 116 140 120 132 120 L30 120 C22 120 18 114 18 106 Z" fill="#f5f2eb" stroke="#2c241e" stroke-width="1.6"/>
+   <path d="M30 112 C50 104 90 104 134 110" fill="none" stroke="#4a6355" stroke-width="4" stroke-linecap="round"/>
+   <circle cx="118" cy="38" r="20" fill="#4a6355"/>
+   <path class="oill-tick" d="M108 38 L116 46 L130 30" fill="none" stroke="#faf8f4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+ </svg></div>
+            <div class="ostep2__n">05</div><h4>Контроль</h4><p>Повторный замер уже в стельке</p>
+          </div></div>
+        <div class="ortho-cards">
+          <article class="ocard rv" style="--d:8">
+            <div class="kicker">Эталон рынка</div>
+            <h3>Orthema, Швейцария</h3>
+            <ul class="ticks">
+              <li>Первая машина — 1993 год, со швейцарскими инженерами; компания основана в 1999</li>
+              <li>Станок с ЧПУ фрезерует точный профиль стопы по скану</li>
+              <li>Работает в 50+ странах, делала стельки для сборной Германии по футболу</li>
+            </ul>
+          </article>
+          <article class="ocard ocard--accent rv" style="--d:9">
+            <div class="kicker">Две технологии производства</div>
+            <div class="tech">
+              <div class="tech__col"><h4>Фрезеровка ЧПУ</h4><p>Проверенный стандарт: заготовка, станок, точный профиль за один проход.</p></div>
+              <div class="tech__col"><h4>3D-печать</h4><p>До 95% меньше отходов. Партию стелек можно напечатать за ночь.</p></div>
+            </div>
+            <div class="tech__note">Немецкая мастерская Kriwat перешла на 3D-печать и вышла на 10&nbsp;000 пар в год</div>
+          </article>
+          <article class="ocard ocard--dark rv" style="--d:10">
+            <div class="kicker">Наше решение</div>
+            <h3>Скан и давление — у нас</h3>
+            <p>Диагностика в лаборатории, производство на старте партнёрское, затем своё. В ОАЭ DISC уже связывает анализ походки с 3D-печатными ортезами — модель работает.</p>
+          </article>
         </div>
       </div>
-      <div class="foot sans"><span>Скан + давление: статика и динамика вместе</span><span>Повторяемый продукт с понятной экономикой</span></div>
-
-      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Стельки — повторяемый физический продукт с понятной экономикой.</div><ul><li>Пройди по пяти шагам: скан → давление → дизайн → производство → контроль.</li><li>Эталон — швейцарская Orthema: своё ЧПУ-производство, 50+ стран.</li><li>В ОАЭ DISC уже связывает анализ походки с 3D-печатными ортезами — модель работает.</li><li>Наш план: сначала партнёрское производство, затем своё.</li></ul><div class="n-tr">Переход: «Что происходит с клиентом после первого визита.»</div></aside>
+      <div class="foot sans"><span>Источники: Discover Germany (Orthema, 2016), FHNW, Formlabs, Raise3D</span><span>Повторяемый продукт с понятной экономикой</span></div>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Стельки — повторяемый физический продукт с понятной экономикой.</div><ul><li>Пройди по пяти шагам: скан → давление → дизайн → производство → контроль.</li><li>Эталон — швейцарская Orthema: своё ЧПУ-производство, 50+ стран.</li><li>В ОАЭ DISC уже связывает анализ походки с 3D-печатными ортезами — модель работает.</li><li>Две технологии: фрезеровка ЧПУ (как у Orthema) и 3D-печать — до 95% меньше отходов, партия за ночь. Выбор технологии — часть фазы 2.</li><li>Наш план: сначала партнёрское производство, затем своё.</li></ul><div class="n-tr">Переход: «Что происходит с клиентом после первого визита.»</div></aside>
     </section>
     <!-- 16 -->
     <section class="slide " data-title="Маршрут клиента">
