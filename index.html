@@ -151,7 +151,8 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .curve-metric{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .curve-metric--dark{background:var(--chocolate);color:#f7f4ed;border-color:var(--chocolate)}
 .curve-metric--dark .kicker{color:#dfd7c6}
-.curve-metric__val{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,2.5vw,36px);font-weight:600;line-height:1}
+.curve-metric__val{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:500;line-height:1.05;color:var(--espresso)}
+.curve-metric--dark .curve-metric__val{color:#e9dcc3}
 .curve-metric__desc{font-size:12px;color:var(--text-muted);line-height:1.4}
 .curve-metric--dark .curve-metric__desc{color:#d6cec0}
 
@@ -616,7 +617,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <div class="body sans">
         <div class="curve-layout">
           <div class="curve-panel rv" style="--d:2">
-            <div class="curve-legend"><span><i style="background:#c88a2b"></i>Сила</span><span><i style="background:#b84a39"></i>Скорость без тренировок</span><span><i style="background:#2d7a62"></i>С протоколом</span></div>
+            <div class="curve-legend"><span><i style="background:#c88a2b"></i>Сила</span><span><i style="background:#b84a39"></i>Скорость без тренировок</span><span><i style="background:#2d7a62"></i>С тренировкой</span></div>
             <div class="curve-svg-wrap">
               <svg viewBox="0 0 650 225" role="img" aria-label="Кривая возраста и реакции">
                 <line x1="48" y1="28" x2="48" y2="196" stroke="rgba(44,36,30,0.22)" />
@@ -646,15 +647,15 @@ body.show-notes-ui .btn--notes{display:inline-block}
             </div>
           </div>
           <div class="curve-metrics">
-            <div class="curve-metric rv" style="--d:3"><div class="kicker">Скорость без тренировок</div><div class="curve-metric__val" id="metricBaseline">74%</div><div id="descBaseline" class="curve-metric__desc"></div></div>
-            <div class="curve-metric rv" style="--d:4"><div class="kicker">Время включения мышц</div><div class="curve-metric__val" id="metricLatency">165 мс</div><div id="descLatency" class="curve-metric__desc"></div></div>
-            <div class="curve-metric curve-metric--dark rv" style="--d:5"><div class="kicker">Эффект курса 8–12 недель</div><div class="curve-metric__val" id="metricGain">+8 п.п.</div><div class="curve-metric__desc">1–2 целевых курса в год, 2–3 раза в неделю, затем поддержка и калибровка каждые 3–6 мес.</div></div>
+            <div class="curve-metric rv" style="--d:3"><div class="kicker">Скорость и сила</div><div class="curve-metric__val" id="metricBaseline">Разрыв растёт</div><div id="descBaseline" class="curve-metric__desc"></div></div>
+            <div class="curve-metric rv" style="--d:4"><div class="kicker">На что обратить внимание</div><div class="curve-metric__val" id="metricLatency">Смена опоры</div><div id="descLatency" class="curve-metric__desc"></div></div>
+            <div class="curve-metric curve-metric--dark rv" style="--d:5"><div class="kicker">С тренировкой</div><div class="curve-metric__val">Разрыв сокращается</div><div class="curve-metric__desc">1–2 целевых курса в год по 8–12 недель, затем поддержка и повторный замер каждые 3–6 месяцев.</div></div>
           </div>
         </div>
       </div>
-      <div class="foot sans"><span>Схема построена на типичных темпах: сила −1–2%/год, мощность −3–4%/год после 40</span><span>Значения иллюстративные, не диагноз</span></div>
+      <div class="foot sans"><span>Ориентир из исследований: сила −1–2% в год, мощность −3–4% в год после 40</span><span>Качественная схема, не диагноз</span></div>
 
-      <aside class="notes" hidden><div class="n-time">1–1,5 мин</div><div class="n-key">Скорость и мощность уходят раньше силы — именно они защищают от падений.</div><ul><li>Интерактив: нажми пресеты 32 → 45 → 60 → 75 и покажи, как растёт разрыв.</li><li>Сила теряется на 1–2% в год, мощность — на 3–4% после 40. Поэтому человек «вроде сильный», но не успевает поймать равновесие.</li><li>Зелёная линия — эффект протокола: разрыв можно сокращать.</li><li>Оговорка: модель иллюстративная, это не диагноз.</li></ul><div class="n-tr">Переход: «Как мы это упаковываем в бизнес.»</div></aside>
+      <aside class="notes" hidden><div class="n-time">1–1,5 мин</div><div class="n-key">Скорость и мощность уходят раньше силы — именно они защищают от падений.</div><ul><li>Интерактив: нажми пресеты 32 → 45 → 60 → 75 и покажи, как растёт разрыв.</li><li>Сила теряется на 1–2% в год, мощность — на 3–4% после 40. Поэтому человек «вроде сильный», но не успевает поймать равновесие.</li><li>Зелёная линия — эффект тренировки: разрыв можно сокращать.</li><li>Справа три подсказки меняются с возрастом: что происходит, на что обратить внимание, что даёт тренировка. Точных значений на слайде нет специально — это схема направления, цифры из исследований были на слайде 4.</li></ul><div class="n-tr">Переход: «Как мы это упаковываем в бизнес.»</div></aside>
     </section>
     <!-- 06 -->
     <section class="slide " data-title="Платформа: три направления">
@@ -1354,12 +1355,12 @@ body.show-notes-ui .btn--notes{display:inline-block}
       ['x1', 'x2'].forEach(a => $('markerLine').setAttribute(a, x.toFixed(1)));
       $('dotBaseline').setAttribute('cx', x.toFixed(1)); $('dotBaseline').setAttribute('cy', toY(base).toFixed(1));
       $('dotProtocol').setAttribute('cx', x.toFixed(1)); $('dotProtocol').setAttribute('cy', toY(proto).toFixed(1));
-      $('metricBaseline').textContent = `${Math.round(base)}%`;
-      $('descBaseline').textContent = `Отстаёт от силы на ${Math.round(str - base)} п.п.`;
-      $('metricLatency').textContent = `${Math.round(138 + Math.max(0, age - 25) * 1.35)} мс`;
-      $('descLatency').textContent = age < 40 ? 'Быстрый старт — фиксируем эталон.' : age < 60 ? 'Риск при смене опоры.' : 'Критично для защиты от падений.';
-      $('metricGain').textContent = `+${Math.round(proto - base)} п.п.`;
-      $('curvePlainSummary').textContent = age < 40 ? `В ${age} лет запас высокий — самое время записать свой эталон.` : age < 60 ? `В ${age} лет скорость уже падает быстрее силы.` : `В ${age} лет разрыв максимальный — скорость опоры решает.`;
+      const band = age < 40 ? 0 : age < 60 ? 1 : 2;
+      $('metricBaseline').textContent = ['Запас высокий', 'Разрыв растёт', 'Разрыв максимален'][band];
+      $('descBaseline').textContent = ['Самое время записать свой эталон, чтобы было с чем сравнивать.', 'Скорость уже уходит быстрее силы, хотя человек этого ещё не замечает.', 'Сила может сохраняться, но скорость реакции и опоры отстаёт сильнее всего.'][band];
+      $('metricLatency').textContent = ['Реакция', 'Смена опоры', 'Падения'][band];
+      $('descLatency').textContent = ['Быстрый старт и точность движения в спорте.', 'Резкие движения, лестницы, неровная поверхность.', 'Успеть переставить ногу — главная защита.'][band];
+      $('curvePlainSummary').textContent = 'Схема показывает направление изменений, а не точные значения.';
       document.querySelectorAll('.age-preset').forEach(b => b.classList.toggle('is-active', Number(b.dataset.age) === age));
     };
     document.querySelectorAll('.age-preset').forEach(b => b.addEventListener('click', () => { slider.value = b.dataset.age; update(Number(b.dataset.age)); }));
