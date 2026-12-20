@@ -68,12 +68,18 @@ button{font-family:inherit}
 @keyframes coverIn{0%{opacity:0;transform:translate3d(0,16px,0);filter:blur(8px)}60%{filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
 .slide--cover.is-active .cover-grid{animation:gridIn 4s ease-out both}
 @keyframes gridIn{from{opacity:0}}
-.cover-anchor{display:flex;align-items:center;gap:18px;margin-top:20px}
-.cover-anchor__word{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(30px,2.8vw,40px);line-height:1;letter-spacing:.02em;color:var(--sand)}
-.cover-anchor__line{width:1px;height:28px;background:rgba(183,156,114,.55)}
-.slide--cover.is-active .cover-anchor__line{animation:lineIn 1.6s cubic-bezier(.25,.1,.25,1) 1.3s both;transform-origin:center}
-@keyframes lineIn{from{transform:scaleY(0)}}
-.cover-anchor__txt{font-size:clamp(14px,1.2vw,17px);font-weight:300;line-height:1;letter-spacing:.02em;color:#ddd4c4}
+.cover-anchor{display:inline-flex;align-items:center;gap:16px;margin-top:26px;padding:10px 20px 10px 18px;border-radius:999px;border:1px solid rgba(214,190,150,.28);background:linear-gradient(90deg,rgba(30,24,19,.55),rgba(30,24,19,.18));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cover-anchor__word{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:21px;line-height:1;letter-spacing:.34em;margin-right:-.34em;text-transform:uppercase;background:linear-gradient(100deg,#b79c72 0%,#b79c72 38%,#fff4dc 50%,#b79c72 62%,#b79c72 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide--cover.is-active .cover-anchor__word{animation:shimmer 6s ease-in-out 2.2s infinite}
+@keyframes shimmer{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+.cover-anchor__wave{width:110px;height:22px;flex:none;overflow:visible}
+.cover-anchor__wave path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cw-base{stroke:rgba(214,190,150,.18);stroke-width:1.2}
+.cw-draw{stroke:#d6be96;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1}
+.slide--cover.is-active .cw-draw{animation:cwDraw 1.8s cubic-bezier(.65,0,.35,1) 1.2s forwards}
+@keyframes cwDraw{to{stroke-dashoffset:0}}
+.cw-dot{fill:#fff4dc;filter:drop-shadow(0 0 4px rgba(255,236,200,.9))}
+.cover-anchor__txt{font-size:15px;font-weight:400;line-height:1;letter-spacing:.06em;color:#e6dccb;white-space:nowrap}
 .cover-author{position:absolute;left:72px;bottom:44px;z-index:2;display:flex;align-items:center;gap:14px}
 .cover-author__line{width:28px;height:1px;background:rgba(233,220,195,.55)}
 .cover-author__k{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#a99d8a;margin-bottom:2px}
@@ -610,7 +616,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
   .slide--lab .lab-frame{width:100%;height:100%}
   .slide--lab .lab-foot{position:static;order:2;padding:12px 14px 16px;gap:8px}
   .hotspot__label{display:none}
-  .cover-anchor{flex-wrap:wrap;gap:6px 12px}
+  .cover-anchor{flex-wrap:wrap;gap:8px 12px;padding:8px 14px;border-radius:14px}.cover-anchor__wave{width:80px}.cover-anchor__word{font-size:18px}.cover-anchor__txt{font-size:13px}
   .jchart{flex:none;aspect-ratio:520/330}
   .cover-author{position:relative;left:auto;bottom:auto;margin-top:28px}
   .logic-gap,.insight{flex-direction:column;align-items:flex-start;gap:6px}
@@ -633,7 +639,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <div class="cover-inner">
         <div class="cover-kicker sans rv" style="--d:0">Дубай · Human Performance &amp; Biomechanics</div>
         <h1 class="cover-title rv" style="--d:1">Формула<br/><em>вечного движения</em></h1>
-        <div class="cover-anchor rv" style="--d:2"><span class="cover-anchor__word">Longevity</span><span class="cover-anchor__line"></span><span class="cover-anchor__txt sans">через измеримое движение</span></div>
+        <div class="cover-anchor rv" style="--d:2"><span class="cover-anchor__word">Longevity</span><svg class="cover-anchor__wave" viewBox="0 0 140 24" aria-hidden="true"><path class="cw-base" d="M2 12 H38 C46 12 48 4 54 4 S62 20 68 20 S76 8 82 8 S88 12 94 12 H138"/><path class="cw-draw" pathLength="1" d="M2 12 H38 C46 12 48 4 54 4 S62 20 68 20 S76 8 82 8 S88 12 94 12 H138"/><circle class="cw-dot" r="2.6" cx="0" cy="0"><animateMotion dur="3.2s" repeatCount="indefinite" begin="2.6s" keyPoints="0;1" keyTimes="0;1" calcMode="linear" path="M2 12 H38 C46 12 48 4 54 4 S62 20 68 20 S76 8 82 8 S88 12 94 12 H138"/></circle></svg><span class="cover-anchor__txt sans">через измеримое движение</span></div>
         <div class="rv" style="--d:3">
           <div id="heroCycle" class="hero-cycle sans" aria-live="polite">
             <div id="heroCycleTitle" class="hero-cycle__title">Измеряем, как тело двигается</div>
