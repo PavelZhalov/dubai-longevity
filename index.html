@@ -370,6 +370,15 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .court-flow i{font-style:normal;color:var(--red);font-size:14px}
 @media (prefers-reduced-motion:reduce){.slide.is-active .court-spot{animation:none}}
 @media (max-width:860px){.court-flow{grid-template-columns:1fr 1fr;row-gap:8px}.court-flow i{display:none}.court-ph figcaption{font-size:10px}}
+
+.turnkey{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;padding:10px 16px;border-radius:12px;background:var(--bg-card);border:1px solid var(--hairline)}
+.turnkey__h{display:flex;flex-direction:column;gap:3px}.turnkey__h span{font-size:12px;color:var(--text-muted)}
+.turnkey__steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.turnkey__steps div{display:flex;flex-direction:column;gap:3px;padding-left:12px;border-left:1px solid var(--hairline)}
+.turnkey__steps b{font-size:13px;color:var(--text-ink);display:flex;gap:6px;align-items:baseline}
+.turnkey__steps em{font-style:normal;font-size:11px;font-weight:700;color:var(--sand)}
+.turnkey__steps span{font-size:11.5px;line-height:1.3;color:var(--text-muted)}
+@media (max-width:860px){.turnkey{grid-template-columns:1fr}.turnkey__steps{grid-template-columns:1fr 1fr}}
 /* padel */
 .padel{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;flex:1}
 .padel-stats{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
@@ -1607,14 +1616,15 @@ body.show-notes-ui .btn--notes{display:inline-block}
       </div>
       <div class="body sans">
         <div class="phases"><article class="phase rv" style="--d:2"><div class="phase__n">Фаза 1</div><h3>Диагностическое ядро</h3><ul class="ticks"><li>Силовые платформы и тест прыжка</li><li>Педобарография и стабилометрия</li><li>Сенсорный корт</li><li>Пилот с 1–2 падел-клубами</li></ul></article><article class="phase rv" style="--d:3"><div class="phase__n">Фаза 2</div><h3>Стельки и биомеханика</h3><ul class="ticks"><li>3D-скан стопы + динамическое давление</li><li>Партнёрское, затем своё производство</li><li>Анализ походки с видео</li></ul></article><article class="phase rv" style="--d:4"><div class="phase__n">Фаза 3</div><h3>Клиника и longevity</h3><ul class="ticks"><li>CPET и полный паспорт здоровья</li><li>Маршруты с врачами медцентра</li><li>Программы healthspan с калибровкой</li></ul></article></div>
+        <div class="turnkey rv" style="--d:5"><div class="turnkey__h"><div class="kicker">Сенсорный корт «под ключ»</div><span>с партнёром ИТС</span></div><div class="turnkey__steps"><div><b><em>1</em>Поставка и монтаж</b><span>площадка 42 м², 33 модуля, датчики, экраны и терминал</span></div><div><b><em>2</em>Пусконаладка</b><span>калибровка датчиков, подключение ПО, пробные сессии</span></div><div><b><em>3</em>Обучение</b><span>команда центра осваивает платформу и протоколы</span></div><div><b><em>4</em>Поддержка</b><span>онлайн-консультации и оперативная диагностика</span></div></div></div>
         <div class="grid-2">
-          <div class="reg rv" style="--d:5"><div class="kicker">Регуляторика</div><p>Медицинская часть — по лицензии DHA. С 2026 года longevity-услуги в Дубае требуют авторизации DLA. Конфигурацию лицензий прорабатываем с юристом до запуска.</p></div>
-          <div class="reg reg--accent rv" style="--d:6"><div class="kicker">Метрология и данные</div><p>Ежедневное обнуление, журналы калибровки, единый формат паспорта. Без этого повторный замер нельзя сравнить с базовым.</p></div>
+          <div class="reg rv" style="--d:6"><div class="kicker">Регуляторика</div><p>Медицинская часть — по лицензии DHA. С 2026 года longevity-услуги в Дубае требуют авторизации DLA. Конфигурацию лицензий прорабатываем с юристом до запуска.</p></div>
+          <div class="reg reg--accent rv" style="--d:7"><div class="kicker">Метрология и данные</div><p>Ежедневное обнуление, журналы калибровки, единый формат паспорта. Без этого повторный замер нельзя сравнить с базовым.</p></div>
         </div>
       </div>
       <div class="foot sans"><span>Финансовая модель — отдельным документом</span><span>Каждая фаза окупает следующую по мере загрузки</span></div>
 
-      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Поэтапный запуск снижает риск: каждая фаза окупает следующую.</div><ul><li>Фаза 1 — диагностическое ядро и пилот с 1–2 падел-клубами.</li><li>Фаза 2 — стельки и анализ походки. Фаза 3 — CPET и маршруты с врачами.</li><li>Регуляторика: медицинская часть по лицензии DHA, longevity-услуги требуют авторизации DLA — прорабатываем с юристом до запуска.</li><li>Финансовую модель предложи показать отдельной встречей.</li></ul><div class="n-tr">Переход: «И последнее.»</div></aside>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Поэтапный запуск снижает риск: каждая фаза окупает следующую.</div><ul><li>Фаза 1 — диагностическое ядро и пилот с 1–2 падел-клубами.</li><li>Фаза 2 — стельки и анализ походки. Фаза 3 — CPET и маршруты с врачами.</li><li>Сенсорный корт ставим под ключ с партнёром ИТС: поставка и монтаж, пусконаладка, обучение команды, поддержка. Риск внедрения на стороне поставщика.</li><li>Регуляторика: медицинская часть по лицензии DHA, longevity-услуги требуют авторизации DLA — прорабатываем с юристом до запуска.</li><li>Финансовую модель предложи показать отдельной встречей.</li></ul><div class="n-tr">Переход: «И последнее.»</div></aside>
     </section>
     <!-- 26 -->
     <section class="slide slide--cover slide--final" data-title="Формула вечного движения">
