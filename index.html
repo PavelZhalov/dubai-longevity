@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Формула вечного движения · 26 слайда</title>
+  <title>Формула вечного движения · 27 слайда</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -492,6 +492,31 @@ input[type=range]{accent-color:var(--sage);width:100%}
 @keyframes fWob{0%,100%{transform:translate(0,0)}25%{transform:translate(6px,-4px)}50%{transform:translate(-4px,5px)}75%{transform:translate(3px,3px)}}
 .slide.is-active .eq-svg--feet .fchip{animation:fadeIn .6s ease both;animation-delay:calc(2.6s + var(--d)*.25s)}
 @keyframes fadeIn{to{opacity:1}}
+
+/* price slide */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;flex:1;min-height:0}
+.pcol{border:1px solid var(--hairline);background:var(--bg-paper);border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;gap:10px}
+.pcol__k{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+.pcol__big{font-family:"Cormorant Garamond",Georgia,serif;font-size:38px;line-height:1;color:var(--espresso);white-space:nowrap}
+.pcol__big::after{content:" AED";font-family:Inter,system-ui,sans-serif;font-size:13px;letter-spacing:.06em;color:var(--text-muted)}
+.pcol ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column}
+.pcol li{display:flex;flex-direction:column;gap:2px;padding:9px 0;border-top:1px solid var(--hairline)}
+.pcol li span{font-size:13px;line-height:1.35;color:var(--text-muted)}
+.pcol li b{font-size:16px;font-weight:600;color:var(--espresso)}
+.pcol--accent{background:var(--bg-linen);border-color:var(--accent-line)}
+.pcol--dark{background:var(--chocolate);border-color:var(--chocolate)}
+.pcol--dark .pcol__k,.pcol--dark li span,.pcol--dark .pcol__big::after{color:#bfb4a2}.pcol--dark .pcol__big,.pcol--dark li b{color:#f3ede2}.pcol--dark li{border-top-color:rgba(250,248,244,.14)}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr}}
+
+.pos__q{display:flex;flex-direction:column;gap:6px;font-weight:400}
+.pos__q b{font-size:15px;font-weight:600;color:var(--espresso)}
+.pos__q small{font-size:12.5px;line-height:1.4}
+.pos__chips{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.pos__chips i{font-style:normal;font-size:12px;font-weight:500;padding:5px 10px;border-radius:999px;background:var(--bg-card);border:1px solid var(--hairline);color:var(--espresso)}
+.pos__chips i.us{background:var(--sage);border-color:var(--sage);color:#fff;font-weight:600}
+.pos__tag{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--sage);padding:4px 9px;border-radius:999px}
+.pos__q--us{box-shadow:inset 0 0 0 2px var(--sage)}
+.slide.is-active .pos__chips i.us{animation:usPulse 2.2s ease-in-out infinite}
 /* padel */
 .padel{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;flex:1}
 .padel-stats{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
@@ -774,7 +799,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Дубай делает долголетие отдельной отраслью</h2>
           <p class="sub sans rv" style="--d:2">В июне 2026 года появился первый в мире профильный регулятор сектора</p>
         </div>
-        <span class="badge sans">02 / 26</span>
+        <span class="badge sans">02 / 27</span>
       </div>
       <div class="body sans">
         <div class="now-grid">
@@ -807,7 +832,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Longevity — это не только анализы</h2>
           <p class="sub sans rv" style="--d:2">Анализы показывают, какой у организма ресурс. Биомеханика показывает, как тело этот ресурс использует, а повторные замеры — работает ли программа</p>
         </div>
-        <span class="badge sans">03 / 26</span>
+        <span class="badge sans">03 / 27</span>
       </div>
       <div class="body sans body--fill">
         <div class="c3">
@@ -850,7 +875,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Пять фактов, которые меняют взгляд на долголетие</h2>
           <p class="sub sans rv" style="--d:2">Скорость ходьбы, сила, выносливость и мощность — маркеры состояния организма, а падения — главный риск, когда они слабеют</p>
         </div>
-        <span class="badge sans">04 / 26</span>
+        <span class="badge sans">04 / 27</span>
       </div>
       <div class="body sans body--fill"><div class="facts"><article class="fact rv" style="--d:2">
             <div class="fact__num">−<span data-count="12">0</span>%</div>
@@ -955,7 +980,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Одна платформа — три направления</h2>
           <p class="sub sans rv" style="--d:2">Запускаются поэтапно, работают на общих данных и общем оборудовании</p>
         </div>
-        <span class="badge sans">06 / 26</span>
+        <span class="badge sans">06 / 27</span>
       </div>
       <div class="body sans">
         <div class="pillars">
@@ -1003,7 +1028,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title">Карта биомеханической лаборатории</h2>
           <p class="sub sans">Нажми «+», чтобы узнать, что измеряет каждый комплекс</p>
         </div>
-        <span class="badge sans">07 / 26</span>
+        <span class="badge sans">07 / 27</span>
       </div>
       <div class="lab-foot sans">
         <div class="lab-progress"><span id="labCount">Изучено 0 / 9</span><span class="lab-dots" id="labDots"></span></div>
@@ -1021,7 +1046,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Захват движения и силовые платформы</h2>
           <p class="sub sans rv" style="--d:2">Камеры показывают, как двигаются суставы, а платформы в полу — с какой силой стопа давит на опору при ходьбе, беге и прыжке</p>
         </div>
-        <span class="badge sans">08 / 26</span>
+        <span class="badge sans">08 / 27</span>
       </div>
       <div class="body sans">
         <div class="eq">
@@ -1074,7 +1099,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Прыжок, мощность и нейромышечный отклик</h2>
           <p class="sub sans rv" style="--d:2">Не «насколько сильный», а «насколько быстро включается»</p>
         </div>
-        <span class="badge sans">09 / 26</span>
+        <span class="badge sans">09 / 27</span>
       </div>
       <div class="body sans">
         <div class="eq">
@@ -1118,7 +1143,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Опора: педобарография и стабилометрия</h2>
           <p class="sub sans rv" style="--d:2">Где перегружена стопа и насколько устойчиво человек стоит</p>
         </div>
-        <span class="badge sans">10 / 26</span>
+        <span class="badge sans">10 / 27</span>
       </div>
       <div class="body sans">
         <div class="eq">
@@ -1163,7 +1188,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Спироэргометрия: VO2 max и пороги</h2>
           <p class="sub sans rv" style="--d:2">Газоанализ по каждому вдоху под нарастающей нагрузкой</p>
         </div>
-        <span class="badge sans">11 / 26</span>
+        <span class="badge sans">11 / 27</span>
       </div>
       <div class="body sans">
         <div class="eq">
@@ -1198,7 +1223,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Оптическая топография спины и антропометрия</h2>
           <p class="sub sans rv" style="--d:2">Геометрия тела без рентгена — можно повторять хоть каждый месяц</p>
         </div>
-        <span class="badge sans">12 / 26</span>
+        <span class="badge sans">12 / 27</span>
       </div>
       <div class="body sans">
         <div class="eq">
@@ -1265,7 +1290,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Сенсорные корты и когнитивно-моторный тренинг</h2>
           <p class="sub sans rv" style="--d:2">Реакция, внимание и решение в движении — измеримо и тренируемо</p>
         </div>
-        <span class="badge sans">13 / 26</span>
+        <span class="badge sans">13 / 27</span>
       </div>
       <div class="body sans">
         <div class="eq">
@@ -1289,7 +1314,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Оборудование в работе</h2>
           <p class="sub sans rv" style="--d:2">Переключай вкладки, чтобы посмотреть ролики</p>
         </div>
-        <span class="badge sans">14 / 26</span>
+        <span class="badge sans">14 / 27</span>
       </div>
       <div class="body sans">
         <div class="vendor-tabs rv" style="--d:2" role="tablist">
@@ -1324,7 +1349,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Индивидуальные стельки: от данных к продукту</h2>
           <p class="sub sans rv" style="--d:2">Диагностика превращается в физический продукт, который клиент носит каждый день</p>
         </div>
-        <span class="badge sans">15 / 26</span>
+        <span class="badge sans">15 / 27</span>
       </div>
       <div class="body sans">
         <div class="osteps2"><div class="osteps2__line"></div><div class="ostep2 rv" style="--d:2">
@@ -1429,7 +1454,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Три шага от догадок к измеримому результату</h2>
           <p class="sub sans rv" style="--d:2">Узнать → скорректировать → подтвердить, и так по кругу</p>
         </div>
-        <span class="badge sans">16 / 26</span>
+        <span class="badge sans">16 / 27</span>
       </div>
       <div class="body sans">
         <div class="journey"><div class="journey__line"><i></i></div><div class="jstep rv" style="--d:3"><div class="jstep__dot"></div><div class="jstep__when">День 0</div><h4>Базовый замер</h4><p>Платформы, давление, CPET, реакция → паспорт здоровья</p></div><div class="jstep rv" style="--d:4"><div class="jstep__dot"></div><div class="jstep__when">Недели 1–12</div><h4>Целевой курс</h4><p>2–3 занятия в неделю под выявленные дефициты</p></div><div class="jstep rv" style="--d:5"><div class="jstep__dot"></div><div class="jstep__when">Месяц 3</div><h4>Повторный замер</h4><p>Те же тесты — видно, что изменилось в цифрах</p></div><div class="jstep rv" style="--d:6"><div class="jstep__dot"></div><div class="jstep__when">Каждые 3–6 мес.</div><h4>Калибровка</h4><p>Поддержка 1 раз в неделю и корректировка программы</p></div></div>
@@ -1457,7 +1482,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Падел — быстрый вход к активной аудитории</h2>
           <p class="sub sans rv" style="--d:2">Один из каналов привлечения, а не весь проект</p>
         </div>
-        <span class="badge sans">17 / 26</span>
+        <span class="badge sans">17 / 27</span>
       </div>
       <div class="body sans">
         <div class="padel">
@@ -1489,7 +1514,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Где биомеханика — часть больничного протокола</h2>
           
         </div>
-        <span class="badge sans">18 / 26</span>
+        <span class="badge sans">18 / 27</span>
       </div>
       <div class="body sans"><div class="grid-3">
         <article class="clinic  rv" style="--d:2">
@@ -1525,7 +1550,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Премиальные longevity-клиники уже меряют движение</h2>
           <p class="sub sans rv" style="--d:2">Но чаще скринингом, чем инструментальной биомеханикой — в этом окно возможностей</p>
         </div>
-        <span class="badge sans">19 / 26</span>
+        <span class="badge sans">19 / 27</span>
       </div>
       <div class="body sans"><div class="grid-2 lw">
         <article class="clinic  rv" style="--d:2">
@@ -1555,7 +1580,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Кто в Дубае уже работает с движением и долголетием</h2>
           <p class="sub sans rv" style="--d:2">Три группы игроков: у каждой своя часть картины, но целиком её не собрал никто</p>
         </div>
-        <span class="badge sans">20 / 26</span>
+        <span class="badge sans">20 / 27</span>
       </div>
       <div class="body sans">
         <div class="lmap">
@@ -1576,7 +1601,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">DISC: модель уже работает в Дубае</h2>
           <p class="sub sans rv" style="--d:2">Ближайший аналог на рынке — и лучшее доказательство спроса</p>
         </div>
-        <span class="badge sans">21 / 26</span>
+        <span class="badge sans">21 / 27</span>
       </div>
       <div class="body sans">
         <div class="disc">
@@ -1617,7 +1642,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Прямые конкуренты в биомеханике</h2>
           <p class="sub sans rv" style="--d:2">Те, кто уже продаёт диагностику движения в Дубае</p>
         </div>
-        <span class="badge sans">22 / 26</span>
+        <span class="badge sans">22 / 27</span>
       </div>
       <div class="body sans">
         <div class="cgrid">
@@ -1655,7 +1680,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <h2 class="title rv" style="--d:1">Longevity-сети, которые могут прийти в движение</h2>
           <p class="sub sans rv" style="--d:2">Сегодня работают с биохимией, завтра им понадобится «шасси»</p>
         </div>
-        <span class="badge sans">23 / 26</span>
+        <span class="badge sans">23 / 27</span>
       </div>
       <div class="body sans">
         <div class="cgrid">
@@ -1689,27 +1714,49 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Longevity-сети с деньгами и клиентами — одновременно риск и B2B-канал.</div><ul><li>Longevium: 3 клиники, около 100 врачей, 30 000+ пациентов, раунд $7 млн, выход на Бали в 2027 году. Самый сильный кандидат прийти в движение.</li><li>AEON — важный пример для инвестора: основатель пришёл в longevity из эстетики (Aesthetics International). Это ровно его путь.</li><li>Мысль: таким сетям проще купить биомеханику как услугу, чем строить лабораторию. Наша лаборатория может обслуживать их пациентов по направлению.</li><li>Вывод: чем раньше запускаемся, тем выше шанс стать их партнёром, а не догонять.</li></ul><div class="n-tr">Переход: «Вот как это выглядит на карте рынка.»</div></aside>
     </section>
     <!-- 24 -->
+    <section class="slide " data-title="Цены на рынке ОАЭ">
+      <div class="head">
+        <div>
+          <div class="kicker sans rv" style="--d:0">24 · Цены</div>
+          <h2 class="title rv" style="--d:1">Сколько клиенты в ОАЭ уже платят</h2>
+          <p class="sub sans rv" style="--d:2">Публичные цены клиник Дубая на похожие услуги, в дирхамах</p>
+        </div>
+        <span class="badge sans">24 / 27</span>
+      </div>
+      <div class="body sans">
+        <div class="pgrid">
+          <div class="pcol  rv" style="--d:2"><div class="pcol__k">Тест VO2 max</div><div class="pcol__big">700–1 700</div><ul><li><span>Emirates SportsMED</span><b>1 000</b></li><li><span>Wolfi’s Performance Center</span><b>999</b></li><li><span>King’s College Hospital, акция</span><b>700 вместо 1 500</b></li><li><span>Polyclinic, CPET, акция</span><b>850 вместо 1 700</b></li></ul></div>
+          <div class="pcol  rv" style="--d:3"><div class="pcol__k">Анализ движения</div><div class="pcol__big">до 2 000</div><ul><li><span>Emirates SportsMED: консультация + походка + VO2 max</span><b>1 500</b></li><li><span>Emirates SportsMED: оценка походки ребёнка 10+</span><b>2 000</b></li><li><span>Приём специалиста по походке (Doctify)</span><b>до 700</b></li></ul></div>
+          <div class="pcol pcol--accent rv" style="--d:4"><div class="pcol__k">Индивидуальные стельки</div><div class="pcol__big">575–1 500+</div><ul><li><span>DISC: 3D-печатные стельки</span><b>от 1 500</b></li><li><span>Rootfoot: термоформуемые</span><b>575</b></li><li><span>Готовые стельки в аптеке</span><b>45–100</b></li></ul></div>
+          <div class="pcol pcol--dark rv" style="--d:5"><div class="pcol__k">Программы долголетия</div><div class="pcol__big">1 000–32 500</div><ul><li><span>Sequoia Clinic: обследования</span><b>999–13 999</b></li><li><span>Endocare: программа на 3 месяца</span><b>3 990–8 990</b></li><li><span>King’s College: программа на 3–6 месяцев</span><b>17 500–32 500</b></li></ul></div>
+        </div>
+        <div class="insight rv" style="--d:6"><span class="insight__k">Вывод</span>Разовый тест стоит 700–1 500 AED, а программа долголетия — в 10–20 раз дороже. Пакетов, где в программу встроены биомеханика и повторные замеры, на рынке почти нет: деньги — в программе, а не в разовом тесте.</div>
+      </div>
+      <div class="foot sans"><span>Источники: сайты Emirates Hospitals, King’s College Hospital Dubai, Polyclinic, Wolfi’s, DISC, Doctify, Khaleej Times</span><span>Цены на дату проверки, часть — акционные</span></div>
+
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">В ОАЭ уже платят за похожие услуги — и платят больше всего за программы, а не за разовые тесты.</div><ul><li>Пройди слева направо: VO2 max 700–1 700, анализ движения до 2 000, стельки 575–1 500+, программы долголетия до 32 500 AED.</li><li>Оговорись: цены с сайтов клиник на дату проверки, часть из них акционные.</li><li>Главная мысль: разовый тест — входной билет, а деньги в программе с повторными замерами. Пакетов с биомеханикой внутри программы почти нет.</li></ul><div class="n-tr">Переход: «Теперь посмотрим, где проект на карте рынка.»</div></aside>
+    </section>
+    <!-- 25 -->
     <section class="slide " data-title="Карта позиционирования">
       <div class="head">
         <div>
-          <div class="kicker sans rv" style="--d:0">24 · Позиционирование</div>
+          <div class="kicker sans rv" style="--d:0">25 · Позиционирование</div>
           <h2 class="title rv" style="--d:1">Где проект на карте рынка</h2>
           
         </div>
-        <span class="badge sans">24 / 26</span>
+        <span class="badge sans">25 / 27</span>
       </div>
       <div class="body sans">
         <div class="pos-wrap">
           <div class="pos rv" style="--d:2">
-            <div class="pos__axis pos__axis--y"><span>Фокус на движении</span><span>Фокус на биохимии</span></div>
+            <div class="pos__axis pos__axis--y"><span>Измеряют движение ↑</span><span>Измеряют анализы крови</span></div>
             <div class="pos__grid">
-              <div class="pos__q">Спортивная физиотерапия<br/><small>есть замеры движения, но разово</small></div>
-              <div class="pos__q pos__q--us"><strong>Предлагаемая платформа</strong><br/><small>движение + контур повторных замеров + стельки</small></div>
-              <div class="pos__q">Лаборатории и капельницы<br/><small>разовые анализы</small></div>
-              <div class="pos__q">Longevity-клиники<br/><small>программы, но без инструментальной биомеханики</small></div>
-              <span class="pos__dot pos__dot--a"></span><span class="pos__dot pos__dot--b"></span><span class="pos__dot pos__dot--c"></span><span class="pos__dot pos__dot--us"></span>
+              <div class="pos__q"><b>Спортивная медицина</b><small>Измеряют движение, но разово: тест и отчёт без повторных замеров</small><div class="pos__chips"><i>DISC</i><i>Emirates SportsMED</i><i>UPANDRUNNING</i><i>Valiant</i></div></div>
+              <div class="pos__q pos__q--us"><span class="pos__tag">Свободная ниша</span><strong>Предлагаемая платформа</strong><small>Измеряет движение и повторяет замеры каждые 3–6 месяцев, плюс стельки</small><div class="pos__chips"><i class="us">Проект</i></div></div>
+              <div class="pos__q"><b>Лаборатории и капельницы</b><small>Разовые анализы и процедуры</small><div class="pos__chips"><i>Домашние тесты</i><i>IV-лаунжи</i></div></div>
+              <div class="pos__q"><b>Longevity-клиники</b><small>Программы с повторными визитами, но почти без инструментальной биомеханики</small><div class="pos__chips"><i>King’s College</i><i>Longevium</i><i>Sequoia</i><i>Endocare</i></div></div>
             </div>
-            <div class="pos__axis pos__axis--x"><span>Разовый тест</span><span>Контур с повторными замерами</span></div>
+            <div class="pos__axis pos__axis--x"><span>Разовая услуга</span><span>Программа с повторными замерами →</span></div>
           </div>
           <div class="pos-side">
             <div class="card rv" style="--d:3"><div class="kicker">Для инвестора</div><h3>Новая вертикаль, а не конкурент</h3><p>Биомеханика дополняет эстетику и общую медицину: те же клиенты 35–60, которые заботятся о себе, получают ещё одну причину возвращаться.</p></div>
@@ -1717,19 +1764,19 @@ body.show-notes-ui .btn--notes{display:inline-block}
           </div>
         </div>
       </div>
-      <div class="foot sans"><span>Схема качественная</span><span>Категории рынка, без оценки конкретных клиник</span></div>
+      <div class="foot sans"><span>Схема качественная: распределение по открытым данным об услугах клиник</span><span>Экспертная оценка автора проекта</span></div>
 
       <aside class="notes" hidden><div class="n-time">45 сек</div><div class="n-key">Мы — в правом верхнем углу: движение + контур повторных замеров.</div><ul><li>Две оси: фокус (биохимия ↔ движение) и формат (разовый тест ↔ контур).</li><li>Для инвестора: те же клиенты 35–60, которые уже ходят на эстетику, получают ещё одну причину возвращаться.</li><li>Защита позиции — данные: чем больше замеров, тем ценнее паспорт клиента.</li></ul><div class="n-tr">Переход: «Как мы предлагаем запускаться.»</div></aside>
     </section>
-    <!-- 25 -->
+    <!-- 26 -->
     <section class="slide " data-title="Поэтапный запуск и регуляторика">
       <div class="head">
         <div>
-          <div class="kicker sans rv" style="--d:0">25 · Запуск</div>
+          <div class="kicker sans rv" style="--d:0">26 · Запуск</div>
           <h2 class="title rv" style="--d:1">Поэтапный запуск: от ядра к полной платформе</h2>
           
         </div>
-        <span class="badge sans">25 / 26</span>
+        <span class="badge sans">26 / 27</span>
       </div>
       <div class="body sans">
         <div class="phases"><article class="phase rv" style="--d:2"><div class="phase__n">Фаза 1</div><h3>Диагностическое ядро</h3><ul class="ticks"><li>Силовые платформы и тест прыжка</li><li>Педобарография и стабилометрия</li><li>Сенсорный корт</li><li>Пилот с 1–2 падел-клубами</li></ul></article><article class="phase rv" style="--d:3"><div class="phase__n">Фаза 2</div><h3>Стельки и биомеханика</h3><ul class="ticks"><li>3D-скан стопы + динамическое давление</li><li>Партнёрское, затем своё производство</li><li>Анализ походки с видео</li></ul></article><article class="phase rv" style="--d:4"><div class="phase__n">Фаза 3</div><h3>Клиника и longevity</h3><ul class="ticks"><li>CPET и полный паспорт здоровья</li><li>Маршруты с врачами медцентра</li><li>Программы healthspan с калибровкой</li></ul></article></div>
@@ -1743,7 +1790,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
 
       <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Поэтапный запуск снижает риск: каждая фаза окупает следующую.</div><ul><li>Фаза 1 — диагностическое ядро и пилот с 1–2 падел-клубами.</li><li>Фаза 2 — стельки и анализ походки. Фаза 3 — CPET и маршруты с врачами.</li><li>Сенсорный корт ставим под ключ с партнёром ИТС: поставка и монтаж, пусконаладка, обучение команды, поддержка. Риск внедрения на стороне поставщика.</li><li>Регуляторика: медицинская часть по лицензии DHA, longevity-услуги требуют авторизации DLA — прорабатываем с юристом до запуска.</li><li>Финансовую модель предложи показать отдельной встречей.</li></ul><div class="n-tr">Переход: «И последнее.»</div></aside>
     </section>
-    <!-- 26 -->
+    <!-- 27 -->
     <section class="slide slide--cover slide--final" data-title="Формула вечного движения">
       <div class="cover-photo cover-photo--final" aria-hidden="true"><img src="lab.jpg" alt="" /></div>
       <div class="cover-inner">
@@ -1758,7 +1805,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
     <div class="nav-group"><button id="gridBtn" type="button" class="btn">Сетка (G)</button><button id="fsBtn" type="button" class="btn">Полный экран (F)</button><button id="notesBtn" type="button" class="btn btn--notes">Заметки (N)</button><button id="presBtn" type="button" class="btn btn--notes">Окно докладчика (P)</button><span id="slideName" class="slide-name"></span></div>
     <div class="nav-group">
       <button id="prevBtn" type="button" class="btn">← Назад</button>
-      <span id="counter" class="counter">01 / 26</span>
+      <span id="counter" class="counter">01 / 27</span>
       <button id="nextBtn" type="button" class="btn btn--primary">Далее →</button>
     </div>
   </nav>
@@ -1769,7 +1816,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
   </div>
   <div id="modal" class="modal sans" role="dialog" aria-modal="true" aria-label="Все слайды">
     <div class="modal__inner">
-      <div class="modal__top"><div><div class="kicker" style="color:var(--sand)">Навигация</div><h2 class="title" style="color:#fbf9f5;">Все 26 слайда</h2></div><button id="closeBtn" type="button" class="btn">Закрыть (Esc)</button></div>
+      <div class="modal__top"><div><div class="kicker" style="color:var(--sand)">Навигация</div><h2 class="title" style="color:#fbf9f5;">Все 27 слайда</h2></div><button id="closeBtn" type="button" class="btn">Закрыть (Esc)</button></div>
       <div id="tiles" class="modal__grid"></div>
     </div>
   </div>
