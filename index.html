@@ -457,6 +457,29 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .c3res strong{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:500;line-height:1;color:#f0dfbf}
 .c3res span{font-size:12.5px;color:#d8c9ad}
 @media (max-width:860px){.c3__pair{grid-template-columns:1fr}.c3__plus{font-size:32px}.c3p ul{grid-template-columns:1fr}.c3loop{grid-template-columns:1fr}.c3loop__arr{transform:rotate(90deg);text-align:center}.c3loop__arr--eq{transform:none}}
+
+/* slide 8 gait photo */
+.eq-svg--gait .gplate{fill:rgba(45,122,98,.22);stroke:#2d7a62;stroke-width:2.5}
+.eq-svg--gait .grays line{stroke:#b79c72;stroke-width:2;stroke-dasharray:6 9;opacity:.6}
+.eq-svg--gait .gskel line{stroke:#d9fff1;stroke-width:5;stroke-linecap:round;opacity:.9;filter:drop-shadow(0 0 4px rgba(45,122,98,.8))}
+.eq-svg--gait .gmark circle{fill:#2d7a62;stroke:#fff;stroke-width:4;transform-box:fill-box;transform-origin:center}
+.eq-svg--gait .gskel,.eq-svg--gait .gmark,.eq-svg--gait .grays{opacity:0}
+.eq-svg--gait .ghit{fill:none;stroke:#f0a83a;stroke-width:5;opacity:0;transform-box:fill-box;transform-origin:center}
+.eq-svg--gait .gcam rect{fill:#2c241e}.eq-svg--gait .gcam circle{fill:#e0b866}
+.eq-svg--gait .gchip rect{fill:rgba(44,36,30,.72)}.eq-svg--gait .gchip text{font:500 17px Inter,system-ui,sans-serif;fill:#f3ede2}
+.slide.is-active .eq-svg--gait .grays{animation:fadeIn .6s ease .3s forwards}
+.slide.is-active .eq-svg--gait .gmark{animation:fadeIn .1s linear .5s forwards}
+.slide.is-active .eq-svg--gait .gmark circle{animation:gPop .45s var(--ease) both;animation-delay:calc(.5s + var(--d)*90ms)}
+@keyframes gPop{from{transform:scale(0)}to{transform:none}}
+.slide.is-active .eq-svg--gait .gskel{animation:fadeIn .8s ease 1.7s forwards}
+.slide.is-active .eq-svg--gait .ghit--heel{animation:gHit 3s ease-out 2.2s infinite}
+.slide.is-active .eq-svg--gait .ghit--toe{animation:gHit 3s ease-out 3.7s infinite}
+@keyframes gHit{0%{opacity:1;transform:scale(.6)}40%{opacity:0;transform:scale(2.4)}100%{opacity:0}}
+.slide.is-active .eq-svg--gait .gcam circle{animation:blink 1.6s ease-in-out infinite;animation-delay:calc(var(--d,0)*.4s)}
+.slide.is-active .eq-svg--gait .gplate{animation:gPlate 3s ease-in-out 2.2s infinite}
+.slide.is-active .eq-svg--gait .gplate--b{animation-delay:3.7s}
+@keyframes gPlate{0%,100%{fill:rgba(45,122,98,.22)}10%{fill:rgba(240,168,58,.45)}40%{fill:rgba(45,122,98,.22)}}
+@keyframes fadeIn{to{opacity:1}}
 /* padel */
 .padel{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;flex:1}
 .padel-stats{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
@@ -990,32 +1013,23 @@ body.show-notes-ui .btn--notes{display:inline-block}
       </div>
       <div class="body sans">
         <div class="eq">
-          <div class="eq-visual rv" style="--d:2"><svg viewBox="0 0 540 340" class="eq-svg">
-  <g class="rays" stroke="#b79c72" stroke-width="1" stroke-dasharray="3 5" opacity=".55">
-    <line x1="40" y1="30" x2="118" y2="110"/><line x1="40" y1="30" x2="104" y2="222"/>
-    <line x1="140" y1="22" x2="122" y2="160"/><line x1="140" y1="22" x2="152" y2="214"/>
-    <line x1="240" y1="30" x2="168" y2="140"/><line x1="240" y1="30" x2="180" y2="262"/>
+          <div class="eq-visual rv" style="--d:2"><svg viewBox="0 0 540 340" class="eq-svg eq-svg--gait">
+  <defs><clipPath id="gaitclip"><rect x="0" y="0" width="600" height="800" rx="26"/></clipPath></defs>
+  <g transform="translate(8,6) scale(.41)">
+    <g clip-path="url(#gaitclip)">
+      <image href="walk.jpg" x="0" y="0" width="600" height="800"/>
+      <rect width="600" height="800" fill="rgba(44,36,30,.05)"/>
+      <path class="gplate" d="M330 722 L520 722 L540 748 L350 748 Z"/>
+      <path class="gplate gplate--b" d="M90 722 L280 722 L300 748 L110 748 Z"/>
+      <g class="grays"><line x1="70" y1="40" x2="262" y2="225"/><line x1="70" y1="40" x2="236" y2="578"/><line x1="300" y1="22" x2="262" y2="420"/><line x1="300" y1="22" x2="290" y2="150"/><line x1="530" y1="40" x2="355" y2="555"/><line x1="530" y1="40" x2="400" y2="690"/></g>
+      <g class="gskel"><line x1="262" y1="225" x2="213" y2="340"/><line x1="213" y1="340" x2="203" y2="455"/><line x1="262" y1="225" x2="262" y2="420"/><line x1="262" y1="420" x2="355" y2="555"/><line x1="355" y1="555" x2="400" y2="690"/><line x1="400" y1="690" x2="390" y2="716"/><line x1="390" y1="716" x2="478" y2="716"/><line x1="400" y1="690" x2="478" y2="716"/><line x1="262" y1="420" x2="236" y2="578"/><line x1="236" y1="578" x2="182" y2="688"/><line x1="182" y1="688" x2="147" y2="702"/><line x1="147" y1="702" x2="232" y2="742"/><line x1="182" y1="688" x2="232" y2="742"/><line x1="290" y1="150" x2="262" y2="225"/></g>
+      <g class="gmark"><circle cx="290" cy="150" r="9" style="--d:0"/><circle cx="262" cy="225" r="9" style="--d:1"/><circle cx="213" cy="340" r="9" style="--d:2"/><circle cx="203" cy="455" r="9" style="--d:3"/><circle cx="262" cy="420" r="9" style="--d:4"/><circle cx="355" cy="555" r="9" style="--d:5"/><circle cx="236" cy="578" r="9" style="--d:6"/><circle cx="400" cy="690" r="9" style="--d:7"/><circle cx="182" cy="688" r="9" style="--d:8"/><circle cx="390" cy="716" r="9" style="--d:9"/><circle cx="478" cy="716" r="9" style="--d:10"/><circle cx="147" cy="702" r="9" style="--d:11"/><circle cx="232" cy="742" r="9" style="--d:12"/></g>
+      <circle class="ghit ghit--heel" cx="390" cy="716" r="14"/>
+      <circle class="ghit ghit--toe" cx="232" cy="742" r="14"/>
+      <g class="gcam" style="--d:0"><rect x="46" y="26" width="48" height="28" rx="7"/><circle cx="70" cy="40" r="7"/></g><g class="gcam" style="--d:1"><rect x="276" y="8" width="48" height="28" rx="7"/><circle cx="300" cy="22" r="7"/></g><g class="gcam" style="--d:2"><rect x="506" y="26" width="48" height="28" rx="7"/><circle cx="530" cy="40" r="7"/></g>
+      <g class="gchip"><rect x="20" y="760" width="330" height="30" rx="15"/><text x="185" y="781" text-anchor="middle">3D-захват + силовые платформы</text></g>
+    </g>
   </g>
-  <g class="cam"><rect x="28" y="18" width="24" height="15" rx="3"/><circle cx="40" cy="25.5" r="4"/></g>
-  <g class="cam" style="--d:1"><rect x="128" y="10" width="24" height="15" rx="3"/><circle cx="140" cy="17.5" r="4"/></g>
-  <g class="cam" style="--d:2"><rect x="228" y="18" width="24" height="15" rx="3"/><circle cx="240" cy="25.5" r="4"/></g>
-  <g stroke="#2c241e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M136 112 L140 168"/>
-    <path d="M137 120 L116 146 L104 170" opacity=".55"/>
-    <path d="M137 120 L160 140 L172 162"/>
-    <path d="M140 168 L118 216 L104 262 L122 268" opacity=".55"/>
-    <path d="M140 168 L154 214 L180 260 L200 262"/>
-  </g>
-  <circle cx="134" cy="92" r="15" fill="#2c241e"/>
-  <g class="markers" fill="#2d7a62" stroke="#faf8f4" stroke-width="2">
-    <circle cx="137" cy="120" r="5.5"/><circle cx="140" cy="168" r="5.5" style="--d:1"/>
-    <circle cx="118" cy="216" r="5.5" style="--d:2"/><circle cx="154" cy="214" r="5.5" style="--d:3"/>
-    <circle cx="104" cy="262" r="5.5" style="--d:4"/><circle cx="180" cy="260" r="5.5" style="--d:5"/>
-    <circle cx="160" cy="140" r="5.5" style="--d:2"/><circle cx="116" cy="146" r="5.5" style="--d:4"/>
-  </g>
-  <rect x="70" y="272" width="160" height="12" rx="3" fill="#2c241e"/>
-  <rect x="152" y="270" width="78" height="4" rx="2" fill="#2d7a62" class="plate-hit"/>
-  <text x="150" y="306" text-anchor="middle" class="lbl">3D-захват + силовая платформа</text>
   <g transform="translate(280,40)">
     <line x1="0" y1="0" x2="0" y2="230" class="axis"/><line x1="0" y1="230" x2="240" y2="230" class="axis"/>
     <line x1="0" y1="120" x2="240" y2="120" stroke="#b79c72" stroke-width="1.4" stroke-dasharray="5 5"/>
