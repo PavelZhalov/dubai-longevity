@@ -328,6 +328,11 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .risk{font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 9px;letter-spacing:.02em}
 .risk--h{background:rgba(184,74,57,.12);color:#8e3426;border:1px solid rgba(184,74,57,.35)}
 .risk--m{background:rgba(183,156,114,.16);color:#7a6440;border:1px solid rgba(183,156,114,.45)}
+.risk--o{background:var(--bg-card);color:var(--espresso);border:1px solid var(--hairline);font-weight:600}
+.ccard__lk{margin-top:auto;font-size:12px;font-weight:600;color:var(--sage);text-decoration:none;border-bottom:1px solid var(--accent-line);align-self:flex-start}
+.lcol li a.lk{font-size:13.5px;font-weight:700;color:var(--espresso);text-decoration:none}
+.lcol li a.lk:hover{color:var(--sage)}
+.lcol--dark li a.lk{color:#f3ede2}
 .risk--l{background:rgba(74,99,85,.12);color:var(--sage);border:1px solid var(--accent-line)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .split>div{display:flex;gap:12px;align-items:baseline;background:var(--bg-linen);border:1px solid var(--accent-line);border-left:4px solid var(--sand);border-radius:10px;padding:11px 16px;font-size:13.5px;line-height:1.45;color:var(--espresso)}
@@ -347,8 +352,8 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .eq-svg--back .co__box{fill:rgba(250,248,244,.94);stroke:rgba(44,36,30,.12)}
 .eq-svg--back .co__ln{fill:none;stroke:#2c241e;stroke-width:2;opacity:.7}
 .eq-svg--back .co__dot{fill:#f0a83a;stroke:#fff;stroke-width:3}
-.eq-svg--back .co__k{font:600 19px Inter,system-ui,sans-serif;fill:#6b6157;letter-spacing:.02em}
-.eq-svg--back .co__v{font:500 30px "Cormorant Garamond",Georgia,serif;fill:#2c241e}
+.eq-svg--back .co__k{font:500 17px Inter,system-ui,sans-serif;fill:#6b6157}
+.eq-svg--back .co__v{font:600 26px Inter,system-ui,sans-serif;fill:#2c241e}
 .eq-svg--back .lg{font:500 18px Inter,system-ui,sans-serif;fill:#4a433b}
 .eq-svg--back .legend-topo{opacity:0}
 .slide.is-active .eq-svg--back .sweepbar{animation:bSweep 5s cubic-bezier(.45,0,.55,1) .3s infinite}
@@ -525,13 +530,34 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .peqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .peq{display:flex;gap:10px;background:rgba(250,248,244,.05);border:1px solid rgba(250,248,244,.12);border-radius:12px;padding:14px}
 .peq>b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:#2a221c;font-size:13px}
-.peq h4{margin:0 0 6px;font-size:15px;font-weight:600;color:#f6f1e7;line-height:1.25}
-.peq p{margin:0 0 8px;font-size:12.5px;line-height:1.45;color:#d6cec0}
+.peq h4{min-height:38px;margin:0 0 6px;font-size:15px;font-weight:600;color:#f6f1e7;line-height:1.25}
+.peq>div{display:flex;flex-direction:column;height:100%}
+.peq p{flex:1;margin:0 0 8px;font-size:12.5px;line-height:1.45;color:#d6cec0}
 .peq span{font-size:11px;font-weight:600;letter-spacing:.04em;color:#a8c5b4}
 .battery em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--sand);align-self:center;margin-right:4px}
 .slide .golf-stats{grid-template-rows:repeat(4,minmax(0,1fr))}
 .slide .golf-stats .stat__num{font-size:36px}
 .slide .golf-stats .stat__txt{font-size:12.5px}
+.cover-author__place{margin-top:4px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(236,225,204,.7)}
+
+.eq-svg--gait .mtruss{fill:#3a3631}
+.eq-svg--gait .mc__mount{fill:#2b2723}
+.eq-svg--gait .mc__body{fill:#1d1b19;stroke:#4a4540;stroke-width:1.5}
+.eq-svg--gait .mc__face{fill:#2a2724}
+.eq-svg--gait .mc__ring{fill:#111}
+.eq-svg--gait .mc__led{fill:#ff4b3a;filter:drop-shadow(0 0 2px #ff4b3a)}
+.eq-svg--gait .mc__lens{fill:#0b1a24;stroke:#5c6b75;stroke-width:1.4}
+.eq-svg--gait .mc__glint{fill:rgba(255,255,255,.7)}
+.slide.is-active .eq-svg--gait .mc__led{animation:mcLed 1.4s ease-in-out infinite;animation-delay:calc(var(--d,0)*.3s)}
+@keyframes mcLed{50%{opacity:.45}}
+.eq-svg--gait .fp__top{fill:#c3c8cd;opacity:.6}
+.eq-svg--gait .fp__edge{opacity:.8}
+.eq-svg--gait .fp__edge{fill:#6e747a}
+.eq-svg--gait .fp__bolt{fill:#7d848a}
+.eq-svg--gait .fp__glow{fill:#f0a83a;opacity:0}
+.slide.is-active .eq-svg--gait .fp--a .fp__glow{animation:fpGlow 3s ease-in-out 2.2s infinite}
+.slide.is-active .eq-svg--gait .fp--b .fp__glow{animation:fpGlow 3s ease-in-out 3.7s infinite}
+@keyframes fpGlow{0%,100%{opacity:0}10%{opacity:.55}40%{opacity:0}}
 /* padel */
 .padel{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;flex:1}
 .padel-stats{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
@@ -748,7 +774,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
   body.is-fs .stage{bottom:0}
   body.is-fs .dock{transform:translateY(100%)}
   body.is-fs.dock-peek .dock{transform:none}
-  body.is-fs .slide{box-shadow:none}
+  body.is-fs .slide{box-shadow:none;border-radius:0;border-color:transparent}
 }
 /* alt link */
 .btn--alt{display:none;text-decoration:none}
@@ -791,7 +817,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <div class="cover-photo" aria-hidden="true"><img src="bg.jpeg" alt="" /></div>
       <div class="cover-grid" aria-hidden="true"></div>
       <div class="cover-inner">
-        <div class="cover-kicker sans rv" style="--d:0">Дубай · Human Performance &amp; Biomechanics</div>
+        <div class="cover-kicker sans rv" style="--d:0">Longevity-платформа · биомеханика долголетия</div>
         <h1 class="cover-title rv" style="--d:1">Формула<br/><em>вечного движения</em></h1>
         <div class="cover-anchor rv" style="--d:2"><span class="cover-anchor__word">Longevity</span><svg class="cover-anchor__wave" viewBox="0 0 140 24" aria-hidden="true"><path class="cw-base" d="M2 12 H38 C46 12 48 4 54 4 S62 20 68 20 S76 8 82 8 S88 12 94 12 H138"/><path class="cw-draw" pathLength="1" d="M2 12 H38 C46 12 48 4 54 4 S62 20 68 20 S76 8 82 8 S88 12 94 12 H138"/><circle class="cw-dot" r="2.6" cx="0" cy="0"><animateMotion dur="3.2s" repeatCount="indefinite" begin="2.6s" keyPoints="0;1" keyTimes="0;1" calcMode="linear" path="M2 12 H38 C46 12 48 4 54 4 S62 20 68 20 S76 8 82 8 S88 12 94 12 H138"/></circle></svg><span class="cover-anchor__txt">через измеримое движение</span></div>
         <div class="rv" style="--d:3">
@@ -801,7 +827,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
           </div>
         </div>
       </div>
-      <div class="cover-author rv" style="--d:5"><span class="cover-author__line"></span><div><div class="cover-author__k sans">Автор проекта</div><div class="cover-author__name">Павел Жаловский</div></div></div>
+      <div class="cover-author rv" style="--d:5"><span class="cover-author__line"></span><div><div class="cover-author__k sans">Автор проекта</div><div class="cover-author__name">Павел Жаловский</div><div class="cover-author__place sans">Дубай · 2026</div></div></div>
       <div class="cover-meta sans rv" style="--d:6"><span>← → листать</span><span>·</span><span>G сетка</span><span>·</span><span>F полный экран</span></div>
 
       <aside class="notes" hidden><div class="n-time">30 сек</div><div class="n-key">Задать тему: долголетие, которое можно измерить.</div><ul><li>Представься одной фразой и дай подзаголовку на слайде смениться пару раз — не торопись.</li><li>«Сегодня покажу, как превратить longevity из набора анализов в измеримую программу движения.»</li><li>Слово-якорь — Longevity. Произнеси его здесь и потом возвращайся к нему на ключевых слайдах.</li></ul><div class="n-tr">Переход: «Начну с того, почему говорить об этом именно сейчас и именно в Дубае.»</div></aside>
@@ -854,8 +880,8 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <div class="c3__pair">
             <section class="c3p rv" style="--d:2">
               <div class="c3p__tag">Уже есть в клиниках</div>
-              <h3><span>Анализы</span>что внутри организма</h3>
-              <ul><li><b>Кровь и гормоны</b><span>обмен веществ, воспаление, дефициты</span></li><li><b>Генетика и биовозраст</b><span>врождённые риски и скорость старения</span></li><li><b>Сон и восстановление</b><span>качество отдыха и стресс</span></li><li><b>Капельницы и пептиды</b><span>коррекция найденных дефицитов</span></li></ul>
+              <h3><span>Биомаркеры</span>что внутри организма</h3>
+              <ul><li><b>Лабораторная диагностика</b><span>биохимия крови, гормональный профиль, маркеры воспаления</span></li><li><b>Генетика и биологический возраст</b><span>полигенные риски, эпигенетические часы</span></li><li><b>Сон и восстановление</b><span>полисомнография, вариабельность ритма сердца (HRV)</span></li><li><b>Инфузионная и пептидная терапия</b><span>коррекция выявленных дефицитов</span></li></ul>
               <div class="c3p__q">Отвечают на вопрос: <b>какой ресурс?</b></div>
             </section>
             <div class="c3__plus rv" style="--d:3">+</div>
@@ -1071,14 +1097,13 @@ body.show-notes-ui .btn--notes{display:inline-block}
     <g clip-path="url(#gaitclip)">
       <image href="walk.jpg" x="0" y="0" width="600" height="800"/>
       <rect width="600" height="800" fill="rgba(44,36,30,.05)"/>
-      <path class="gplate" d="M330 722 L520 722 L540 748 L350 748 Z"/>
-      <path class="gplate gplate--b" d="M90 722 L280 722 L300 748 L110 748 Z"/>
+      <g class="fp fp--a"><path class="fp__edge" d="M350 744 L540 744 L540 752 L350 752 Z"/><path class="fp__top" d="M330 718 L520 718 L540 744 L350 744 Z"/><path class="fp__glow" d="M330 718 L520 718 L540 744 L350 744 Z"/><circle class="fp__bolt" cx="340" cy="721" r="2.6"/><circle class="fp__bolt" cx="512" cy="721" r="2.6"/><circle class="fp__bolt" cx="358" cy="740" r="2.6"/><circle class="fp__bolt" cx="530" cy="740" r="2.6"/></g><g class="fp fp--b"><path class="fp__edge" d="M110 744 L300 744 L300 752 L110 752 Z"/><path class="fp__top" d="M90 718 L280 718 L300 744 L110 744 Z"/><path class="fp__glow" d="M90 718 L280 718 L300 744 L110 744 Z"/><circle class="fp__bolt" cx="100" cy="721" r="2.6"/><circle class="fp__bolt" cx="272" cy="721" r="2.6"/><circle class="fp__bolt" cx="118" cy="740" r="2.6"/><circle class="fp__bolt" cx="290" cy="740" r="2.6"/></g>
       <g class="grays"><line x1="70" y1="40" x2="262" y2="225"/><line x1="70" y1="40" x2="236" y2="578"/><line x1="300" y1="22" x2="262" y2="420"/><line x1="300" y1="22" x2="290" y2="150"/><line x1="530" y1="40" x2="355" y2="555"/><line x1="530" y1="40" x2="400" y2="690"/></g>
       <g class="gskel"><line x1="262" y1="225" x2="213" y2="340"/><line x1="213" y1="340" x2="203" y2="455"/><line x1="262" y1="225" x2="262" y2="420"/><line x1="262" y1="420" x2="355" y2="555"/><line x1="355" y1="555" x2="400" y2="690"/><line x1="400" y1="690" x2="390" y2="716"/><line x1="390" y1="716" x2="478" y2="716"/><line x1="400" y1="690" x2="478" y2="716"/><line x1="262" y1="420" x2="236" y2="578"/><line x1="236" y1="578" x2="182" y2="688"/><line x1="182" y1="688" x2="147" y2="702"/><line x1="147" y1="702" x2="232" y2="742"/><line x1="182" y1="688" x2="232" y2="742"/><line x1="290" y1="150" x2="262" y2="225"/></g>
       <g class="gmark"><circle cx="290" cy="150" r="9" style="--d:0"/><circle cx="262" cy="225" r="9" style="--d:1"/><circle cx="213" cy="340" r="9" style="--d:2"/><circle cx="203" cy="455" r="9" style="--d:3"/><circle cx="262" cy="420" r="9" style="--d:4"/><circle cx="355" cy="555" r="9" style="--d:5"/><circle cx="236" cy="578" r="9" style="--d:6"/><circle cx="400" cy="690" r="9" style="--d:7"/><circle cx="182" cy="688" r="9" style="--d:8"/><circle cx="390" cy="716" r="9" style="--d:9"/><circle cx="478" cy="716" r="9" style="--d:10"/><circle cx="147" cy="702" r="9" style="--d:11"/><circle cx="232" cy="742" r="9" style="--d:12"/></g>
       <circle class="ghit ghit--heel" cx="390" cy="716" r="14"/>
       <circle class="ghit ghit--toe" cx="232" cy="742" r="14"/>
-      <g class="gcam" style="--d:0"><rect x="46" y="26" width="48" height="28" rx="7"/><circle cx="70" cy="40" r="7"/></g><g class="gcam" style="--d:1"><rect x="276" y="8" width="48" height="28" rx="7"/><circle cx="300" cy="22" r="7"/></g><g class="gcam" style="--d:2"><rect x="506" y="26" width="48" height="28" rx="7"/><circle cx="530" cy="40" r="7"/></g>
+      <rect class="mtruss" x="0" y="0" width="600" height="18"/><g class="mc" style="--d:0" transform="translate(70,52) rotate(20) scale(1.45)"><rect class="mc__mount" x="-4" y="-30" width="8" height="18" rx="2"/><rect class="mc__body" x="-30" y="-16" width="60" height="34" rx="6"/><rect class="mc__face" x="-22" y="-12" width="44" height="26" rx="4"/><g transform="translate(0,1)"><circle class="mc__ring" r="13"/><circle class="mc__led" cx="10.0" cy="0.0" r="1.9"/><circle class="mc__led" cx="8.7" cy="5.0" r="1.9"/><circle class="mc__led" cx="5.0" cy="8.7" r="1.9"/><circle class="mc__led" cx="0.0" cy="10.0" r="1.9"/><circle class="mc__led" cx="-5.0" cy="8.7" r="1.9"/><circle class="mc__led" cx="-8.7" cy="5.0" r="1.9"/><circle class="mc__led" cx="-10.0" cy="0.0" r="1.9"/><circle class="mc__led" cx="-8.7" cy="-5.0" r="1.9"/><circle class="mc__led" cx="-5.0" cy="-8.7" r="1.9"/><circle class="mc__led" cx="-0.0" cy="-10.0" r="1.9"/><circle class="mc__led" cx="5.0" cy="-8.7" r="1.9"/><circle class="mc__led" cx="8.7" cy="-5.0" r="1.9"/><circle class="mc__lens" r="6.5"/><circle class="mc__glint" cx="-2" cy="-2" r="1.8"/></g></g><g class="mc" style="--d:1" transform="translate(300,48) rotate(0) scale(1.45)"><rect class="mc__mount" x="-4" y="-30" width="8" height="18" rx="2"/><rect class="mc__body" x="-30" y="-16" width="60" height="34" rx="6"/><rect class="mc__face" x="-22" y="-12" width="44" height="26" rx="4"/><g transform="translate(0,1)"><circle class="mc__ring" r="13"/><circle class="mc__led" cx="10.0" cy="0.0" r="1.9"/><circle class="mc__led" cx="8.7" cy="5.0" r="1.9"/><circle class="mc__led" cx="5.0" cy="8.7" r="1.9"/><circle class="mc__led" cx="0.0" cy="10.0" r="1.9"/><circle class="mc__led" cx="-5.0" cy="8.7" r="1.9"/><circle class="mc__led" cx="-8.7" cy="5.0" r="1.9"/><circle class="mc__led" cx="-10.0" cy="0.0" r="1.9"/><circle class="mc__led" cx="-8.7" cy="-5.0" r="1.9"/><circle class="mc__led" cx="-5.0" cy="-8.7" r="1.9"/><circle class="mc__led" cx="-0.0" cy="-10.0" r="1.9"/><circle class="mc__led" cx="5.0" cy="-8.7" r="1.9"/><circle class="mc__led" cx="8.7" cy="-5.0" r="1.9"/><circle class="mc__lens" r="6.5"/><circle class="mc__glint" cx="-2" cy="-2" r="1.8"/></g></g><g class="mc" style="--d:2" transform="translate(530,52) rotate(-20) scale(1.45)"><rect class="mc__mount" x="-4" y="-30" width="8" height="18" rx="2"/><rect class="mc__body" x="-30" y="-16" width="60" height="34" rx="6"/><rect class="mc__face" x="-22" y="-12" width="44" height="26" rx="4"/><g transform="translate(0,1)"><circle class="mc__ring" r="13"/><circle class="mc__led" cx="10.0" cy="0.0" r="1.9"/><circle class="mc__led" cx="8.7" cy="5.0" r="1.9"/><circle class="mc__led" cx="5.0" cy="8.7" r="1.9"/><circle class="mc__led" cx="0.0" cy="10.0" r="1.9"/><circle class="mc__led" cx="-5.0" cy="8.7" r="1.9"/><circle class="mc__led" cx="-8.7" cy="5.0" r="1.9"/><circle class="mc__led" cx="-10.0" cy="0.0" r="1.9"/><circle class="mc__led" cx="-8.7" cy="-5.0" r="1.9"/><circle class="mc__led" cx="-5.0" cy="-8.7" r="1.9"/><circle class="mc__led" cx="-0.0" cy="-10.0" r="1.9"/><circle class="mc__led" cx="5.0" cy="-8.7" r="1.9"/><circle class="mc__led" cx="8.7" cy="-5.0" r="1.9"/><circle class="mc__lens" r="6.5"/><circle class="mc__glint" cx="-2" cy="-2" r="1.8"/></g></g>
       <g class="gchip"><rect x="20" y="760" width="330" height="30" rx="15"/><text x="185" y="781" text-anchor="middle">3D-захват + силовые платформы</text></g>
     </g>
   </g>
@@ -1269,21 +1294,21 @@ body.show-notes-ui .btn--notes{display:inline-block}
   <g class="verts"><rect class="vert" style="--d:0" x="592.0" y="287.0" width="16.1" height="13" rx="5"/><rect class="vert" style="--d:1" x="594.0" y="312.5" width="16.6" height="13" rx="5"/><rect class="vert" style="--d:2" x="595.7" y="338.0" width="17.1" height="13" rx="5"/><rect class="vert" style="--d:3" x="597.0" y="363.5" width="17.6" height="13" rx="5"/><rect class="vert" style="--d:4" x="597.7" y="389.0" width="18.1" height="13" rx="5"/><rect class="vert" style="--d:5" x="597.7" y="414.5" width="18.6" height="13" rx="5"/><rect class="vert" style="--d:6" x="596.9" y="440.0" width="19.1" height="13" rx="5"/><rect class="vert" style="--d:7" x="595.5" y="465.5" width="19.6" height="13" rx="5"/><rect class="vert" style="--d:8" x="593.5" y="491.0" width="19.9" height="13" rx="5"/><rect class="vert" style="--d:9" x="591.7" y="516.5" width="19.4" height="13" rx="5"/><rect class="vert" style="--d:10" x="589.6" y="542.0" width="18.9" height="13" rx="5"/><rect class="vert" style="--d:11" x="587.7" y="567.5" width="18.4" height="13" rx="5"/><rect class="vert" style="--d:12" x="586.1" y="593.0" width="17.9" height="13" rx="5"/></g>
   <g class="lvl"><line x1="452" y1="333" x2="748" y2="343"/><line x1="500" y1="606" x2="700" y2="602"/></g>
   <g class="co" style="--d:0">
-    <path d="M427 328 L455 333" class="co__ln"/><circle cx="455" cy="333" r="6" class="co__dot"/>
-    <rect x="165" y="290" width="262" height="76" rx="14" class="co__box"/>
+    <path d="M395 328 L455 333" class="co__ln"/><circle cx="455" cy="333" r="6" class="co__dot"/>
+    <rect x="165" y="290" width="230" height="76" rx="14" class="co__box"/>
     <text x="185" y="319" class="co__k">Наклон плеч</text><text x="185" y="352" class="co__v">1,8°</text></g>
   <g class="co" style="--d:1">
-    <path d="M427 448 L535 420" class="co__ln"/><circle cx="535" cy="420" r="6" class="co__dot"/>
-    <rect x="165" y="410" width="262" height="76" rx="14" class="co__box"/>
+    <path d="M395 448 L535 420" class="co__ln"/><circle cx="535" cy="420" r="6" class="co__dot"/>
+    <rect x="165" y="410" width="230" height="76" rx="14" class="co__box"/>
     <text x="185" y="439" class="co__k">Асимметрия лопаток</text><text x="185" y="472" class="co__v">6 мм</text></g>
   <g class="co" style="--d:2">
-    <path d="M778 468 L607 470" class="co__ln"/><circle cx="607" cy="470" r="6" class="co__dot"/>
-    <rect x="778" y="430" width="262" height="76" rx="14" class="co__box"/>
-    <text x="798" y="459" class="co__k">Отклонение оси</text><text x="798" y="492" class="co__v">4 мм</text></g>
+    <path d="M810 468 L607 470" class="co__ln"/><circle cx="607" cy="470" r="6" class="co__dot"/>
+    <rect x="810" y="430" width="230" height="76" rx="14" class="co__box"/>
+    <text x="830" y="459" class="co__k">Отклонение оси</text><text x="830" y="492" class="co__v">4 мм</text></g>
   <g class="co" style="--d:3">
-    <path d="M778 598 L700 603" class="co__ln"/><circle cx="700" cy="603" r="6" class="co__dot"/>
-    <rect x="778" y="560" width="262" height="76" rx="14" class="co__box"/>
-    <text x="798" y="589" class="co__k">Перекос таза</text><text x="798" y="622" class="co__v">0,9°</text></g>
+    <path d="M810 598 L700 603" class="co__ln"/><circle cx="700" cy="603" r="6" class="co__dot"/>
+    <rect x="810" y="560" width="230" height="76" rx="14" class="co__box"/>
+    <text x="830" y="589" class="co__k">Перекос таза</text><text x="830" y="622" class="co__v">0,9°</text></g>
   <g class="legend-topo"><rect x="165" y="790" width="240" height="12" rx="6" fill="url(#tLeg)"/><text x="165" y="780" class="lg">впадина</text><text x="405" y="780" class="lg" text-anchor="end">выпуклость</text></g>
 </svg></div>
           <div class="eq-info">
@@ -1487,7 +1512,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
       </div>
       <div class="foot sans"><span>Контур оценки</span><span>Клиент возвращается за следующим замером</span></div>
 
-      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Клиент возвращается за следующим замером — это и есть бизнес-модель.</div><ul><li>День 0 — базовый замер, 12 недель — курс, месяц 3 — повторный замер, далее калибровка каждые 3–6 месяцев.</li><li>Покажи пример паспорта: было → стало. Оговорись, что значения иллюстративные.</li><li>Главный тезис внизу: анализы крови не измеряют нагрузочный резерв, опору и реакцию — эту часть закрываем мы.</li></ul><div class="n-tr">Переход: «Откуда возьмём первых клиентов.»</div></aside>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Клиент возвращается за следующим замером — это и есть бизнес-модель.</div><ul><li>День 0 — базовый замер, 12 недель — курс, месяц 3 — повторный замер, далее калибровка каждые 3–6 месяцев.</li><li>Покажи пример паспорта: было → стало. Оговорись, что значения иллюстративные.</li><li>Главный тезис внизу: анализы крови не измеряют нагрузочный резерв, опору и реакцию — эту часть закрывает биомеханика.</li></ul><div class="n-tr">Переход: «Откуда возьмём первых клиентов.»</div></aside>
     </section>
     <!-- 17 -->
     <section class="slide " data-title="Старт с падел-клуба">
@@ -1508,16 +1533,16 @@ body.show-notes-ui .btn--notes{display:inline-block}
           </div>
           <div class="padel-offer rv" style="--d:5">
             <div class="kicker">Что ставим в клуб в первую очередь</div>
-            <div class="peqs"><div class="peq"><b>1</b><div><h4>Сенсорный корт</h4><p>Реакция, смена направления, первый шаг — ровно то, что решает в паделе. Групповые тренировки в игровом формате дают регулярную выручку</p><span>ИТС · SpeedCourt</span></div></div><div class="peq"><b>2</b><div><h4>Портативные силовые платформы</h4><p>Прыжок, RSI и асимметрия ног за 5 минут. Переносятся, не требуют лаборатории; основа для возврата после травм</p><span>VALD ForceDecks · мат ИТС</span></div></div><div class="peq"><b>3</b><div><h4>Скан стопы и карта давления</h4><p>Резкие остановки нагружают стопы, колени и спину. Замер ведёт к продаже индивидуальных стелек</p><span>педобарография → стельки</span></div></div></div>
+            <div class="peqs"><div class="peq"><b>1</b><div><h4>Сенсорный корт</h4><p>Тренирует реакцию, первый шаг и смену направления. Игровой формат для групп любого уровня</p><span>ИТС · SpeedCourt</span></div></div><div class="peq"><b>2</b><div><h4>Портативные силовые платформы</h4><p>Прыжок, RSI и асимметрия ног за 5 минут. Переносятся, не требуют лаборатории и показывают готовность вернуться после травмы</p><span>VALD ForceDecks · мат ИТС</span></div></div><div class="peq"><b>3</b><div><h4>Скан стопы и карта давления</h4><p>Резкие остановки нагружают стопы, колени и спину. Карта давления показывает перегрузки и становится основой индивидуальных стелек</p><span>педобарография → стельки</span></div></div></div>
             <div class="battery"><em>Скрининг за 20 минут:</em><span>Прыжок и RSI</span><span>Асимметрия ног</span><span>Реакция</span><span>Баланс</span><span>Карта стопы</span></div>
-            <p>Клуб получает сервис для членов и турниров, игрок — отчёт и план, центр — поток клиентов в лабораторию и на стельки. CPET, захват движения и топография спины — следующим шагом, в медцентре.</p>
+            <p>Преимущества: компактно, без медицинской лицензии и отдельной лаборатории; клуб получает сервис для членов и турниров, игрок — отчёт и персональный план. CPET, захват движения и топография спины — следующим шагом, в медцентре.</p>
             <div class="padel-proof">Прецедент в Дубае: у DISC есть клиника прямо в падел-клубе Central Padel</div>
           </div>
         </div>
       </div>
       <div class="foot sans"><span>Источники: WAM (05.2025), FIP (03.2024)</span><span>Тот же подход — для беговых клубов, гольфа и фитнес-сетей</span></div>
 
-      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Начать можно с падел-клуба: аудитория уже собрана, вложения минимальные.</div><ul><li>Около 1 000 кортов в ОАЭ, на первом Dubai Premier Padel P1 было 24 000 зрителей.</li><li>В клуб в первую очередь ставим три вещи: сенсорный корт (реакция и смена направления — суть падела), портативные силовые платформы (прыжок и асимметрия за 5 минут) и скан стопы с картой давления (ведёт к стелькам).</li><li>Почему именно они: компактные, не требуют медицинской лицензии и лаборатории, дают и диагностику, и регулярные тренировки. CPET, захват движения и топография спины — следующий шаг, в медцентре.</li><li>Предложение клубу: 20-минутная скрининг-батарея — прыжок, асимметрия, реакция, баланс, стопа.</li><li>Подчеркни: это один из каналов. Тот же формат работает с беговыми клубами, гольфом, фитнес-сетями.</li></ul><div class="n-tr">Переход: «Кто в мире уже так работает.»</div></aside>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Начать можно с падел-клуба: аудитория уже собрана, вложения минимальные.</div><ul><li>Около 1 000 кортов в ОАЭ, на первом Dubai Premier Padel P1 было 24 000 зрителей.</li><li>В клуб в первую очередь ставим три вещи: сенсорный корт (реакция и смена направления — суть падела), портативные силовые платформы (прыжок и асимметрия за 5 минут) и скан стопы с картой давления (показывает перегрузки — основа для стелек).</li><li>Почему именно они: компактные, не требуют медицинской лицензии и лаборатории, дают и диагностику, и регулярные тренировки. CPET, захват движения и топография спины — следующий шаг, в медцентре.</li><li>Предложение клубу: 20-минутная скрининг-батарея — прыжок, асимметрия, реакция, баланс, стопа.</li><li>Подчеркни: это один из каналов. Тот же формат работает с беговыми клубами, гольфом, фитнес-сетями.</li></ul><div class="n-tr">Переход: «Кто в мире уже так работает.»</div></aside>
     </section>
     <!-- 18 -->
     <section class="slide " data-title="Гольф — второй канал">
@@ -1532,10 +1557,10 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <div class="body sans">
         <div class="padel">
           <div class="padel-stats golf-stats">
-            <div class="stat stat--light rv" style="--d:2"><div class="stat__num"><span data-count="13">0</span> / <span data-count="26">0</span></div><div class="stat__txt">полей в Дубае / в ОАЭ; по словам Dubai Golf, поля работают почти на пределе загрузки</div></div>
+            <div class="stat stat--light rv" style="--d:2"><div class="stat__num"><span data-count="13">0</span> / <span data-count="26">0</span></div><div class="stat__txt">полей в Дубае / в ОАЭ; по данным Dubai Golf, они загружены почти полностью</div></div>
             <div class="stat stat--light rv" style="--d:3"><div class="stat__num"><span data-count="22000" data-fmt="space">0</span>+</div><div class="stat__txt">гольфистов среди жителей ОАЭ</div></div>
-            <div class="stat stat--light rv" style="--d:4"><div class="stat__num">≈<span data-count="55">0</span></div><div class="stat__txt">лет — средний возраст в опросе 1 170 гольфистов-любителей</div></div>
-            <div class="stat stat--light rv" style="--d:5"><div class="stat__num">18–54%</div><div class="stat__txt">всех жалоб гольфистов приходится на боль в пояснице — самая частая травма</div></div>
+            <div class="stat stat--light rv" style="--d:4"><div class="stat__num">≈<span data-count="55">0</span></div><div class="stat__txt">лет — средний возраст члена гольф-клуба (England Golf)</div></div>
+            <div class="stat stat--light rv" style="--d:5"><div class="stat__num"><span data-count="45">0</span>%</div><div class="stat__txt">травм у мужчин-любителей — корпус и поясница (обзор: 10 437 гольфистов)</div></div>
           </div>
           <div class="padel-offer rv" style="--d:6">
             <div class="kicker">Что даёт оборудование гольфисту</div>
@@ -1545,9 +1570,9 @@ body.show-notes-ui .btn--notes{display:inline-block}
           </div>
         </div>
       </div>
-      <div class="foot sans"><span>Источники: Khaleej Times (2025), BMJ Open SEM (2023), Asian J Sports Med (2014), TPI</span><span>Свои поля в Дубае почти загружены — спрос на сервис вокруг гольфа растёт</span></div>
+      <div class="foot sans"><span>Источники: Khaleej Times (2025), England Golf, Garrett et al. (систематический обзор), TPI</span><span>Свои поля в Дубае почти загружены — спрос на сервис вокруг гольфа растёт</span></div>
 
-      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Гольф — второй канал: аудитория старше, состоятельнее и уже думает о здоровье.</div><ul><li>В Дубае 13 полей, в ОАЭ 26, и они работают почти на пределе загрузки; гольфистов среди жителей — 22 000+.</li><li>Средний возраст гольфиста-любителя — около 55 лет: это ровно целевая аудитория longevity.</li><li>Боль в пояснице — самая частая жалоба гольфистов. Предложение звучит просто: дальше удар и меньше боли в спине.</li><li>Оборудование то же: платформы давления и силы для замаха, захват движения для последовательности вращения, топография спины. Эталон — Titleist Performance Institute.</li></ul><div class="n-tr">Переход: «Кто в мире уже делает биомеханику частью медицины.»</div></aside>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Гольф — второй канал: аудитория старше, состоятельнее и уже думает о здоровье.</div><ul><li>В Дубае 13 полей, в ОАЭ 26, и они работают почти на пределе загрузки; гольфистов среди жителей — 22 000+.</li><li>Средний возраст члена гольф-клуба — около 55 лет (статистика England Golf): это ровно целевая аудитория longevity.</li><li>У мужчин-любителей 45% травм приходится на корпус и поясницу — это самая частая зона. Предложение звучит просто: дальше удар и меньше боли в спине.</li><li>Оборудование то же: платформы давления и силы для замаха, захват движения для последовательности вращения, топография спины. Эталон — Titleist Performance Institute.</li></ul><div class="n-tr">Переход: «Кто в мире уже делает биомеханику частью медицины.»</div></aside>
     </section>
     <!-- 19 -->
     <section class="slide " data-title="Мировые эталоны биомеханики">
@@ -1590,7 +1615,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <div class="head">
         <div>
           <div class="kicker sans rv" style="--d:0">20 · Longevity в мире</div>
-          <h2 class="title rv" style="--d:1">Премиальные longevity-клиники уже меряют движение</h2>
+          <h2 class="title rv" style="--d:1">Премиальные longevity-клиники уже включают диагностику движения</h2>
           <p class="sub sans rv" style="--d:2">Но чаще скринингом, чем инструментальной биомеханикой — в этом окно возможностей</p>
         </div>
         <span class="badge sans">20 / 28</span>
@@ -1616,25 +1641,25 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Премиальные longevity-клиники уже меряют движение, но скринингом.</div><ul><li>Biograph Питера Аттиа: от $7 500 в год, 6 часов диагностики, VO2 max и сила хвата.</li><li>UC Davis: базовая программа за $950 включает функциональный тест движения.</li><li>Вывод: движение стало стандартом чекапа, а инструментальная биомеханика с повторными замерами — пока редкость. Это наше окно.</li></ul><div class="n-tr">Переход: «И главное — что происходит в Дубае.»</div></aside>
     </section>
     <!-- 21 -->
-    <section class="slide " data-title="Дубай: кто уже работает с движением">
+    <section class="slide " data-title="Рынок Дубая: игроки">
       <div class="head">
         <div>
           <div class="kicker sans rv" style="--d:0">21 · Рынок Дубая</div>
-          <h2 class="title rv" style="--d:1">Кто в Дубае уже работает с движением и долголетием</h2>
-          <p class="sub sans rv" style="--d:2">Три группы игроков: у каждой своя часть картины, но целиком её не собрал никто</p>
+          <h2 class="title rv" style="--d:1">Игроки рынка Дубая: диагностика движения и долголетие</h2>
+          <p class="sub sans rv" style="--d:2">Три группы игроков: у каждой своя часть картины</p>
         </div>
         <span class="badge sans">21 / 28</span>
       </div>
       <div class="body sans">
         <div class="lmap">
-          <div class="lcol  rv" style="--d:2"><div class="lcol__k">Группа 1</div><h3>Биомеханика и спортивная медицина</h3><ul><li><b>DISC</b><span>VALD, анализ походки Dynexus, 3D-печатные стельки</span></li><li><b>Emirates SportsMED</b><span>Анализ движения: камеры, платформы, датчики, VO2 max</span></li><li><b>UPANDRUNNING</b><span>Анализ походки, лидер по числу отзывов</span></li><li><b>Valiant Clinic</b><span>Биомеханика и анализ походки, City Walk</span></li><li><b>The Brain & Performance Centre</b><span>Компания DP World: барокамера и performance</span></li></ul></div>
-          <div class="lcol lcol--accent rv" style="--d:3"><div class="lcol__k">Группа 2</div><h3>Longevity-клиники</h3><ul><li><b>Longevium</b><span>3 клиники, 30 000+ пациентов, AI-лаборатория</span></li><li><b>AEON Clinic</b><span>Регенеративная медицина, Atlantis The Royal</span></li><li><b>OMICS × Cedars-Sinai</b><span>Healthspan-клиника, открыта в 2026</span></li><li><b>King’s College Hospital</b><span>Longevity-программы и тест VO2 max</span></li><li><b>GluCare, Sequoia</b><span>Метаболическое здоровье и чекапы</span></li></ul></div>
-          <div class="lcol lcol--dark rv" style="--d:4"><div class="lcol__k">Группа 3</div><h3>Фитнес и performance</h3><ul><li><b>Restore Fitness</b><span>Тесты VO2 max на VO2 Master прямо в студии</span></li><li><b>Upgrade Labs</b><span>Биохакинг-центр Дэйва Эспри, анонсирован в Дубае</span></li><li><b>Премиальные клубы</b><span>Персональные тренировки без медицинской диагностики</span></li></ul></div>
+          <div class="lcol  rv" style="--d:2"><div class="lcol__k">Группа 1</div><h3>Биомеханика и спортивная медицина</h3><ul><li><a class="lk" href="https://disc-me.com" target="_blank" rel="noopener">DISC ↗</a><span>VALD, анализ походки Dynexus, 3D-печатные стельки, longevity-программы</span></li><li><a class="lk" href="https://emirateshospitals.ae" target="_blank" rel="noopener">Emirates SportsMED ↗</a><span>Анализ движения: камеры, платформы, датчики, VO2 max</span></li><li><a class="lk" href="https://upandrunningdubai.com" target="_blank" rel="noopener">UPANDRUNNING ↗</a><span>Анализ походки, лидер по числу отзывов</span></li><li><a class="lk" href="https://www.valiantclinic.com" target="_blank" rel="noopener">Valiant Clinic ↗</a><span>Биомеханика и анализ походки, City Walk</span></li><li><a class="lk" href="https://www.doctify.com/en-ae/practice/the-brain-and-performance-centre" target="_blank" rel="noopener">The Brain & Performance Centre ↗</a><span>Компания DP World: барокамера и performance</span></li></ul></div>
+          <div class="lcol lcol--accent rv" style="--d:3"><div class="lcol__k">Группа 2</div><h3>Longevity-клиники</h3><ul><li><a class="lk" href="https://longevium.clinic" target="_blank" rel="noopener">Longevium ↗</a><span>3 клиники, 30 000+ пациентов, AI-лаборатория</span></li><li><a class="lk" href="https://www.theaeonclinic.com" target="_blank" rel="noopener">AEON Clinic ↗</a><span>Регенеративная медицина, Atlantis The Royal</span></li><li><b>OMICS × Cedars-Sinai</b><span>Healthspan-клиника, открыта в 2026</span></li><li><a class="lk" href="https://kingscollegehospitaldubai.com" target="_blank" rel="noopener">King’s College Hospital ↗</a><span>Longevity-программы и тест VO2 max</span></li><li><a class="lk" href="https://glucare.health" target="_blank" rel="noopener">GluCare ↗</a><span>Метаболическое здоровье и непрерывный мониторинг</span></li></ul></div>
+          <div class="lcol lcol--dark rv" style="--d:4"><div class="lcol__k">Группа 3</div><h3>Фитнес и performance</h3><ul><li><a class="lk" href="https://vo2master.com/blog/case-study/dr-abirached-restore-fitness/" target="_blank" rel="noopener">Restore Fitness ↗</a><span>Тесты VO2 max на VO2 Master прямо в студии</span></li><li><a class="lk" href="https://www.sportsmanagement.co.uk/Sports-news/latest/Dave-Asprey-announces-deal-to-open-Upgrade-Labs-longevity-centre-in-UAE-during-Global-Wellness-Summit/361631" target="_blank" rel="noopener">Upgrade Labs ↗</a><span>Биохакинг-центр Дэйва Эспри, анонсирован в Дубае</span></li><li><b>Премиальные клубы</b><span>Персональные тренировки без медицинской диагностики</span></li></ul></div>
         </div>
-        <div class="insight rv" style="--d:5"><span class="insight__k">Белое пятно</span>Биомеханика живёт в спортивных клиниках, longevity — в клиниках биохимии, фитнес — без медицины. Полную связку «диагностика движения + стельки + longevity-маршрут внутри многопрофильного медцентра» не предлагает никто.</div>
+        <div class="insight rv" style="--d:5"><span class="insight__k">Белое пятно</span>Ближе всех к связке DISC: спортивная медицина, стельки и longevity-программы. Но полной инструментальной лаборатории (захват движения, CPET, сенсорный корт) с регулярными повторными замерами внутри многопрофильного медцентра на рынке, по открытым данным, пока нет.</div>
       </div>
       <div class="foot sans"><span>Источники: сайты клиник, Doctify, Zawya, Gulf News, Khaleej Times, VO2 Master</span><span>Подробно о ключевых игроках — на следующих слайдах</span></div>
-      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">В Дубае три группы игроков, и ни одна не собрала картину целиком.</div><ul><li>Группа 1 — биомеханика и спортмедицина: DISC, Emirates SportsMED, UPANDRUNNING, Valiant.</li><li>Группа 2 — longevity-клиники: Longevium, AEON, OMICS с Cedars-Sinai, King&#x27;s College Hospital. Они сильны в биохимии.</li><li>Группа 3 — фитнес и performance: VO2 max в студиях, биохакинг-центры, но без медицины.</li><li>Белое пятно: связку «диагностика движения + стельки + longevity-маршрут внутри медцентра» не предлагает никто.</li></ul><div class="n-tr">Переход: «Посмотрим подробнее на самого сильного игрока — DISC.»</div></aside>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">В Дубае три группы игроков, и ни одна не собрала картину целиком.</div><ul><li>Группа 1 — биомеханика и спортмедицина: DISC, Emirates SportsMED, UPANDRUNNING, Valiant.</li><li>Группа 2 — longevity-клиники: Longevium, AEON, OMICS с Cedars-Sinai, King&#x27;s College Hospital. Они сильны в биохимии.</li><li>Группа 3 — фитнес и performance: VO2 max в студиях, биохакинг-центры, но без медицины.</li><li>Белое пятно: ближе всех DISC — спортивная медицина, стельки и longevity-программы. Но полной лаборатории (захват движения, CPET, сенсорный корт) с повторными замерами внутри многопрофильного медцентра на рынке пока нет.</li></ul><div class="n-tr">Переход: «Посмотрим подробнее на самого сильного игрока — DISC.»</div></aside>
     </section>
     <!-- 22 -->
     <section class="slide " data-title="Кейс DISC: модель уже работает в Дубае">
@@ -1690,29 +1715,29 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <div class="body sans">
         <div class="cgrid">
           <article class="ccard ccard--hl rv" style="--d:2">
-            <div class="ccard__top"><span class="clinic__tag">Спортивная медицина</span><span class="risk risk--h">Высокое пересечение</span></div>
+            <div class="ccard__top"><span class="clinic__tag">Спортивная медицина</span><span class="risk risk--o">Общее: анализ движения, VO2 max</span></div>
             <h3>Emirates SportsMED</h3><div class="clinic__place">Emirates Hospitals Group, Дубай</div>
-            <ul class="ticks"><li>Независимая спортивная клиника для профессионалов и активных людей</li><li>Анализ движения: высокоточные камеры, силовые платформы, датчики</li><li>Своя Sports Lab с тестом VO2 max и анализом метаболизма</li></ul>
+            <ul class="ticks"><li>Независимая спортивная клиника для профессионалов и активных людей</li><li>Анализ движения: высокоточные камеры, силовые платформы, датчики</li><li>Своя Sports Lab с тестом VO2 max и анализом метаболизма</li></ul><a class="ccard__lk" href="https://emirateshospitals.ae" target="_blank" rel="noopener">Сайт ↗</a>
           </article>
           <article class="ccard  rv" style="--d:3">
-            <div class="ccard__top"><span class="clinic__tag">Биомеханика · бег</span><span class="risk risk--m">Среднее</span></div>
+            <div class="ccard__top"><span class="clinic__tag">Биомеханика · бег</span><span class="risk risk--o">Общее: анализ походки</span></div>
             <h3>UPANDRUNNING</h3><div class="clinic__place">Al Wasl Road, Дубай</div>
-            <ul class="ticks"><li>Анализ биомеханики и походки</li><li>Рейтинг 4,84 на Doctify, 230 отзывов — больше всех в районе</li><li>Сильная аудитория бегунов</li></ul>
+            <ul class="ticks"><li>Анализ биомеханики и походки</li><li>Рейтинг 4,84 на Doctify, 230 отзывов — больше всех в районе</li><li>Сильная аудитория бегунов</li></ul><a class="ccard__lk" href="https://upandrunningdubai.com" target="_blank" rel="noopener">Сайт ↗</a>
           </article>
           <article class="ccard  rv" style="--d:4">
-            <div class="ccard__top"><span class="clinic__tag">Многопрофильная клиника</span><span class="risk risk--m">Среднее</span></div>
+            <div class="ccard__top"><span class="clinic__tag">Многопрофильная клиника</span><span class="risk risk--o">Общее: анализ походки</span></div>
             <h3>Valiant Clinic</h3><div class="clinic__place">City Walk, Дубай</div>
-            <ul class="ticks"><li>Услуга Biomechanics &amp; Gait Analysis</li><li>Рейтинг 4,96 на Doctify</li><li>Премиальный многопрофильный формат — близок к модели инвестора</li></ul>
+            <ul class="ticks"><li>Услуга Biomechanics &amp; Gait Analysis</li><li>Рейтинг 4,96 на Doctify</li><li>Премиальный многопрофильный госпиталь</li></ul><a class="ccard__lk" href="https://www.valiantclinic.com" target="_blank" rel="noopener">Сайт ↗</a>
           </article>
           <article class="ccard  rv" style="--d:5">
-            <div class="ccard__top"><span class="clinic__tag">Performance · компания DP World</span><span class="risk risk--l">Смежный рынок</span></div>
+            <div class="ccard__top"><span class="clinic__tag">Performance · компания DP World</span><span class="risk risk--o">Смежное: performance-программы</span></div>
             <h3>The Brain &amp; Performance Centre</h3><div class="clinic__place">Дубай, несколько точек</div>
-            <ul class="ticks"><li>Барокамера (HBOT) и программы для мозга и тела</li><li>В каталоге Doctify есть анализ походки</li><li>Рейтинг 5,0 на Doctify</li></ul>
+            <ul class="ticks"><li>Барокамера (HBOT) и программы для мозга и тела</li><li>В каталоге Doctify есть анализ походки</li><li>Рейтинг 5,0 на Doctify</li></ul><a class="ccard__lk" href="https://www.doctify.com/en-ae/practice/the-brain-and-performance-centre" target="_blank" rel="noopener">Сайт ↗</a>
           </article>
         </div>
         <div class="insight rv" style="--d:6"><span class="insight__k">Что это значит</span>Спрос на объективную диагностику движения в Дубае уже есть и растёт. Преимущество проекта — не отдельный тест, а контур: замер → программа → стельки → повторная калибровка внутри медцентра.</div>
       </div>
-      <div class="foot sans"><span>Источники: сайт Emirates Hospitals, Doctify (рейтинги на момент проверки)</span><span>Оценка пересечения — экспертная, автора проекта</span></div>
+      <div class="foot sans"><span>Источники: сайты клиник, Doctify (рейтинги на момент проверки)</span><span>Плашка показывает, какие услуги совпадают с предлагаемой платформой</span></div>
       <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Спрос на диагностику движения уже есть — наше отличие в контуре, а не в отдельном тесте.</div><ul><li>Emirates SportsMED — самый близкий по оборудованию: камеры, платформы, VO2 max. Пересечение высокое.</li><li>UPANDRUNNING и Valiant — сильные бренды с хорошими отзывами, но в формате отдельной услуги.</li><li>The Brain &amp; Performance Centre (DP World) — смежный рынок: барокамера и performance.</li><li>Оценка пересечения на слайде — наша экспертная, это стоит проговорить.</li></ul><div class="n-tr">Переход: «А кто может прийти в эту нишу завтра.»</div></aside>
     </section>
     <!-- 24 -->
@@ -1768,16 +1793,16 @@ body.show-notes-ui .btn--notes{display:inline-block}
       </div>
       <div class="body sans">
         <div class="pgrid">
-          <div class="pcol  rv" style="--d:2"><div class="pcol__k">Тест VO2 max</div><div class="pcol__big">700–1 700</div><ul><li><span>Emirates SportsMED</span><b>1 000</b></li><li><span>Wolfi’s Performance Center</span><b>999</b></li><li><span>King’s College Hospital, акция</span><b>700 вместо 1 500</b></li><li><span>Polyclinic, CPET, акция</span><b>850 вместо 1 700</b></li></ul></div>
+          <div class="pcol  rv" style="--d:2"><div class="pcol__k">Тест VO2 max</div><div class="pcol__big">999–1 700</div><ul><li><span>Emirates SportsMED</span><b>1 000</b></li><li><span>Wolfi’s Performance Center</span><b>999</b></li><li><span>King’s College Hospital</span><b>1 500</b></li><li><span>Polyclinic, полный CPET</span><b>1 700</b></li></ul></div>
           <div class="pcol  rv" style="--d:3"><div class="pcol__k">Анализ движения</div><div class="pcol__big">до 2 000</div><ul><li><span>Emirates SportsMED: консультация + походка + VO2 max</span><b>1 500</b></li><li><span>Emirates SportsMED: оценка походки ребёнка 10+</span><b>2 000</b></li><li><span>Приём специалиста по походке (Doctify)</span><b>до 700</b></li></ul></div>
           <div class="pcol pcol--accent rv" style="--d:4"><div class="pcol__k">Индивидуальные стельки</div><div class="pcol__big">575–1 500+</div><ul><li><span>DISC: 3D-печатные стельки</span><b>от 1 500</b></li><li><span>Rootfoot: термоформуемые</span><b>575</b></li><li><span>Готовые стельки в аптеке</span><b>45–100</b></li></ul></div>
           <div class="pcol pcol--dark rv" style="--d:5"><div class="pcol__k">Программы долголетия</div><div class="pcol__big">1 000–32 500</div><ul><li><span>Sequoia Clinic: обследования</span><b>999–13 999</b></li><li><span>Endocare: программа на 3 месяца</span><b>3 990–8 990</b></li><li><span>King’s College: программа на 3–6 месяцев</span><b>17 500–32 500</b></li></ul></div>
         </div>
-        <div class="insight rv" style="--d:6"><span class="insight__k">Вывод</span>Разовый тест стоит 700–1 500 AED, а программа долголетия — в 10–20 раз дороже. Пакетов, где в программу встроены биомеханика и повторные замеры, на рынке почти нет: деньги — в программе, а не в разовом тесте.</div>
+        <div class="insight rv" style="--d:6"><span class="insight__k">Вывод</span>Разовый тест стоит 1 000–1 700 AED, а программа долголетия — в 10–20 раз дороже. Пакетов, где в программу встроены биомеханика и повторные замеры, на рынке почти нет: деньги — в программе, а не в разовом тесте.</div>
       </div>
-      <div class="foot sans"><span>Источники: сайты Emirates Hospitals, King’s College Hospital Dubai, Polyclinic, Wolfi’s, DISC, Doctify, Khaleej Times</span><span>Цены на дату проверки, часть — акционные</span></div>
+      <div class="foot sans"><span>Источники: сайты Emirates Hospitals, King’s College Hospital Dubai, Polyclinic, Wolfi’s, DISC, Doctify, Khaleej Times</span><span>Цены на дату проверки, без учёта акций</span></div>
 
-      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">В ОАЭ уже платят за похожие услуги — и платят больше всего за программы, а не за разовые тесты.</div><ul><li>Пройди слева направо: VO2 max 700–1 700, анализ движения до 2 000, стельки 575–1 500+, программы долголетия до 32 500 AED.</li><li>Оговорись: цены с сайтов клиник на дату проверки, часть из них акционные.</li><li>Главная мысль: разовый тест — входной билет, а деньги в программе с повторными замерами. Пакетов с биомеханикой внутри программы почти нет.</li></ul><div class="n-tr">Переход: «Теперь посмотрим, где проект на карте рынка.»</div></aside>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">В ОАЭ уже платят за похожие услуги — и платят больше всего за программы, а не за разовые тесты.</div><ul><li>Пройди слева направо: VO2 max 999–1 700, анализ движения до 2 000, стельки 575–1 500+, программы долголетия до 32 500 AED.</li><li>Оговорись: цены с сайтов клиник на дату проверки, акционные цены не учитывались.</li><li>Главная мысль: разовый тест — входной билет, а деньги в программе с повторными замерами. Пакетов с биомеханикой внутри программы почти нет.</li></ul><div class="n-tr">Переход: «Теперь посмотрим, где проект на карте рынка.»</div></aside>
     </section>
     <!-- 26 -->
     <section class="slide " data-title="Карта позиционирования">
@@ -1792,10 +1817,10 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <div class="body sans">
         <div class="pos-wrap">
           <div class="pos rv" style="--d:2">
-            <div class="pos__axis pos__axis--y"><span>Измеряют движение ↑</span><span>Измеряют анализы крови</span></div>
+            <div class="pos__axis pos__axis--y"><span>Диагностика движения ↑</span><span>Лабораторные анализы</span></div>
             <div class="pos__grid">
-              <div class="pos__q"><b>Спортивная медицина</b><small>Измеряют движение, но разово: тест и отчёт без повторных замеров</small><div class="pos__chips"><i>DISC</i><i>Emirates SportsMED</i><i>UPANDRUNNING</i><i>Valiant</i></div></div>
-              <div class="pos__q pos__q--us"><span class="pos__tag">Свободная ниша</span><strong>Предлагаемая платформа</strong><small>Измеряет движение и повторяет замеры каждые 3–6 месяцев, плюс стельки</small><div class="pos__chips"><i class="us">Проект</i></div></div>
+              <div class="pos__q"><b>Спортивная медицина</b><small>Диагностика движения, но разовая: тест и отчёт без повторных замеров</small><div class="pos__chips"><i>DISC</i><i>Emirates SportsMED</i><i>UPANDRUNNING</i><i>Valiant</i></div></div>
+              <div class="pos__q pos__q--us"><span class="pos__tag">Свободная ниша</span><strong>Предлагаемая платформа</strong><small>Диагностика движения с повторными замерами каждые 3–6 месяцев, плюс стельки</small><div class="pos__chips"><i class="us">Проект</i></div></div>
               <div class="pos__q"><b>Лаборатории и капельницы</b><small>Разовые анализы и процедуры</small><div class="pos__chips"><i>Домашние тесты</i><i>IV-лаунжи</i></div></div>
               <div class="pos__q"><b>Longevity-клиники</b><small>Программы с повторными визитами, но почти без инструментальной биомеханики</small><div class="pos__chips"><i>King’s College</i><i>Longevium</i><i>Sequoia</i><i>Endocare</i></div></div>
             </div>
