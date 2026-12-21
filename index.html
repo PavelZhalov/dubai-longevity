@@ -558,6 +558,9 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .slide.is-active .eq-svg--gait .fp--a .fp__glow{animation:fpGlow 3s ease-in-out 2.2s infinite}
 .slide.is-active .eq-svg--gait .fp--b .fp__glow{animation:fpGlow 3s ease-in-out 3.7s infinite}
 @keyframes fpGlow{0%,100%{opacity:0}10%{opacity:.55}40%{opacity:0}}
+.slide .reg--line{display:flex;gap:24px;align-items:center;margin-top:18px}
+.slide .reg--line .kicker{white-space:nowrap;margin:0}
+.slide .reg--line p{margin:0}
 /* padel */
 .padel{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;flex:1}
 .padel-stats{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
@@ -1848,15 +1851,11 @@ body.show-notes-ui .btn--notes{display:inline-block}
       </div>
       <div class="body sans">
         <div class="phases"><article class="phase rv" style="--d:2"><div class="phase__n">Фаза 1</div><h3>Диагностическое ядро</h3><ul class="ticks"><li>Силовые платформы и тест прыжка</li><li>Педобарография и стабилометрия</li><li>Сенсорный корт</li><li>Пилот с 1–2 падел-клубами</li></ul></article><article class="phase rv" style="--d:3"><div class="phase__n">Фаза 2</div><h3>Стельки и биомеханика</h3><ul class="ticks"><li>3D-скан стопы + динамическое давление</li><li>Партнёрское, затем своё производство</li><li>Анализ походки с видео</li></ul></article><article class="phase rv" style="--d:4"><div class="phase__n">Фаза 3</div><h3>Клиника и longevity</h3><ul class="ticks"><li>CPET и полный паспорт здоровья</li><li>Маршруты с врачами медцентра</li><li>Программы healthspan с калибровкой</li></ul></article></div>
-        <div class="turnkey rv" style="--d:5"><div class="turnkey__h"><div class="kicker">Сенсорный корт «под ключ»</div><span>с партнёром ИТС</span></div><div class="turnkey__steps"><div><b><em>1</em>Поставка и монтаж</b><span>площадка 42 м², 33 модуля, датчики, экраны и терминал</span></div><div><b><em>2</em>Пусконаладка</b><span>калибровка датчиков, подключение ПО, пробные сессии</span></div><div><b><em>3</em>Обучение</b><span>команда центра осваивает платформу и протоколы</span></div><div><b><em>4</em>Поддержка</b><span>онлайн-консультации и оперативная диагностика</span></div></div></div>
-        <div class="grid-2">
-          <div class="reg rv" style="--d:6"><div class="kicker">Регуляторика</div><p>Медицинская часть — по лицензии DHA. С 2026 года longevity-услуги в Дубае требуют авторизации DLA. Конфигурацию лицензий прорабатываем с юристом до запуска.</p></div>
-          <div class="reg reg--accent rv" style="--d:7"><div class="kicker">Метрология и данные</div><p>Ежедневное обнуление, журналы калибровки, единый формат паспорта. Без этого повторный замер нельзя сравнить с базовым.</p></div>
-        </div>
+        <div class="reg reg--line rv" style="--d:6"><div class="kicker">Лицензии и стандарты</div><p>Медицинская часть — по лицензии DHA, longevity-услуги — с авторизацией DLA. Единые протоколы калибровки, чтобы повторный замер сравнивался с базовым.</p></div>
       </div>
       <div class="foot sans"><span>Финансовая модель — отдельным документом</span><span>Каждая фаза окупает следующую по мере загрузки</span></div>
 
-      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Поэтапный запуск снижает риск: каждая фаза окупает следующую.</div><ul><li>Фаза 1 — диагностическое ядро и пилот с 1–2 падел-клубами.</li><li>Фаза 2 — стельки и анализ походки. Фаза 3 — CPET и маршруты с врачами.</li><li>Сенсорный корт ставим под ключ с партнёром ИТС: поставка и монтаж, пусконаладка, обучение команды, поддержка. Риск внедрения на стороне поставщика.</li><li>Регуляторика: медицинская часть по лицензии DHA, longevity-услуги требуют авторизации DLA — прорабатываем с юристом до запуска.</li><li>Финансовую модель предложи показать отдельной встречей.</li></ul><div class="n-tr">Переход: «И последнее.»</div></aside>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Поэтапный запуск снижает риск: каждая фаза окупает следующую.</div><ul><li>Фаза 1 — диагностическое ядро и пилот с 1–2 падел-клубами.</li><li>Фаза 2 — стельки и анализ походки. Фаза 3 — CPET и маршруты с врачами.</li><li>Если спросят про внедрение: сенсорный корт можно поставить под ключ с партнёром ИТС: поставка и монтаж, пусконаладка, обучение команды, поддержка. Риск внедрения на стороне поставщика.</li><li>Регуляторика: медицинская часть по лицензии DHA, longevity-услуги требуют авторизации DLA — конфигурацию лицензий прорабатывают с юристом до запуска. Метрология: ежедневное обнуление и журналы калибровки, иначе повторный замер нельзя сравнить с базовым.</li><li>Финансовую модель предложи показать отдельной встречей.</li></ul><div class="n-tr">Переход: «И последнее.»</div></aside>
     </section>
     <!-- 28 -->
     <section class="slide slide--cover slide--final" data-title="Формула вечного движения">
