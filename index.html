@@ -1294,6 +1294,8 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <div class="body sans">
         <div class="vendor-tabs rv" style="--d:2" role="tablist">
           <button type="button" class="vendor-tab is-active" data-vendor="its">Сенсорный корт ИТС</button>
+          <button type="button" class="vendor-tab" data-vendor="gs">Global Speed · FC Bayern</button>
+          <button type="button" class="vendor-tab" data-vendor="mocap">Захват движения</button>
           <button type="button" class="vendor-tab" data-vendor="tekscan">Стопа и сканер (2024)</button>
           <button type="button" class="vendor-tab" data-vendor="delsys">Delsys Trigno (2025)</button>
           <button type="button" class="vendor-tab" data-vendor="cases">Силовые платформы (2026)</button>
@@ -1869,7 +1871,9 @@ body.show-notes-ui .btn--notes{display:inline-block}
 
   // vendors video
   const vendorData = {
-    its: { video: true, kicker: 'ИТС · Сенсорная платформа', title: 'Сенсорный корт в работе', desc: 'Платформа в футбольном клубе: тесты реакции, смены направления и прыжка, тренировка команды и отзыв тренера. 1,5 минуты.', url: 'https://biom.company-its.com/', btn: 'Сайт ИТС' },
+    gs: { video: 'gs.mp4', poster: 'gs_poster.jpg', kicker: 'GlobalSpeed · SpeedCourt', title: 'Тесты игроков FC Bayern', desc: 'Тесты реакции и скорости на сенсорной площадке SpeedCourt от немецкой GlobalSpeed в тренировочном центре FC Bayern Munich. Около минуты.', url: '', btn: '' },
+    mocap: { embed: 'https://www.youtube.com/embed/K4QNpEcCZQ8', kicker: 'Захват движения', title: 'Захват движения в работе', desc: 'Как система захвата движения записывает движение человека и превращает его в 3D-модель.', url: 'https://www.youtube.com/watch?v=K4QNpEcCZQ8', btn: 'Открыть на YouTube' },
+    its: { video: 'court.mp4', poster: 'court_video.jpg', kicker: 'ИТС · Сенсорная платформа', title: 'Сенсорный корт в работе', desc: 'Платформа в футбольном клубе: тесты реакции, смены направления и прыжка, тренировка команды и отзыв тренера. 1,5 минуты.', url: 'https://biom.company-its.com/', btn: 'Сайт ИТС' },
     tekscan: { embed: 'https://www.youtube.com/embed/utDbwpLrG6g', kicker: 'Опора и стопа · 2024', title: 'X5 Foot Scanner & Insoles (2024)', desc: 'Короткий ролик сканирования стопы и кастомизации стелек (временная замена для Tekscan).', url: 'https://www.youtube.com/watch?v=utDbwpLrG6g', btn: 'Открыть на YouTube' },
     delsys: { embed: 'https://www.youtube.com/embed/DkBTB5Xu7Cc', kicker: 'Delsys · 2025', title: 'Delsys Trigno Discover 2.0 (2025)', desc: 'Работа беспроводной ЭМГ-системы и настройка сенсоров.', url: 'https://www.youtube.com/watch?v=DkBTB5Xu7Cc', btn: 'Открыть на YouTube' },
     cases: { embed: 'https://www.youtube.com/embed/qV2L2h0YP0s', kicker: 'Силовые платформы · 2026', title: 'PlateMate Force Plates (2026)', desc: 'Сверхкороткая демонстрация силовых платформ в зале (11 сек).', url: 'https://www.youtube.com/watch?v=qV2L2h0YP0s', btn: 'Открыть на YouTube' }
@@ -1879,10 +1883,10 @@ body.show-notes-ui .btn--notes{display:inline-block}
     const it = vendorData[tab.dataset.vendor]; if (!it) return;
     document.querySelectorAll('.vendor-tab').forEach(t => t.classList.toggle('is-active', t === tab));
     const vv = $('vendorVideo');
-    if (it.video) { frame.removeAttribute('src'); frame.dataset.src = ''; frame.hidden = true; vv.hidden = false; }
+    if (it.video) { frame.removeAttribute('src'); frame.dataset.src = ''; frame.hidden = true; vv.hidden = false; if (!vv.src.endsWith(it.video)) { vv.pause(); vv.src = it.video; vv.poster = it.poster || ''; } }
     else { vv.pause(); vv.hidden = true; frame.hidden = false; frame.src = it.embed; frame.dataset.src = it.embed; }
     $('vendorKicker').textContent = it.kicker; $('vendorTitle').textContent = it.title; $('vendorDesc').textContent = it.desc;
-    $('vendorExtraLinks').innerHTML = `<a class="btn" href="${it.url}" target="_blank" rel="noopener">${it.btn}</a>`;
+    $('vendorExtraLinks').innerHTML = it.url ? `<a class="btn" href="${it.url}" target="_blank" rel="noopener">${it.btn}</a>` : '';
   }));
 
   // slide 13 -> video slide
