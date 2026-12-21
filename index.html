@@ -387,6 +387,35 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .turnkey__steps em{font-style:normal;font-size:11px;font-weight:700;color:var(--sand)}
 .turnkey__steps span{font-size:11.5px;line-height:1.3;color:var(--text-muted)}
 @media (max-width:860px){.turnkey{grid-template-columns:1fr}.turnkey__steps{grid-template-columns:1fr 1fr}}
+
+/* slide 3 formula columns */
+.fgrid{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr;align-items:stretch;margin:auto 0}
+.fcol{display:grid;grid-template-rows:auto 1fr;border-radius:16px;overflow:hidden;border:1px solid var(--hairline);background:var(--bg-paper);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.fcol:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(44,36,30,.12)}
+.fcol__top{background:var(--chocolate);padding:30px 18px 26px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.fcol__k{font-family:"Cormorant Garamond",Georgia,serif;font-size:36px;line-height:1;color:#f3ede2}
+.fcol__v{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#bfb4a2}
+.fcol__body{padding:26px 22px 30px;display:flex;flex-direction:column;gap:14px}
+.fcol__head{display:flex;align-items:center;gap:10px}
+.fcol__ic{width:36px;height:36px;border-radius:10px;background:var(--bg-card);border:1px solid var(--hairline);display:grid;place-items:center;flex:none}
+.fcol__ic svg{width:19px;height:19px;fill:none;stroke:var(--sage);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fcol__tag{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+.fcol h3{margin:0;font-size:22px;font-weight:600;line-height:1.25;color:var(--espresso)}
+.fcol p{margin:0;font-size:16.5px;line-height:1.55;color:var(--text-muted)}
+.fcol--hl{border-color:#8fb3a0;box-shadow:0 0 0 1px #8fb3a0 inset}
+.fcol--hl .fcol__top{background:#2f4a3f}.fcol--hl .fcol__k{color:#cfe3d6}.fcol--hl .fcol__tag{color:#2d6b55}
+.fcol--hl .fcol__body{background:#eef3ef}
+.fcol--res{border-color:var(--sand)}
+.fcol--res .fcol__top{background:linear-gradient(135deg,#3a2f25,#5a4733)}.fcol--res .fcol__k{color:#f0dfbf}.fcol--res .fcol__tag{color:#8a6a3d}
+.fcol--res .fcol__body{background:#f4ece0}
+.fcol--res .fcol__ic svg{stroke:#8a6a3d}
+.fop{align-self:start;margin-top:42px;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;line-height:1;color:var(--sand)}
+@media (max-width:860px){.fgrid{grid-template-columns:1fr;row-gap:4px}.fop{margin:0;font-size:28px}.fcol__k{font-size:28px}.fcol h3{font-size:18px}.fcol p{font-size:14px}}
+/* slide 4 facts */
+.fact__txt{font-size:15.5px;line-height:1.5}
+.fact__lbl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
+.fact__lab{font-size:12px;line-height:1.4;color:#cfe3d6;background:rgba(168,197,180,.1);border:1px solid rgba(168,197,180,.22);border-radius:8px;padding:7px 9px}
+.fact__lab b{font-weight:600;color:#a8c5b4}
 /* padel */
 .padel{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;flex:1}
 .padel-stats{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
@@ -480,7 +509,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .body--fill .formula{padding:26px 24px}
 .facts .fact{justify-content:space-between;padding:24px 18px 16px}
 .body--fill .fact__num{font-size:clamp(40px,4.2vw,64px)}
-.body--fill .fact__txt{font-size:14.5px}
+.body--fill .fact__txt{font-size:16.5px;line-height:1.5}
 .pillar__eq{display:flex;flex-wrap:wrap;gap:6px}
 .pillar__eq span{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--accent-line);color:var(--espresso);background:var(--bg-card)}
 .pillar--dark .pillar__eq span{background:transparent;color:#dbe7df;border-color:rgba(168,197,180,.45)}
@@ -700,40 +729,24 @@ body.show-notes-ui .btn--notes{display:inline-block}
         <div>
           <div class="kicker sans rv" style="--d:0">03 · Концепция</div>
           <h2 class="title rv" style="--d:1">Longevity — это не только анализы</h2>
-          <p class="sub sans rv" style="--d:2">Большинство клиник работают с «топливом». Мы добавляем «шасси» и замыкаем контур</p>
+          <p class="sub sans rv" style="--d:2">Клиники работают с «топливом» организма. Мы добавляем «шасси» — движение — и замыкаем контур повторными замерами</p>
         </div>
         <span class="badge sans">03 / 26</span>
       </div>
       <div class="body sans body--fill">
-        <div class="formula rv" style="--d:2">
-          <div class="formula__part"><span class="formula__k">Биохимия</span><span class="formula__v">ресурс</span></div>
-          <span class="formula__op">+</span>
-          <div class="formula__part formula__part--hl"><span class="formula__k">Биомеханика</span><span class="formula__v">движение</span></div>
-          <span class="formula__op">+</span>
-          <div class="formula__part"><span class="formula__k">Калибровка</span><span class="formula__v">повторный замер</span></div>
-          <span class="formula__op">=</span>
-          <div class="formula__part formula__part--res"><span class="formula__k">Healthspan</span><span class="formula__v">годы активной жизни</span></div>
-        </div>
-        <div class="grid-3">
-          <article class="card rv" style="--d:3">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/></svg></div>
-            <div class="kicker">Топливная система</div>
-            <h3>Кровь, гормоны, сон</h3>
-            <p>Анализы, капельницы и пептиды — то, на чём сегодня строится большинство longevity-клиник.</p>
-          </article>
-          <article class="card card--accent rv" style="--d:4">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6m0 0-3 7m3-7 3 7M7 10l5-2 5 2"/></svg></div>
-            <div class="kicker">Шасси</div>
-            <h3>Опора, сила, реакция</h3>
-            <p>Как тело держит нагрузку, равновесие и скорость в 40, 60 и 80 лет. Это измеряют силовые платформы, датчики давления и газоанализ.</p>
-          </article>
-          <article class="card card--dark rv" style="--d:5">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg></div>
-            <div class="kicker">Контур</div>
-            <h3>Измерить → изменить → проверить</h3>
-            <p>Возраст не остановить, но траекторию можно менять. Повторный замер каждые 3–6 месяцев показывает, работает ли программа.</p>
-          </article>
-        </div>
+        <div class="fgrid"><div class="fcol fcol--base rv" style="--d:2">
+            <div class="fcol__top"><span class="fcol__k">Биохимия</span><span class="fcol__v">ресурс организма</span></div>
+            <div class="fcol__body"><div class="fcol__head"><span class="fcol__ic"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/></svg></span><span class="fcol__tag">Есть почти у всех</span></div><h3>Кровь, гормоны, сон</h3><p>Анализы, капельницы, пептиды. На этом сегодня строится большинство longevity-клиник.</p></div>
+          </div><div class="fop rv" style="--d:2">+</div><div class="fcol fcol--hl rv" style="--d:3">
+            <div class="fcol__top"><span class="fcol__k">Биомеханика</span><span class="fcol__v">движение</span></div>
+            <div class="fcol__body"><div class="fcol__head"><span class="fcol__ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6m0 0-3 7m3-7 3 7M7 10l5-2 5 2"/></svg></span><span class="fcol__tag">Наш фокус</span></div><h3>Опора, сила, реакция</h3><p>Как тело держит нагрузку, баланс и скорость в 40, 60 и 80 лет. Это измеряют силовые платформы, датчики давления и газоанализ.</p></div>
+          </div><div class="fop rv" style="--d:3">+</div><div class="fcol fcol--base rv" style="--d:4">
+            <div class="fcol__top"><span class="fcol__k">Калибровка</span><span class="fcol__v">повторный замер</span></div>
+            <div class="fcol__body"><div class="fcol__head"><span class="fcol__ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg></span><span class="fcol__tag">Замыкает контур</span></div><h3>Измерить → изменить → проверить</h3><p>Повторный замер раз в 3–6 месяцев показывает, работает ли программа, и подсказывает, что поправить.</p></div>
+          </div><div class="fop rv" style="--d:4">=</div><div class="fcol fcol--res rv" style="--d:5">
+            <div class="fcol__top"><span class="fcol__k">Healthspan</span><span class="fcol__v">годы активной жизни</span></div>
+            <div class="fcol__body"><div class="fcol__head"><span class="fcol__ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></span><span class="fcol__tag">Результат</span></div><h3>Больше лет без ограничений</h3><p>Возраст не остановить, но траекторию можно изменить: дольше ходить, двигаться и жить без боли.</p></div>
+          </div></div>
       </div>
       <div class="foot sans"><span>Синергия слоёв</span><span>Дополняем медицинский центр, а не конкурируем с ним</span></div>
 
@@ -745,29 +758,39 @@ body.show-notes-ui .btn--notes{display:inline-block}
         <div>
           <div class="kicker sans rv" style="--d:0">04 · Доказательная база</div>
           <h2 class="title rv" style="--d:1">Пять цифр, которые меняют взгляд на долголетие</h2>
-          <p class="sub sans rv" style="--d:2">Движение предсказывает продолжительность жизни не хуже анализов — и его можно тренировать</p>
+          <p class="sub sans rv" style="--d:2">Показатели движения предсказывают продолжительность жизни не хуже анализов — и их можно тренировать</p>
         </div>
         <span class="badge sans">04 / 26</span>
       </div>
       <div class="body sans body--fill"><div class="facts"><article class="fact rv" style="--d:2">
             <div class="fact__num">−<span data-count="12">0</span>%</div>
-            <p class="fact__txt">риска смерти на каждые +0,1 м/с скорости ходьбы</p>
+            <div class="fact__lbl">Скорость ходьбы</div>
+            <p class="fact__txt">Чем быстрее ходит человек старше 65, тем ниже риск смерти: каждые +0,1 м/с — на 12% меньше</p>
+            <div class="fact__lab"><b>Измеряем:</b> дорожка силовых платформ</div>
             <div class="fact__src">Studenski et al., JAMA 2011 · 34 485 человек 65+</div>
           </article><article class="fact rv" style="--d:3">
             <div class="fact__num">+<span data-count="16">0</span>%</div>
-            <p class="fact__txt">риска смерти на каждые −5 кг силы хвата. Предсказывает лучше, чем систолическое давление</p>
+            <div class="fact__lbl">Сила хвата</div>
+            <p class="fact__txt">Если кисть слабее на 5 кг, риск смерти выше на 16%. Этот простой тест предсказывает риск точнее, чем верхнее давление</p>
+            <div class="fact__lab"><b>Измеряем:</b> кистевой динамометр</div>
             <div class="fact__src">PURE, The Lancet 2015 · 139 691 человек, 17 стран</div>
           </article><article class="fact rv" style="--d:4">
             <div class="fact__num">×<span data-count="5">0</span></div>
-            <p class="fact__txt">выше смертность при низкой кардиореспираторной форме против элитной. Верхнего предела пользы не найдено</p>
+            <div class="fact__lbl">Выносливость</div>
+            <p class="fact__txt">У самых невыносливых смертность в 5 раз выше, чем у самых тренированных. Чем лучше форма, тем ниже риск — потолка нет</p>
+            <div class="fact__lab"><b>Измеряем:</b> спироэргометрия (CPET)</div>
             <div class="fact__src">Mandsager et al., JAMA Netw Open 2018 · 122 007 пациентов</div>
           </article><article class="fact rv" style="--d:5">
-            <div class="fact__num"><span data-count="3">0</span>–<span data-count="4">0</span>%</div>
-            <p class="fact__txt">в год теряет мышечная мощность после 40 лет. Сила — лишь 1–2% в год</p>
-            <div class="fact__src">Обзор в Eur J Appl Physiol 2014 (Macaluso &amp; De Vito, Kostka)</div>
+            <div class="fact__num"><span data-count="3.5" data-dec="1">0</span>%</div>
+            <div class="fact__lbl">Мощность ног</div>
+            <p class="fact__txt">Столько мощности ноги теряют каждый год после 65 лет. Сила уходит вдвое медленнее — 1–2% в год</p>
+            <div class="fact__lab"><b>Измеряем:</b> тест прыжка на платформе</div>
+            <div class="fact__src">Skelton et al., Age and Ageing 1994 · люди 65–89 лет</div>
           </article><article class="fact rv" style="--d:6">
             <div class="fact__num"><span data-count="684000" data-fmt="space">0</span></div>
-            <p class="fact__txt">смертей от падений в мире ежегодно. Ещё 37,3 млн падений требуют медпомощи</p>
+            <div class="fact__lbl">Падения</div>
+            <p class="fact__txt">Столько людей в мире ежегодно погибают при падениях. Ещё 37,3 млн падений в год требуют медпомощи</p>
+            <div class="fact__lab"><b>Измеряем:</b> стабилометрия и сенсорный корт</div>
             <div class="fact__src">ВОЗ, информационный бюллетень «Falls»</div>
           </article></div></div>
       <div class="foot sans"><span>Все цифры — из рецензируемых исследований и данных ВОЗ</span><span>Каждую из этих метрик измеряет оборудование лаборатории</span></div>
@@ -832,7 +855,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
       </div>
       <div class="foot sans"><span>Ориентир из исследований: сила −1–2% в год, мощность −3–4% в год после 40</span><span>Качественная схема, не диагноз</span></div>
 
-      <aside class="notes" hidden><div class="n-time">1–1,5 мин</div><div class="n-key">Мощность уходит раньше силы — именно она защищает от падений.</div><ul><li>Интерактив: нажми пресеты 32 → 45 → 60 → 75 и покажи, как растёт разрыв.</li><li>Уточни термин: мощность — это сила × скорость, то есть как быстро мышцы развивают усилие. Не скорость ходьбы и не время реакции на сигнал.</li><li>Сила теряется на 1–2% в год, мощность — на 3–4% после 40. Поэтому человек «вроде сильный», но не успевает поймать равновесие.</li><li>Зелёная линия — эффект тренировки: разрыв можно сокращать.</li><li>Справа три подсказки меняются с возрастом: что происходит, на что обратить внимание, что даёт тренировка. Точных значений на слайде нет специально — это схема направления, цифры из исследований были на слайде 4.</li></ul><div class="n-tr">Переход: «Как мы это упаковываем в бизнес.»</div></aside>
+      <aside class="notes" hidden><div class="n-time">1–1,5 мин</div><div class="n-key">Мощность уходит раньше силы — именно она защищает от падений.</div><ul><li>Интерактив: нажми пресеты 32 → 45 → 60 → 75 и покажи, как растёт разрыв.</li><li>Уточни термин: мощность — это сила × скорость, то есть как быстро мышцы развивают усилие. Не скорость ходьбы и не время реакции на сигнал.</li><li>После 65 лет сила теряется на 1–2% в год, а мощность ног — примерно на 3,5% (Skelton, 1994). Поэтому человек «вроде сильный», но не успевает поймать равновесие.</li><li>Зелёная линия — эффект тренировки: разрыв можно сокращать.</li><li>Справа три подсказки меняются с возрастом: что происходит, на что обратить внимание, что даёт тренировка. Точных значений на слайде нет специально — это схема направления, цифры из исследований были на слайде 4.</li></ul><div class="n-tr">Переход: «Как мы это упаковываем в бизнес.»</div></aside>
     </section>
     <!-- 06 -->
     <section class="slide " data-title="Платформа: три направления">
@@ -850,7 +873,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
             <div class="pillar__num">01</div>
             <h3>Спортивная диагностика и физическая форма</h3>
             <p>Силовые платформы, реактивные сенсорные корты, спироэргометрия. Профиль мощности, реакции и выносливости.</p>
-            <div class="pillar__eq"><span>Силовые платформы</span><span>Сенсорный корт</span><span>CPET</span></div><div class="pillar__who">Для кого: спортивные клубы, падел, активные любители спорта 30–55</div>
+            <div class="pillar__eq"><span>Силовые платформы</span><span>Сенсорный корт</span><span>CPET</span></div><div class="pillar__who">Для кого: спортивные клубы, падел, активные любители спорта 30–60</div>
           </article>
           <article class="pillar pillar--accent rv" style="--d:3">
             <div class="pillar__num">02</div>
