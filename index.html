@@ -517,6 +517,18 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .pos__tag{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--sage);padding:4px 9px;border-radius:999px}
 .pos__q--us{box-shadow:inset 0 0 0 2px var(--sage)}
 .slide.is-active .pos__chips i.us{animation:usPulse 2.2s ease-in-out infinite}
+
+.slide .padel{grid-template-columns:.62fr 1.38fr}
+.slide .padel .stat--light .stat__num{font-size:44px}
+.slide .padel-offer{justify-content:flex-start;padding:24px 26px;gap:12px}
+@media (max-width:860px){.slide .padel{grid-template-columns:1fr}}
+.peqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.peq{display:flex;gap:10px;background:rgba(250,248,244,.05);border:1px solid rgba(250,248,244,.12);border-radius:12px;padding:14px}
+.peq>b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:#2a221c;font-size:13px}
+.peq h4{margin:0 0 6px;font-size:15px;font-weight:600;color:#f6f1e7;line-height:1.25}
+.peq p{margin:0 0 8px;font-size:12.5px;line-height:1.45;color:#d6cec0}
+.peq span{font-size:11px;font-weight:600;letter-spacing:.04em;color:#a8c5b4}
+.battery em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--sand);align-self:center;margin-right:4px}
 /* padel */
 .padel{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;flex:1}
 .padel-stats{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
@@ -1475,12 +1487,12 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Клиент возвращается за следующим замером — это и есть бизнес-модель.</div><ul><li>День 0 — базовый замер, 12 недель — курс, месяц 3 — повторный замер, далее калибровка каждые 3–6 месяцев.</li><li>Покажи пример паспорта: было → стало. Оговорись, что значения иллюстративные.</li><li>Главный тезис внизу: анализы крови не измеряют нагрузочный резерв, опору и реакцию — эту часть закрываем мы.</li></ul><div class="n-tr">Переход: «Откуда возьмём первых клиентов.»</div></aside>
     </section>
     <!-- 17 -->
-    <section class="slide " data-title="Падел — канал привлечения">
+    <section class="slide " data-title="Старт с падел-клуба">
       <div class="head">
         <div>
           <div class="kicker sans rv" style="--d:0">17 · Канал</div>
-          <h2 class="title rv" style="--d:1">Падел — быстрый вход к активной аудитории</h2>
-          <p class="sub sans rv" style="--d:2">Один из каналов привлечения, а не весь проект</p>
+          <h2 class="title rv" style="--d:1">Старт с падел-клуба</h2>
+          <p class="sub sans rv" style="--d:2">Пилот с минимальными вложениями: активная аудитория 30–60 уже собрана в одном месте</p>
         </div>
         <span class="badge sans">17 / 27</span>
       </div>
@@ -1492,19 +1504,17 @@ body.show-notes-ui .btn--notes{display:inline-block}
             <div class="stat stat--light rv" style="--d:4"><div class="stat__num">1 / <span data-count="10000" data-fmt="space">0</span></div><div class="stat__txt">корт на жителей: у ОАЭ одна из лучших плотностей в Азии (FIP)</div></div>
           </div>
           <div class="padel-offer rv" style="--d:5">
-            <div class="kicker">Что предлагаем клубу</div>
-            <h3>Скрининг-батарея за 20 минут</h3>
-            <div class="battery">
-              <span>Прыжок и RSI</span><span>Асимметрия ног</span><span>Реакция на свет</span><span>Баланс на одной ноге</span><span>Карта стопы</span>
-            </div>
-            <p>Клуб получает сервис для членов и турниров, игрок — понятный отчёт и план, центр — поток клиентов в лабораторию и на стельки.</p>
+            <div class="kicker">Что ставим в клуб в первую очередь</div>
+            <div class="peqs"><div class="peq"><b>1</b><div><h4>Сенсорный корт</h4><p>Реакция, смена направления, первый шаг — ровно то, что решает в паделе. Групповые тренировки в игровом формате дают регулярную выручку</p><span>ИТС · SpeedCourt</span></div></div><div class="peq"><b>2</b><div><h4>Портативные силовые платформы</h4><p>Прыжок, RSI и асимметрия ног за 5 минут. Переносятся, не требуют лаборатории; основа для возврата после травм</p><span>VALD ForceDecks · мат ИТС</span></div></div><div class="peq"><b>3</b><div><h4>Скан стопы и карта давления</h4><p>Резкие остановки нагружают стопы, колени и спину. Замер ведёт к продаже индивидуальных стелек</p><span>педобарография → стельки</span></div></div></div>
+            <div class="battery"><em>Скрининг за 20 минут:</em><span>Прыжок и RSI</span><span>Асимметрия ног</span><span>Реакция</span><span>Баланс</span><span>Карта стопы</span></div>
+            <p>Клуб получает сервис для членов и турниров, игрок — отчёт и план, центр — поток клиентов в лабораторию и на стельки. CPET, захват движения и топография спины — следующим шагом, в медцентре.</p>
             <div class="padel-proof">Прецедент в Дубае: у DISC есть клиника прямо в падел-клубе Central Padel</div>
           </div>
         </div>
       </div>
       <div class="foot sans"><span>Источники: WAM (05.2025), FIP (03.2024)</span><span>Тот же подход — для беговых клубов, гольфа и фитнес-сетей</span></div>
 
-      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Падел — быстрый вход к активной аудитории, но не весь проект.</div><ul><li>Около 1 000 кортов в ОАЭ, на первом Dubai Premier Padel P1 было 24 000 зрителей.</li><li>Предложение клубу: 20-минутная скрининг-батарея — прыжок, асимметрия, реакция, баланс, стопа.</li><li>Подчеркни: это один из каналов. Тот же формат работает с беговыми клубами, гольфом, фитнес-сетями.</li></ul><div class="n-tr">Переход: «Кто в мире уже так работает.»</div></aside>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Начать можно с падел-клуба: аудитория уже собрана, вложения минимальные.</div><ul><li>Около 1 000 кортов в ОАЭ, на первом Dubai Premier Padel P1 было 24 000 зрителей.</li><li>В клуб в первую очередь ставим три вещи: сенсорный корт (реакция и смена направления — суть падела), портативные силовые платформы (прыжок и асимметрия за 5 минут) и скан стопы с картой давления (ведёт к стелькам).</li><li>Почему именно они: компактные, не требуют медицинской лицензии и лаборатории, дают и диагностику, и регулярные тренировки. CPET, захват движения и топография спины — следующий шаг, в медцентре.</li><li>Предложение клубу: 20-минутная скрининг-батарея — прыжок, асимметрия, реакция, баланс, стопа.</li><li>Подчеркни: это один из каналов. Тот же формат работает с беговыми клубами, гольфом, фитнес-сетями.</li></ul><div class="n-tr">Переход: «Кто в мире уже так работает.»</div></aside>
     </section>
     <!-- 18 -->
     <section class="slide " data-title="Мировые эталоны биомеханики">
