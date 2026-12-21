@@ -1293,11 +1293,11 @@ body.show-notes-ui .btn--notes{display:inline-block}
       </div>
       <div class="body sans">
         <div class="vendor-tabs rv" style="--d:2" role="tablist">
-          <button type="button" class="vendor-tab is-active" data-vendor="its">Сенсорный корт ИТС</button>
-          <button type="button" class="vendor-tab" data-vendor="gs">Global Speed · FC Bayern</button>
-          <button type="button" class="vendor-tab" data-vendor="mocap">Захват движения</button>
-          <button type="button" class="vendor-tab" data-vendor="theia">Без маркеров · Theia</button>
-          <button type="button" class="vendor-tab" data-vendor="vald">VALD ForceDecks</button>
+          <button type="button" class="vendor-tab is-active" data-vendor="its">Сенсорный корт · ИТС</button>
+          <button type="button" class="vendor-tab" data-vendor="gs">Сенсорный корт · FC Bayern</button>
+          <button type="button" class="vendor-tab" data-vendor="mocap">Маркерный захват движения</button>
+          <button type="button" class="vendor-tab" data-vendor="theia">Захват без маркеров</button>
+          <button type="button" class="vendor-tab" data-vendor="vald">Портативные силовые платформы</button>
           <button type="button" class="vendor-tab" data-vendor="vo2">Тест VO2 max</button>
         </div>
         <div class="vendor-stage rv" style="--d:3">
@@ -1873,9 +1873,9 @@ body.show-notes-ui .btn--notes{display:inline-block}
   const vendorData = {
     theia: { embed: 'https://www.youtube.com/embed/S_dUqepsJTY', kicker: 'Theia Markerless · 2021', title: 'Захват движения без маркеров', desc: 'Нейросеть строит 3D-модель тела по обычному видео с нескольких камер: на человека не нужно ничего клеить. История продукта — от университетского проекта до инструмента спортивных и клинических лабораторий.', url: 'https://www.youtube.com/watch?v=S_dUqepsJTY', btn: 'Открыть на YouTube' },
     vald: { embed: 'https://www.youtube.com/embed/qVrMJEFpIoY', kicker: 'VALD Performance · 2020', title: 'ForceDecks: двойная силовая платформа', desc: 'Портативные платформы измеряют силу и асимметрию ног в прыжках, приземлениях, приседаниях и толчках и анализируют результат в реальном времени. VALD использует DISC в Дубае.', url: 'https://www.youtube.com/watch?v=qVrMJEFpIoY', btn: 'Открыть на YouTube' },
-    vo2: { embed: 'https://www.youtube.com/embed/La3LF5h-jVA', kicker: 'American Medical Association · 2026', title: 'Тест VO2 max: что он значит', desc: 'Американская медицинская ассоциация объясняет, почему VO2 max — полезный показатель долголетия и кому стоит пройти тест.', url: 'https://www.youtube.com/watch?v=La3LF5h-jVA', btn: 'Открыть на YouTube' },
+    vo2: { embed: 'https://www.youtube.com/embed/La3LF5h-jVA', kicker: 'American Medical Association · 2026', title: 'Тест VO2 max: что он значит', desc: 'VO2 max — максимальное количество кислорода, которое организм способен использовать на пике нагрузки. Измеряют на беговой дорожке или велотренажёре в маске газоанализатора (спироэргометрия, CPET). Это один из самых сильных предикторов продолжительности жизни. Где применяют: спортивная медицина, кардиология и реабилитация, программы долголетия в премиальных клиниках. В ролике Американская медицинская ассоциация объясняет, что показывает тест и кому его стоит пройти.', url: 'https://www.youtube.com/watch?v=La3LF5h-jVA', btn: 'Открыть на YouTube' },
     gs: { video: 'gs.mp4', poster: 'gs_poster.jpg', kicker: 'GlobalSpeed · SpeedCourt', title: 'Тесты игроков FC Bayern', desc: 'Тесты реакции и скорости на сенсорной площадке SpeedCourt от немецкой GlobalSpeed в тренировочном центре FC Bayern Munich. Около минуты.', url: '', btn: '' },
-    mocap: { embed: 'https://www.youtube.com/embed/K4QNpEcCZQ8', kicker: 'Захват движения', title: 'Захват движения в работе', desc: 'Как система захвата движения записывает движение человека и превращает его в 3D-модель.', url: 'https://www.youtube.com/watch?v=K4QNpEcCZQ8', btn: 'Открыть на YouTube' },
+    mocap: { embed: 'https://www.youtube.com/embed/K4QNpEcCZQ8', kicker: 'Захват движения · маркеры', title: 'Маркерный захват движения', desc: 'Классический лабораторный метод: на тело клеят светоотражающие маркеры, инфракрасные камеры отслеживают их и восстанавливают движение каждого сустава в 3D.', url: 'https://www.youtube.com/watch?v=K4QNpEcCZQ8', btn: 'Открыть на YouTube' },
     its: { video: 'court.mp4', poster: 'court_video.jpg', kicker: 'ИТС · Сенсорная платформа', title: 'Сенсорный корт в работе', desc: 'Платформа в футбольном клубе: тесты реакции, смены направления и прыжка, тренировка команды и отзыв тренера. 1,5 минуты.', url: 'https://biom.company-its.com/', btn: 'Сайт ИТС' },
   };
   const frame = $('vendorFrame');
