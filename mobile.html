@@ -813,6 +813,13 @@ body.show-notes-ui .btn--notes{display:inline-block}
   .lab-pop{position:fixed;left:12px !important;right:12px;top:auto !important;bottom:76px;width:auto;max-width:none}
 }
 
+.slide .journey{gap:18px;padding-top:0}
+.slide .journey__line{display:none}
+.slide .jstep:not(:last-child)::after{content:"";position:absolute;left:8px;top:18px;bottom:-18px;width:2px;background:linear-gradient(180deg,var(--sage),var(--sand))}
+.slide .jstep{padding-top:0;padding-left:34px}
+.slide .jstep__dot{top:0;left:0;background:var(--bg-paper)}
+.slide .jstep h4{font-size:24px}
+
 .slide .c3p h3{font-size:17px}
 .slide .c3p h3 span{font-size:32px}
 .slide .c3p li b{font-size:15px}
