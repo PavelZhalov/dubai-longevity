@@ -416,6 +416,35 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .fact__lbl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
 .fact__lab{font-size:12px;line-height:1.4;color:#cfe3d6;background:rgba(168,197,180,.1);border:1px solid rgba(168,197,180,.22);border-radius:8px;padding:7px 9px}
 .fact__lab b{font-weight:600;color:#a8c5b4}
+
+/* slide 3 v3 */
+.c3{display:flex;flex-direction:column;gap:18px;flex:1;min-height:0}
+.c3__pair{display:grid;grid-template-columns:1fr 44px 1fr;align-items:stretch;flex:1;min-height:0}
+.c3__plus{align-self:center;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;line-height:1;color:var(--sand)}
+.c3p{border:1px solid var(--hairline);background:var(--bg-paper);border-radius:16px;padding:24px 28px 20px;display:flex;flex-direction:column;gap:16px}
+.c3p__tag{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.c3p h3{margin:0;display:flex;align-items:baseline;gap:12px;font-size:16px;font-weight:500;color:var(--text-muted)}
+.c3p h3 span{font-family:"Cormorant Garamond",Georgia,serif;font-size:40px;font-weight:500;line-height:1;color:var(--espresso)}
+.c3p ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0;flex:1;justify-content:space-around}
+.c3p li{position:relative;padding:9px 0 9px 18px;display:flex;flex-direction:column;gap:2px;border-bottom:1px dashed rgba(44,36,30,.1)}.c3p li:last-child{border-bottom:0}.c3p li b{font-size:17px;font-weight:600;color:var(--espresso)}.c3p li span{font-size:14.5px;color:var(--text-muted)}
+.c3p li::before{content:"";position:absolute;left:0;top:17px;width:7px;height:7px;border-radius:50%;background:var(--sand)}
+.c3p__q{padding-top:12px;border-top:1px solid var(--hairline);font-size:15px;color:var(--text-muted)}
+.c3p__q b{color:var(--espresso);font-weight:600}
+.c3p--ours{background:#eef3ef;border-color:#8fb3a0;box-shadow:0 0 0 1px #8fb3a0 inset}
+.c3p--ours .c3p__tag{color:#2d6b55}.c3p--ours h3 span{color:#24493c}.c3p--ours li::before{background:#2d7a62}.c3p--ours li{border-bottom-color:rgba(45,107,85,.15)}
+.c3loop{display:grid;grid-template-columns:96px 1fr auto 1fr auto 1fr auto 1.05fr;align-items:center;gap:12px;background:var(--chocolate);border-radius:16px;padding:20px 22px}
+.c3loop__lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;color:#bfb4a2}
+.c3s{display:flex;align-items:center;gap:10px}
+.c3s b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(214,190,150,.5);color:#e9dcc3;font-size:13px}
+.c3s div{display:flex;flex-direction:column;gap:2px}
+.c3s strong{font-size:17px;font-weight:600;color:#f3ede2}
+.c3s span{font-size:13.5px;line-height:1.3;color:#bfb4a2}
+.c3loop__arr{font-style:normal;color:var(--sand);font-size:20px}
+.c3loop__arr--eq{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px}
+.c3res{border:1px solid var(--sand);background:rgba(183,156,114,.16);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.c3res strong{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:500;line-height:1;color:#f0dfbf}
+.c3res span{font-size:12.5px;color:#d8c9ad}
+@media (max-width:860px){.c3__pair{grid-template-columns:1fr}.c3__plus{font-size:32px}.c3p ul{grid-template-columns:1fr}.c3loop{grid-template-columns:1fr}.c3loop__arr{transform:rotate(90deg);text-align:center}.c3loop__arr--eq{transform:none}}
 /* padel */
 .padel{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;flex:1}
 .padel-stats{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
@@ -724,33 +753,47 @@ body.show-notes-ui .btn--notes{display:inline-block}
       <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Рынок получает правила — это окно для тех, кто придёт с измеримым продуктом.</div><ul><li>10 июня 2026 года Дубай создал Dubai Longevity Authority — первый в мире профильный регулятор сектора.</li><li>Стратегия утверждена в сентябре: цель — рост сектора 31% в год и более 35 млрд дирхамов активности за 10 лет.</li><li>Важно для инвестора: без авторизации DLA longevity-услуги в Дубае вести нельзя. Сейчас DLA пишет лицензирование и минимальные стандарты — можно войти в рынок по новым правилам одним из первых. Регулятор будет требовать доказательности, а у нас всё в цифрах.</li><li>Если спросят про бюджет DLA: его утвердили 27.09.2026, но сумму публично не раскрывали.</li><li>Падел: около 1 000 кортов в ОАЭ — это наша будущая аудитория.</li></ul><div class="n-tr">Переход: «Но что именно должно входить в longevity-продукт?»</div></aside>
     </section>
     <!-- 03 -->
-    <section class="slide " data-title="Формула: топливо + шасси + калибровка">
+    <section class="slide " data-title="Анализы + движение + контроль">
       <div class="head">
         <div>
           <div class="kicker sans rv" style="--d:0">03 · Концепция</div>
           <h2 class="title rv" style="--d:1">Longevity — это не только анализы</h2>
-          <p class="sub sans rv" style="--d:2">Клиники работают с «топливом» организма. Мы добавляем «шасси» — движение — и замыкаем контур повторными замерами</p>
+          <p class="sub sans rv" style="--d:2">Анализы показывают, какой у организма ресурс. Мы измеряем, как тело этот ресурс использует, и проверяем результат</p>
         </div>
         <span class="badge sans">03 / 26</span>
       </div>
       <div class="body sans body--fill">
-        <div class="fgrid"><div class="fcol fcol--base rv" style="--d:2">
-            <div class="fcol__top"><span class="fcol__k">Биохимия</span><span class="fcol__v">ресурс организма</span></div>
-            <div class="fcol__body"><div class="fcol__head"><span class="fcol__ic"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/></svg></span><span class="fcol__tag">Есть почти у всех</span></div><h3>Кровь, гормоны, сон</h3><p>Анализы, капельницы, пептиды. На этом сегодня строится большинство longevity-клиник.</p></div>
-          </div><div class="fop rv" style="--d:2">+</div><div class="fcol fcol--hl rv" style="--d:3">
-            <div class="fcol__top"><span class="fcol__k">Биомеханика</span><span class="fcol__v">движение</span></div>
-            <div class="fcol__body"><div class="fcol__head"><span class="fcol__ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6m0 0-3 7m3-7 3 7M7 10l5-2 5 2"/></svg></span><span class="fcol__tag">Наш фокус</span></div><h3>Опора, сила, реакция</h3><p>Как тело держит нагрузку, баланс и скорость в 40, 60 и 80 лет. Это измеряют силовые платформы, датчики давления и газоанализ.</p></div>
-          </div><div class="fop rv" style="--d:3">+</div><div class="fcol fcol--base rv" style="--d:4">
-            <div class="fcol__top"><span class="fcol__k">Калибровка</span><span class="fcol__v">повторный замер</span></div>
-            <div class="fcol__body"><div class="fcol__head"><span class="fcol__ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg></span><span class="fcol__tag">Замыкает контур</span></div><h3>Измерить → изменить → проверить</h3><p>Повторный замер раз в 3–6 месяцев показывает, работает ли программа, и подсказывает, что поправить.</p></div>
-          </div><div class="fop rv" style="--d:4">=</div><div class="fcol fcol--res rv" style="--d:5">
-            <div class="fcol__top"><span class="fcol__k">Healthspan</span><span class="fcol__v">годы активной жизни</span></div>
-            <div class="fcol__body"><div class="fcol__head"><span class="fcol__ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></span><span class="fcol__tag">Результат</span></div><h3>Больше лет без ограничений</h3><p>Возраст не остановить, но траекторию можно изменить: дольше ходить, двигаться и жить без боли.</p></div>
-          </div></div>
+        <div class="c3">
+          <div class="c3__pair">
+            <section class="c3p rv" style="--d:2">
+              <div class="c3p__tag">Уже есть в клиниках</div>
+              <h3><span>Анализы</span>что внутри организма</h3>
+              <ul><li><b>Кровь и гормоны</b><span>обмен веществ, воспаление, дефициты</span></li><li><b>Генетика и биовозраст</b><span>врождённые риски и скорость старения</span></li><li><b>Сон и восстановление</b><span>качество отдыха и стресс</span></li><li><b>Капельницы и пептиды</b><span>коррекция найденных дефицитов</span></li></ul>
+              <div class="c3p__q">Отвечают на вопрос: <b>какой ресурс?</b></div>
+            </section>
+            <div class="c3__plus rv" style="--d:3">+</div>
+            <section class="c3p c3p--ours rv" style="--d:3">
+              <div class="c3p__tag">Добавляем мы</div>
+              <h3><span>Движение</span>как тело работает</h3>
+              <ul><li><b>Сила и мощность ног</b><span>главная защита от падений</span></li><li><b>Баланс и реакция</b><span>успеть поймать равновесие</span></li><li><b>Выносливость (CPET)</b><span>сердце и лёгкие под нагрузкой</span></li><li><b>Опора и походка</b><span>нагрузка на стопы, колени и спину</span></li></ul>
+              <div class="c3p__q">Отвечает на вопрос: <b>на что тело способно?</b></div>
+            </section>
+          </div>
+          <div class="c3loop rv" style="--d:4">
+            <div class="c3loop__lbl">Как это<br>работает</div>
+            <div class="c3s"><b>1</b><div><strong>Замер</strong><span>паспорт здоровья за один визит</span></div></div>
+            <i class="c3loop__arr">→</i>
+            <div class="c3s"><b>2</b><div><strong>Программа</strong><span>тренировки, стельки, сенсорный корт</span></div></div>
+            <i class="c3loop__arr">→</i>
+            <div class="c3s"><b>3</b><div><strong>Повторный замер</strong><span>каждые 3–6 месяцев: работает ли</span></div></div>
+            <i class="c3loop__arr c3loop__arr--eq">=</i>
+            <div class="c3res"><strong>Healthspan</strong><span>больше лет активной жизни</span></div>
+          </div>
+        </div>
       </div>
-      <div class="foot sans"><span>Синергия слоёв</span><span>Дополняем медицинский центр, а не конкурируем с ним</span></div>
+      <div class="foot sans"><span>Синергия</span><span>Дополняем медицинский центр, а не конкурируем с ним</span></div>
 
-      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Большинство клиник работают с «топливом», мы добавляем «шасси».</div><ul><li>Пройди по формуле слева направо: биохимия + биомеханика + калибровка = годы активной жизни.</li><li>Метафора автомобиля: анализы проверяют топливо, но не говорят, выдержит ли подвеска дорогу.</li><li>Подчеркни: мы не конкурируем с медцентром, а дополняем его — анализы и капельницы остаются.</li></ul><div class="n-tr">Переход: «Почему движение так важно — пять цифр.»</div></aside>
+      <aside class="notes" hidden><div class="n-time">1 мин</div><div class="n-key">Анализы показывают ресурс организма, мы измеряем, как тело им пользуется.</div><ul><li>Слева то, что уже есть в клиниках: анализы отвечают на вопрос «какой ресурс?». Справа наше: движение отвечает на вопрос «на что тело способно?».</li><li>Метафора автомобиля: анализы проверяют топливо, но не говорят, выдержит ли подвеска дорогу.</li><li>Нижняя полоса — контур: замер → программа → повторный замер раз в 3–6 месяцев. Именно повторный замер доказывает клиенту результат и возвращает его к нам.</li><li>Подчеркни: мы не конкурируем с медцентром, а дополняем его — анализы и капельницы остаются.</li></ul><div class="n-tr">Переход: «Почему движение так важно — пять цифр.»</div></aside>
     </section>
     <!-- 04 -->
     <section class="slide slide--dark" data-title="Пять цифр, которые меняют взгляд на долголетие">
