@@ -832,14 +832,6 @@ body.show-notes-ui .btn--notes{display:inline-block}
 /* mobile fixes 21.12 */
 .slide .peqs{grid-template-columns:1fr}
 .slide .peq h4{min-height:0}
-.slide .pos{grid-template-columns:1fr;grid-template-rows:auto}
-.slide .pos__axis{display:none}
-.slide .pos__grid{grid-template-columns:1fr;grid-template-rows:auto}
-.slide .pos__grid{gap:12px;border:none;border-radius:0;overflow:visible;background:transparent}
-.slide .pos__q{border:1px solid var(--hairline) !important;border-radius:14px;background:var(--bg-paper);gap:8px}
-.slide .pos__q--us{border:2px solid var(--sage) !important;background:linear-gradient(135deg,rgba(74,99,85,.16),rgba(183,156,114,.18));box-shadow:none}
-.slide .pos-wrap{gap:14px}
-.slide .pos__q{border-right:none}
 .slide .reg--line{flex-direction:column;align-items:flex-start;gap:8px}
 body .slide.slide--final .cover-title{font-size:31px !important}
 
@@ -872,6 +864,19 @@ body.m{background:#efe9df;overflow-x:hidden}
 .m .slide .badge:not(#curveAgeBadge){display:none}
 .m .eq-svg .lbl{font-size:15px}
 @media (min-width:700px){.m .stage{padding-top:72px}}
+
+.slide .pos{grid-template-columns:18px 1fr;grid-template-rows:auto 18px;gap:4px}
+.slide .pos__axis{display:flex;font-size:8.5px;letter-spacing:.06em}
+.slide .pos__grid{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+.slide .pos__q{padding:10px 9px;gap:5px;min-width:0}
+.slide .pos__q b{font-size:12.5px;line-height:1.2}
+.slide .pos__q small{font-size:10.5px;line-height:1.35}
+.slide .pos__q--us strong{font-size:17px;line-height:1.1}
+.slide .pos__tag{font-size:8px;padding:3px 6px;letter-spacing:.08em}
+.slide .pos__chips{gap:4px}
+.slide .pos__chips i{font-size:9.5px;padding:3px 6px}
+.slide .pos-wrap{gap:14px}
+.slide .pos__cap{display:block}
 </style>
 </head>
 <body class="m">
