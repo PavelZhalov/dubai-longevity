@@ -612,6 +612,7 @@ a[href^="tel"],a[x-apple-data-detectors]{color:inherit !important;text-decoratio
 .spi-cases{background:var(--bg-linen);border-color:var(--accent-line)}
 .spi-case{padding:7px 0;border-top:1px solid var(--accent-line)}
 .spi-case b{font-size:14.5px;color:var(--espresso)}.spi-case p{margin:2px 0 0;font-size:12.5px;line-height:1.45;color:var(--text-muted)}
+.axis-lbl{font:500 11.5px Inter,system-ui,sans-serif;fill:#56524b}
 /* padel */
 .padel{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;flex:1}
 .padel-stats{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
@@ -1029,10 +1030,12 @@ body.show-notes-ui .btn--notes{display:inline-block}
             </div>
             <div class="curve-legend"><span><i style="background:#c88a2b"></i>Сила</span><span><i style="background:#b84a39"></i>Мощность без тренировок</span><span><i style="background:#2d7a62"></i>Мощность с тренировкой</span></div>
             <div class="curve-svg-wrap">
-              <svg viewBox="0 0 650 225" role="img" aria-label="Кривая возраста и реакции">
+              <svg viewBox="0 0 650 240" role="img" aria-label="Кривая возраста и реакции">
                 <line x1="48" y1="28" x2="48" y2="196" stroke="rgba(44,36,30,0.22)" />
                 <line x1="48" y1="196" x2="616" y2="196" stroke="rgba(44,36,30,0.22)" />
                 <g class="curve-ticks" font-size="10" fill="#56524b" font-family="Inter, sans-serif"></g>
+                <text class="axis-lbl" x="616" y="234" text-anchor="end">Возраст, лет</text>
+                <text class="axis-lbl" x="0" y="0" text-anchor="middle" transform="translate(18,112) rotate(-90)">Сила и мощность, условно</text>
                 <path id="areaProtocol" fill="rgba(45,122,98,0.14)" />
                 <path id="pathStrength" fill="none" stroke="#c88a2b" stroke-width="2.6" stroke-dasharray="6 4" />
                 <path id="pathBaseline" fill="none" stroke="#b84a39" stroke-width="2.8" />
