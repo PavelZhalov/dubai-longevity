@@ -155,6 +155,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .age-preset{border:1px solid var(--hairline);background:var(--bg-card);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer}
 .age-preset.is-active{background:var(--sage);color:#faf8f4;border-color:var(--sage)}
 .curve-metrics{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
+#curveTag{display:none}@keyframes cmFlash{0%{box-shadow:0 0 0 0 rgba(45,122,98,.55);background:#e6efe9}100%{box-shadow:0 0 0 10px rgba(45,122,98,0)}}.curve-metric.is-flash{animation:cmFlash .7s ease-out}
 .curve-metric{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .curve-metric--dark{background:var(--chocolate);color:#f7f4ed;border-color:var(--chocolate)}
 .curve-metric--dark .kicker{color:#dfd7c6}
@@ -1007,6 +1008,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
                 <line id="markerLine" x1="237" y1="28" x2="237" y2="196" stroke="#2b241e" stroke-width="1.5" stroke-dasharray="4 4" />
                 <circle id="dotBaseline" cx="237" cy="100" r="5.5" fill="#b84a39" stroke="#faf8f4" stroke-width="2" />
                 <circle id="dotProtocol" cx="237" cy="80" r="6" fill="#2d7a62" stroke="#faf8f4" stroke-width="2" />
+                <g id="curveTag" class="curve-tag"><rect id="curveTagBg" x="0" y="34" rx="8" height="40" width="10" fill="#2c241e" /><text id="curveTagTxt" x="0" y="61" font-size="22" font-family="Inter, sans-serif" font-weight="600" fill="#f3ede2"></text></g>
               </svg>
             </div>
             <div id="curvePlainSummary" class="curve-summary"></div>
@@ -1985,6 +1987,21 @@ body.show-notes-ui .btn--notes{display:inline-block}
       $('metricLatency').textContent = ['Реакция', 'Смена опоры', 'Падения'][band];
       $('descLatency').textContent = ['Быстрый старт и точность движения в спорте.', 'Резкие движения, лестницы, неровная поверхность.', 'Успеть переставить ногу — главная защита.'][band];
       $('curvePlainSummary').textContent = 'Схема показывает направление изменений, а не точные значения.';
+      const tagTxt = $('curveTagTxt');
+      if (tagTxt && getComputedStyle($('curveTag')).display !== 'none') {
+        tagTxt.textContent = `${age} лет · ${['запас высокий', 'разрыв растёт', 'разрыв максимален'][band]}`;
+        const w = tagTxt.getComputedTextLength() + 28;
+        const tx = Math.min(Math.max(x - w / 2, xL + 2), xR - w);
+        $('curveTagBg').setAttribute('x', tx.toFixed(1)); $('curveTagBg').setAttribute('width', w.toFixed(1));
+        tagTxt.setAttribute('x', (tx + 14).toFixed(1));
+        const yb = toY(base), yp = toY(proto);
+        const ty = (yb + 58 < yB) ? yb + 14 : yp - 52;
+        $('curveTagBg').setAttribute('y', ty.toFixed(1)); tagTxt.setAttribute('y', (ty + 27).toFixed(1));
+      }
+      if (window.__curveBand !== undefined && window.__curveBand !== band) {
+        document.querySelectorAll('.curve-metric:not(.curve-metric--dark)').forEach(el => { el.classList.remove('is-flash'); void el.offsetWidth; el.classList.add('is-flash'); });
+      }
+      window.__curveBand = band;
       document.querySelectorAll('.age-preset').forEach(b => b.classList.toggle('is-active', Number(b.dataset.age) === age));
     };
     document.querySelectorAll('.age-preset').forEach(b => b.addEventListener('click', () => { slider.value = b.dataset.age; update(Number(b.dataset.age)); }));
