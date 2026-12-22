@@ -1989,7 +1989,7 @@ body.show-notes-ui .btn--notes{display:inline-block}
       $('curvePlainSummary').textContent = 'Схема показывает направление изменений, а не точные значения.';
       const tagTxt = $('curveTagTxt');
       if (tagTxt && getComputedStyle($('curveTag')).display !== 'none') {
-        tagTxt.textContent = `${age} лет · ${['запас высокий', 'разрыв растёт', 'разрыв максимален'][band]}`;
+        tagTxt.textContent = ['Время записать эталон движения', 'Сложнее: лестницы, резкие движения', 'Риск падения: не успеть шагнуть'][band];
         const w = tagTxt.getComputedTextLength() + 28;
         const tx = Math.min(Math.max(x - w / 2, xL + 2), xR - w);
         $('curveTagBg').setAttribute('x', tx.toFixed(1)); $('curveTagBg').setAttribute('width', w.toFixed(1));
