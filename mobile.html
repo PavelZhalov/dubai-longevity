@@ -272,7 +272,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
 @keyframes chips{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
 .oill-tick{stroke-dasharray:1;stroke-dashoffset:1}
 .slide.is-active .oill-tick{animation:draw 1s var(--ease) 1.6s forwards}
-.ortho-cards{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px}
+.ortho-cards{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
 .ocard{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:12px;padding:15px 18px;display:flex;flex-direction:column;gap:7px}
 .ocard .kicker{margin:0}
 .ocard h3{margin:0;font-size:16.5px;color:var(--espresso)}
@@ -433,7 +433,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
 /* slide 4 facts */
 .fact__txt{font-size:15.5px;line-height:1.5}
 .fact__lbl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
-.fact__lab{font-size:12px;line-height:1.4;color:#cfe3d6;background:rgba(168,197,180,.1);border:1px solid rgba(168,197,180,.22);border-radius:8px;padding:7px 9px}
+.fact__lab{font-size:12px;line-height:1.4;color:#cfe3d6;background:rgba(168,197,180,.1);border:1px solid rgba(168,197,180,.22);border-radius:8px;padding:7px 9px;align-self:stretch;width:100%;min-height:66px;box-sizing:border-box;display:flex;align-items:center}
 .fact__lab b{font-weight:600;color:#a8c5b4}
 
 /* slide 3 v3 */
@@ -914,8 +914,8 @@ body.m{background:#efe9df;overflow-x:hidden}
         <div class="cover-anchor rv" style="--d:2"><span class="cover-anchor__word">Longevity</span><svg class="cover-anchor__wave" viewBox="0 0 140 24" aria-hidden="true"><path class="cw-base" d="M2 12 H38 C46 12 48 4 54 4 S62 20 68 20 S76 8 82 8 S88 12 94 12 H138"/><path class="cw-draw" pathLength="1" d="M2 12 H38 C46 12 48 4 54 4 S62 20 68 20 S76 8 82 8 S88 12 94 12 H138"/><circle class="cw-dot" r="2.6" cx="0" cy="0"><animateMotion dur="3.2s" repeatCount="indefinite" begin="2.6s" keyPoints="0;1" keyTimes="0;1" calcMode="linear" path="M2 12 H38 C46 12 48 4 54 4 S62 20 68 20 S76 8 82 8 S88 12 94 12 H138"/></circle></svg><span class="cover-anchor__txt">через измеримое движение</span></div>
         <div class="rv" style="--d:3">
           <div id="heroCycle" class="hero-cycle sans" aria-live="polite">
-            <div id="heroCycleTitle" class="hero-cycle__title">Измеряем, как тело двигается</div>
-            <div id="heroCycleDesc" class="hero-cycle__desc">Сила, скорость, опора и выносливость в цифрах, а не на глаз.</div>
+            <div id="heroCycleTitle" class="hero-cycle__title">Как тело двигается — в цифрах</div>
+            <div id="heroCycleDesc" class="hero-cycle__desc">Сила, скорость, опора и выносливость — точно, а не на глаз.</div>
           </div>
         </div>
       </div>
@@ -980,7 +980,7 @@ body.m{background:#efe9df;overflow-x:hidden}
             <section class="c3p c3p--ours rv" style="--d:3">
               <div class="c3p__tag">Чего не хватает рынку</div>
               <h3><span>Движение</span>как тело работает</h3>
-              <ul><li><b>Сила и мощность ног</b><span>главная защита от падений</span></li><li><b>Баланс и реакция</b><span>успеть поймать равновесие</span></li><li><b>Выносливость (CPET)</b><span>сердце и лёгкие под нагрузкой</span></li><li><b>Опора и походка</b><span>нагрузка на стопы, колени и спину</span></li></ul>
+              <ul><li><b>Сила и мощность ног</b><span>главная защита от падений</span></li><li><b>Баланс и реакция</b><span>успеть поймать равновесие</span></li><li><b>Выносливость (тест CPET)</b><span>сердце и лёгкие под нагрузкой</span></li><li><b>Опора и походка</b><span>нагрузка на стопы, колени и спину</span></li></ul>
               <div class="c3p__q">Отвечает на вопрос: <b>на что тело способно?</b></div>
             </section>
           </div>
@@ -1014,31 +1014,31 @@ body.m{background:#efe9df;overflow-x:hidden}
             <div class="fact__num">−<span data-count="12">0</span>%</div>
             <div class="fact__lbl">Скорость ходьбы</div>
             <p class="fact__txt">Обычная скорость ходьбы отражает общее состояние организма. У людей 65+, которые ходят на 0,1 м/с быстрее, риск смерти на 12% ниже</p>
-            <div class="fact__lab"><b>Измеряем:</b> дорожка силовых платформ</div>
+            <div class="fact__lab">Дорожка силовых платформ: скорость, длина шага и симметрия ходьбы</div>
             <div class="fact__src">Studenski et al., JAMA 2011 · 34 485 человек 65+</div>
           </article><article class="fact rv" style="--d:3">
             <div class="fact__num">+<span data-count="16">0</span>%</div>
             <div class="fact__lbl">Сила хвата</div>
             <p class="fact__txt">Сила кисти отражает силу всего тела. Если хват слабее на 5 кг, риск смерти выше на 16%. Тест предсказывает риск точнее, чем верхнее давление</p>
-            <div class="fact__lab"><b>Измеряем:</b> кистевой динамометр</div>
+            <div class="fact__lab">Кистевой динамометр: сила хвата каждой руки</div>
             <div class="fact__src">PURE, The Lancet 2015 · 139 691 человек, 17 стран</div>
           </article><article class="fact rv" style="--d:4">
             <div class="fact__num">×<span data-count="5">0</span></div>
             <div class="fact__lbl">Выносливость</div>
             <p class="fact__txt">У людей с самой низкой выносливостью смертность в 5 раз выше, чем у самых тренированных. Чем лучше форма, тем ниже риск — потолка пользы нет</p>
-            <div class="fact__lab"><b>Измеряем:</b> спироэргометрия (CPET)</div>
+            <div class="fact__lab">Спироэргометрия (CPET): VO2 max и пульсовые зоны</div>
             <div class="fact__src">Mandsager et al., JAMA Netw Open 2018 · 122 007 пациентов</div>
           </article><article class="fact rv" style="--d:5">
             <div class="fact__num"><span data-count="3.5" data-dec="1">0</span>%</div>
             <div class="fact__lbl">Мощность ног</div>
             <p class="fact__txt">Столько мощности ноги теряют каждый год после 65 лет. Сила снижается медленнее — на 1–2% в год</p>
-            <div class="fact__lab"><b>Измеряем:</b> тест прыжка на платформе</div>
+            <div class="fact__lab">Платформа для прыжка: мощность ног и разница между правой и левой</div>
             <div class="fact__src">Skelton et al., Age and Ageing 1994 · люди 65–89 лет</div>
           </article><article class="fact rv" style="--d:6">
             <div class="fact__num"><span data-count="684000" data-fmt="space">0</span></div>
             <div class="fact__lbl">Падения</div>
             <p class="fact__txt">Столько людей в мире ежегодно погибают при падениях. Ещё 37,3 млн падений в год требуют медпомощи</p>
-            <div class="fact__lab"><b>Измеряем:</b> стабилометрия и сенсорный корт</div>
+            <div class="fact__lab">Стабилометрия и сенсорный корт: устойчивость и скорость реакции</div>
             <div class="fact__src">ВОЗ, информационный бюллетень «Falls»</div>
           </article></div></div>
       <div class="foot sans"><span>Показатели движения предсказывают продолжительность жизни не хуже анализов</span><span>Источники — рецензируемые исследования и ВОЗ</span></div>
@@ -1101,7 +1101,7 @@ body.m{background:#efe9df;overflow-x:hidden}
           </div>
         </div>
       </div>
-      <div class="foot sans"><span>Ориентир из исследований: сила −1–2% в год, мощность −3–4% в год после 40</span><span>Качественная схема, не диагноз</span></div>
+      <div class="foot sans"><span>Ориентир из исследований: сила −1–2% в год, мощность −3–4% в год после 40 лет</span><span>Качественная схема, не диагноз</span></div>
 
       
     </section>
@@ -1214,9 +1214,9 @@ body.m{background:#efe9df;overflow-x:hidden}
 </svg></div>
           <div class="eq-info">
             <div class="eq-block rv" style="--d:3"><div class="kicker">Что измеряет</div><ul class="ticks"><li>Углы суставов и траектории сегментов в 3D</li><li>Реакция опоры: удар, толчок, асимметрия ног</li><li>Длина и частота шага, время опоры</li></ul></div>
-            <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>Скорость и качество ходьбы — один из самых сильных предикторов здоровья после 60. Замер заранее показывает, что человек ходит неправильно или «перекладывает» нагрузку на одну ногу, задолго до того, как это превратится в боль. Значит, исправить можно вовремя.</p></div>
+            <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>Скорость и качество ходьбы — один из самых сильных признаков здоровья после 60 лет. Замер показывает, что человек ходит неправильно или «перекладывает» нагрузку на одну ногу, задолго до того, как это превратится в боль. Значит, исправить можно вовремя.</p></div>
             <div class="eq-fact rv" style="--d:5"><div class="eq-fact__num">10</div><div class="eq-fact__txt">силовых платформ и 2 системы захвата движения в Motion Analysis Lab клиники Mayo (Рочестер, штат Миннесота, США) — эталон клинической биомеханики<div class="eq-fact__src">mayo.edu</div></div></div>
-            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры вендоров</span><div><span class="vchip">Vicon</span><span class="vchip">Qualisys</span><span class="vchip">Bertec</span><span class="vchip">AMTI</span><span class="vchip">Kistler</span></div></div>
+            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры производителей</span><div><span class="vchip">Vicon</span><span class="vchip">Qualisys</span><span class="vchip">Bertec</span><span class="vchip">AMTI</span><span class="vchip">Kistler</span></div></div>
           </div>
         </div>
       </div>
@@ -1257,10 +1257,10 @@ body.m{background:#efe9df;overflow-x:hidden}
   <div><b>4</b><span><strong>Приземление.</strong> Видно, насколько мягко тело гасит удар</span></div>
 </div></div>
           <div class="eq-info">
-            <div class="eq-block rv" style="--d:3"><div class="kicker">Что измеряет</div><ul class="ticks"><li>Высота прыжка и скорость нарастания силы (RFD)</li><li><b>RSI</b> — индекс реактивной силы: высота прыжка ÷ время контакта с опорой. Чем выше, тем быстрее и «пружинистее» отталкиваются ноги</li><li>Асимметрия правой и левой ноги</li><li>Время включения мышц и координация (ЭМГ)</li></ul></div>
+            <div class="eq-block rv" style="--d:3"><div class="kicker">Что измеряет</div><ul class="ticks"><li>Высота прыжка и скорость нарастания силы (RFD)</li><li><b>RSI</b> — индекс реактивной силы: высота прыжка ÷ время контакта с опорой. Чем выше, тем быстрее и «пружинистее» отталкиваются ноги</li><li>Асимметрия правой и левой ноги</li><li>Время включения мышц и координация (ЭМГ, электромиография)</li></ul></div>
             <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>По мощности ног точнее, чем по силе, можно понять, насколько легко человеку даются повседневные дела: встать, подняться по лестнице, удержать равновесие. Тест прыжка занимает несколько минут и показывает, хватает ли человеку мощности и не отстаёт ли одна нога от другой.</p></div>
             <div class="eq-fact rv" style="--d:5"><div class="eq-fact__num">×3–9</div><div class="eq-fact__txt">У людей старше 65 лет со слабой мощностью ног риск в ближайшие годы потерять свободу передвижения выше: в 3 раза у женщин (меньше 64 Вт) и почти в 9 раз у мужчин (меньше 105 Вт)<div class="eq-fact__src">InCHIANTI, 934 человека 65+, наблюдение до 6 лет</div></div></div>
-            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры вендоров</span><div><span class="vchip">VALD ForceDecks</span><span class="vchip">Hawkin Dynamics</span><span class="vchip">ИТС (прыжковый мат)</span><span class="vchip">Delsys Trigno</span></div></div>
+            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры производителей</span><div><span class="vchip">VALD ForceDecks</span><span class="vchip">Hawkin Dynamics</span><span class="vchip">ИТС (прыжковый мат)</span><span class="vchip">Delsys Trigno</span></div></div>
           </div>
         </div>
       </div>
@@ -1305,7 +1305,7 @@ body.m{background:#efe9df;overflow-x:hidden}
             <div class="eq-block rv" style="--d:3"><div class="kicker">Что измеряет</div><ul class="ticks"><li>Карта давления под стопой в статике и в шаге</li><li>Траектория центра давления (CoP) при перекате</li><li>Площадь и скорость колебаний в стойке</li></ul></div>
             <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>Баланс — первая линия защиты от падений. Стабилометрия ловит ухудшение раньше, чем человек его замечает, а карта давления — основа для индивидуальной стельки.</p></div>
             <div class="eq-fact rv" style="--d:5"><div class="eq-fact__num">×2</div><div class="eq-fact__txt">Если человек 51–75 лет не может 10 секунд простоять на одной ноге, его риск смерти в ближайшие 10 лет почти вдвое выше<div class="eq-fact__src">Araujo et al., Br J Sports Med 2022</div></div></div>
-            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры вендоров</span><div><span class="vchip">Tekscan</span><span class="vchip">Zebris</span><span class="vchip">Novel</span><span class="vchip">Materialise footscan</span></div></div>
+            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры производителей</span><div><span class="vchip">Tekscan</span><span class="vchip">Zebris</span><span class="vchip">Novel</span><span class="vchip">Materialise footscan</span></div></div>
           </div>
         </div>
       </div>
@@ -1338,9 +1338,9 @@ body.m{background:#efe9df;overflow-x:hidden}
 </svg></div>
           <div class="eq-info">
             <div class="eq-block rv" style="--d:3"><div class="kicker">Что измеряет</div><ul class="ticks"><li><b>CPET</b> — кардиопульмональный нагрузочный тест: человек бежит или крутит педали в маске, нагрузка постепенно растёт, а газоанализатор измеряет каждый вдох и выдох</li><li>VO2 max — максимальное потребление кислорода</li><li>Вентиляционные пороги VT1 и VT2 и персональные пульсовые зоны</li></ul></div>
-            <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>Кардиореспираторная форма — сильнейший модифицируемый предиктор продолжительности жизни. CPET превращает «больше кардио» в точные зоны пульса под конкретного человека.</p></div>
-            <div class="eq-fact rv" style="--d:5"><div class="eq-fact__num">−13%</div><div class="eq-fact__txt">риска смерти с каждой ступенью прироста выносливости. Одна ступень (+1 MET) — это примерно <span style="white-space:nowrap">+1&nbsp;км/ч</span> к скорости бега. Метаанализ 33 исследований<div class="eq-fact__src">Kodama et al., JAMA 2009</div></div></div>
-            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры вендоров</span><div><span class="vchip">COSMED</span><span class="vchip">CORTEX</span><span class="vchip">VO2 Master</span><span class="vchip">Polar</span></div></div>
+            <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>Кардиореспираторная форма — самый сильный из изменяемых факторов, которые предсказывают продолжительность жизни. CPET превращает «больше кардио» в точные зоны пульса под конкретного человека.</p></div>
+            <div class="eq-fact rv" style="--d:5"><div class="eq-fact__num">−13%</div><div class="eq-fact__txt">риска смерти с каждой ступенью прироста выносливости. Одна ступень (+1 MET, метаболический эквивалент) — это примерно <span style="white-space:nowrap">+1&nbsp;км/ч</span> к скорости бега. Метаанализ 33 исследований<div class="eq-fact__src">Kodama et al., JAMA 2009</div></div></div>
+            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры производителей</span><div><span class="vchip">COSMED</span><span class="vchip">CORTEX</span><span class="vchip">VO2 Master</span><span class="vchip">Polar</span></div></div>
           </div>
         </div>
       </div>
@@ -1407,7 +1407,7 @@ body.m{background:#efe9df;overflow-x:hidden}
             <div class="eq-block rv" style="--d:3"><div class="kicker">Что измеряет</div><ul class="ticks"><li>3D-рельеф спины: цветом показано, где поверхность выше или ниже</li><li>Ось позвоночника, перекос плеч и таза, ротации</li><li>Пропорции и сегменты тела в динамике</li></ul></div>
             <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>Осанка меняется медленно, поэтому важна безопасная регулярность. Без излучения скрининг становится частью каждого визита, а клиент видит изменения своими глазами.</p></div>
             <div class="eq-fact rv" style="--d:5"><div class="eq-fact__num">0</div><div class="eq-fact__txt">доза излучения: метод работает на структурированном свете, а не на рентгене</div></div>
-            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры вендоров</span><div><span class="vchip">DIERS formetric</span><span class="vchip">Vitronic</span><span class="vchip">Fit3D</span></div></div>
+            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры производителей</span><div><span class="vchip">DIERS formetric</span><span class="vchip">Vitronic</span><span class="vchip">Fit3D</span></div></div>
           </div>
         </div>
       </div>
@@ -1431,7 +1431,7 @@ body.m{background:#efe9df;overflow-x:hidden}
             <div class="eq-block rv" style="--d:3"><div class="kicker">Что измеряет</div><ul class="ticks"><li>Время реакции и скорость выбора решения: точность до 0,001&nbsp;с и 0,01&nbsp;м</li><li>Смена направления, частота шагов, высота прыжка</li><li>Прогресс по сценариям от сессии к сессии, несколько человек одновременно</li></ul></div>
             <div class="eq-block rv" style="--d:4"><div class="kicker">Зачем в longevity</div><p>Падение — это задача на скорость: увидеть, решить, переставить ногу. Платформа тренирует эту цепочку как игру и используется в реабилитации после травм, в нейрореабилитации и для профилактики возрастного снижения функций.</p></div>
             <div class="eq-fact rv" style="--d:5"><div class="eq-fact__num">100</div><div class="eq-fact__txt">профессиональных футболистов уже прошли тесты на сенсорном корте в FIFA Medical Centre of Excellence в Дубае — технология в регионе работает<div class="eq-fact__src">Ghrairi et al., Open Access J Sports Med 2023</div></div></div>
-            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры вендоров</span><div><span class="vchip">ИТС</span><span class="vchip">SpeedCourt</span><span class="vchip">Fitlight</span><span class="vchip">BlazePod</span></div></div>
+            <div class="vendors rv" style="--d:6"><span class="kicker">Примеры производителей</span><div><span class="vchip">ИТС</span><span class="vchip">SpeedCourt</span><span class="vchip">Fitlight</span><span class="vchip">BlazePod</span></div></div>
           </div>
         </div>
       </div>
@@ -1442,7 +1442,7 @@ body.m{background:#efe9df;overflow-x:hidden}
     <section class="slide " data-title="Видео-референсы вендоров">
       <div class="head">
         <div>
-          <div class="kicker sans rv" style="--d:0">14 · Видео-вендоры</div>
+          <div class="kicker sans rv" style="--d:0">14 · Видео</div>
           <h2 class="title rv" style="--d:1">Оборудование в работе</h2>
           <p class="sub sans rv" style="--d:2">Переключайте вкладки, чтобы посмотреть ролики</p>
         </div>
@@ -1463,7 +1463,7 @@ body.m{background:#efe9df;overflow-x:hidden}
             <div>
               <div class="kicker" id="vendorKicker">ИТС · Сенсорная платформа</div>
               <h3 id="vendorTitle">Сенсорный корт в работе</h3>
-              <p id="vendorDesc">Сенсорный корт — пол из модулей с датчиками и подсветкой. Человек реагирует на световые сигналы: бежит к нужной зоне и касается её, а система фиксирует время реакции и выбора с точностью до тысячной секунды. Где применяют: спортивные клубы, реабилитационные центры, неврология, программы для пожилых — тренировка реакции и профилактика падений. В ролике — платформа ИТС в футбольном клубе.</p>
+              <p id="vendorDesc">Сенсорный корт — пол из модулей с датчиками и подсветкой. Человек реагирует на световые сигналы: бежит к нужной зоне и касается её, а система фиксирует время реакции и выбора с точностью до тысячной секунды. Где применяют: спортивные клубы, реабилитационные центры, неврологические отделения, программы для пожилых — тренировка реакции и профилактика падений. В ролике — платформа ИТС в футбольном клубе.</p>
             </div>
             <div id="vendorExtraLinks"><a class="btn" href="https://biom.company-its.com/" target="_blank" rel="noopener">Сайт ИТС</a></div>
           </div>
@@ -1551,15 +1551,6 @@ body.m{background:#efe9df;overflow-x:hidden}
             <div class="ostep2__n">05</div><h4>Контроль</h4><p>Замер в стельке: пики давления ушли</p>
           </div></div>
         <div class="ortho-cards">
-          <article class="ocard rv" style="--d:8">
-            <div class="kicker">Эталон рынка</div>
-            <h3>Orthema, Швейцария</h3>
-            <ul class="ticks">
-              <li>Первая машина — 1993 год, со швейцарскими инженерами; компания основана в 1999</li>
-              <li>Станок с ЧПУ фрезерует точный профиль стопы по скану</li>
-              <li>Работает в 50+ странах, делала стельки для сборной Германии по футболу</li>
-            </ul>
-          </article>
           <article class="ocard ocard--accent rv" style="--d:9">
             <div class="kicker">Две технологии производства</div>
             <div class="tech">
@@ -1575,7 +1566,7 @@ body.m{background:#efe9df;overflow-x:hidden}
           </article>
         </div>
       </div>
-      <div class="foot sans"><span>Источники: Discover Germany (Orthema, 2016), FHNW, Formlabs, Raise3D</span><span>Повторяемый продукт с понятной экономикой</span></div>
+      <div class="foot sans"><span>Источники: Formlabs, Raise3D</span><span>Повторяемый продукт с понятной экономикой</span></div>
       
     </section>
     <!-- 16 -->
@@ -1589,7 +1580,7 @@ body.m{background:#efe9df;overflow-x:hidden}
         <span class="badge sans">16 / 28</span>
       </div>
       <div class="body sans">
-        <div class="journey"><div class="journey__line"><i></i></div><div class="jstep rv" style="--d:3"><div class="jstep__dot"></div><div class="jstep__when">День 0</div><h4>Базовый замер</h4><p>Платформы, давление, CPET, реакция → паспорт здоровья</p></div><div class="jstep rv" style="--d:4"><div class="jstep__dot"></div><div class="jstep__when">Недели 1–12</div><h4>Целевой курс</h4><p>2–3 занятия в неделю под выявленные дефициты</p></div><div class="jstep rv" style="--d:5"><div class="jstep__dot"></div><div class="jstep__when">Месяц 3</div><h4>Повторный замер</h4><p>Те же тесты — видно, что изменилось в цифрах</p></div><div class="jstep rv" style="--d:6"><div class="jstep__dot"></div><div class="jstep__when">Каждые 3–6 мес.</div><h4>Калибровка</h4><p>Поддержка 1 раз в неделю и корректировка программы</p></div></div>
+        <div class="journey"><div class="journey__line"><i></i></div><div class="jstep rv" style="--d:3"><div class="jstep__dot"></div><div class="jstep__when">День 0</div><h4>Базовый замер</h4><p>Платформы, давление, CPET, реакция → паспорт здоровья</p></div><div class="jstep rv" style="--d:4"><div class="jstep__dot"></div><div class="jstep__when">Недели 1–12</div><h4>Целевой курс</h4><p>2–3 занятия в неделю под выявленные дефициты</p></div><div class="jstep rv" style="--d:5"><div class="jstep__dot"></div><div class="jstep__when">Месяц 3</div><h4>Повторный замер</h4><p>Те же тесты — видно, что изменилось в цифрах</p></div><div class="jstep rv" style="--d:6"><div class="jstep__dot"></div><div class="jstep__when">Каждые 3–6 мес.</div><h4>Калибровка</h4><p>Поддерживающие занятия раз в неделю, программу корректируют по повторному замеру</p></div></div>
         <div class="report rv" style="--d:7">
           <div class="report__head"><div class="kicker">Пример динамики показателей · день 0 → месяц 3</div><span class="report__note">иллюстративные значения</span></div>
           <div class="report__rows">
@@ -1627,7 +1618,7 @@ body.m{background:#efe9df;overflow-x:hidden}
             <div class="kicker">Оборудование для клуба</div>
             <div class="peqs"><div class="peq"><b>1</b><div><h4>Сенсорный корт</h4><p>Тренирует реакцию, первый шаг и смену направления. Игровой формат для групп любого уровня</p><span>ИТС · SpeedCourt</span></div></div><div class="peq"><b>2</b><div><h4>Портативные силовые платформы</h4><p>Прыжок, RSI и асимметрия ног за 5 минут. Переносятся, не требуют лаборатории и показывают готовность вернуться после травмы</p><span>VALD ForceDecks · мат ИТС</span></div></div><div class="peq"><b>3</b><div><h4>Скан стопы и карта давления</h4><p>Резкие остановки нагружают стопы, колени и спину. Карта давления показывает перегрузки и становится основой индивидуальных стелек</p><span>педобарография → стельки</span></div></div></div>
             <div class="battery"><em>Скрининг за 20 минут:</em><span>Прыжок и RSI</span><span>Асимметрия ног</span><span>Реакция</span><span>Баланс</span><span>Карта стопы</span></div>
-            <p>Преимущества: компактно, без медицинской лицензии и отдельной лаборатории; клуб получает сервис для членов и турниров, игрок — отчёт и персональный план. CPET, захват движения и топография спины — следующим шагом, в медцентре.</p>
+            <p>Преимущества: компактно, без отдельной медицинской лаборатории; клуб получает сервис для членов и турниров, игрок — отчёт и персональный план. CPET, захват движения и топография спины — следующим шагом, в медцентре.</p>
             <div class="padel-proof">Прецедент в Дубае: у DISC есть клиника прямо в падел-клубе Central Padel</div>
           </div>
         </div>
@@ -1696,9 +1687,9 @@ body.m{background:#efe9df;overflow-x:hidden}
             <a class="clinic__link" href="https://www.aspetar.com/en/services/diagnostic-and-evaluation/assessment-and-movement" target="_blank" rel="noopener noreferrer">Сайт →</a>
           </article>
       </div>
-      <div class="insight rv" style="--d:5"><span class="insight__k">Общее</span>Синхронный захват движения, силы и мышечной активности + повторная оценка, по которой врач принимает решение. Этот стандарт можно перенести в формат премиального медцентра.</div>
+      <div class="insight rv" style="--d:5"><span class="insight__k">Общее</span>Синхронный захват движения, силы и мышечной активности и повторная оценка, по которой врач принимает решение. Этот стандарт можно перенести в формат премиального медцентра.</div>
       </div>
-      <div class="foot sans"><span>Бенчмарки</span><span>Источники: сайты клиник</span></div>
+      <div class="foot sans"><span>Эталоны</span><span>Источники: сайты клиник</span></div>
 
       
     </section>
@@ -1745,7 +1736,7 @@ body.m{background:#efe9df;overflow-x:hidden}
       <div class="body sans">
         <div class="lmap">
           <div class="lcol  rv" style="--d:2"><div class="lcol__k">Группа 1</div><h3>Биомеханика и спортивная медицина</h3><ul><li><a class="lk" href="https://disc-me.com" target="_blank" rel="noopener">DISC ↗</a><span>VALD, анализ походки Dynexus, 3D-печатные стельки, longevity-программы</span></li><li><a class="lk" href="https://emirateshospitals.ae" target="_blank" rel="noopener">Emirates SportsMED ↗</a><span>Анализ движения: камеры, платформы, датчики, VO2 max</span></li><li><a class="lk" href="https://upandrunningdubai.com" target="_blank" rel="noopener">UPANDRUNNING ↗</a><span>Анализ походки, лидер по числу отзывов</span></li><li><a class="lk" href="https://www.valiantclinic.com" target="_blank" rel="noopener">Valiant Clinic ↗</a><span>Биомеханика и анализ походки, City Walk</span></li><li><a class="lk" href="https://www.doctify.com/en-ae/practice/the-brain-and-performance-centre" target="_blank" rel="noopener">The Brain & Performance Centre ↗</a><span>Компания DP World: барокамера и performance</span></li></ul></div>
-          <div class="lcol lcol--accent rv" style="--d:3"><div class="lcol__k">Группа 2</div><h3>Longevity-клиники</h3><ul><li><a class="lk" href="https://longevium.clinic" target="_blank" rel="noopener">Longevium ↗</a><span>3 клиники, 30 000+ пациентов, AI-лаборатория</span></li><li><a class="lk" href="https://www.theaeonclinic.com" target="_blank" rel="noopener">AEON Clinic ↗</a><span>Регенеративная медицина, Atlantis The Royal</span></li><li><a class="lk" href="https://www.khaleejtimes.com/lifestyle/health/dubai-gets-healthspan-clinic-through-omics-cedars-sinai-collaboration" target="_blank" rel="noopener">OMICS × Cedars-Sinai ↗</a><span>Healthspan-клиника, открыта в 2026</span></li><li><a class="lk" href="https://kingscollegehospitaldubai.com" target="_blank" rel="noopener">King’s College Hospital ↗</a><span>Longevity-программы и тест VO2 max</span></li><li><a class="lk" href="https://glucare.health" target="_blank" rel="noopener">GluCare ↗</a><span>Метаболическое здоровье и непрерывный мониторинг</span></li></ul></div>
+          <div class="lcol lcol--accent rv" style="--d:3"><div class="lcol__k">Группа 2</div><h3>Longevity-клиники</h3><ul><li><a class="lk" href="https://longevium.clinic" target="_blank" rel="noopener">Longevium ↗</a><span>3 клиники, 30 000+ пациентов, AI-лаборатория</span></li><li><a class="lk" href="https://www.theaeonclinic.com" target="_blank" rel="noopener">AEON Clinic ↗</a><span>Регенеративная медицина, Atlantis The Royal</span></li><li><a class="lk" href="https://www.khaleejtimes.com/lifestyle/health/dubai-gets-healthspan-clinic-through-omics-cedars-sinai-collaboration" target="_blank" rel="noopener">OMICS × Cedars-Sinai ↗</a><span>Healthspan-клиника, открыта в 2026 году</span></li><li><a class="lk" href="https://kingscollegehospitaldubai.com" target="_blank" rel="noopener">King’s College Hospital ↗</a><span>Longevity-программы и тест VO2 max</span></li><li><a class="lk" href="https://glucare.health" target="_blank" rel="noopener">GluCare ↗</a><span>Метаболическое здоровье и непрерывный мониторинг</span></li></ul></div>
           <div class="lcol lcol--dark rv" style="--d:4"><div class="lcol__k">Группа 3</div><h3>Фитнес и performance</h3><ul><li><a class="lk" href="https://vo2master.com/blog/case-study/dr-abirached-restore-fitness/" target="_blank" rel="noopener">Restore Fitness ↗</a><span>Тесты VO2 max на VO2 Master прямо в студии</span></li><li><a class="lk" href="https://www.sportsmanagement.co.uk/Sports-news/latest/Dave-Asprey-announces-deal-to-open-Upgrade-Labs-longevity-centre-in-UAE-during-Global-Wellness-Summit/361631" target="_blank" rel="noopener">Upgrade Labs ↗</a><span>Биохакинг-центр Дэйва Эспри, анонсирован в Дубае</span></li><li><b>Премиальные клубы</b><span>Персональные тренировки без медицинской диагностики</span></li></ul></div>
         </div>
         <div class="insight rv" style="--d:5"><span class="insight__k">Белое пятно</span>Ближе всех к связке DISC: спортивная медицина, стельки и longevity-программы. Но полной инструментальной лаборатории (захват движения, CPET, сенсорный корт) с регулярными повторными замерами внутри многопрофильного медцентра на рынке, по открытым данным, пока нет.</div>
@@ -1838,7 +1829,7 @@ body.m{background:#efe9df;overflow-x:hidden}
         <div>
           <div class="kicker sans rv" style="--d:0">24 · Будущие конкуренты</div>
           <h2 class="title rv" style="--d:1">Longevity-сети, которые могут выйти в биомеханику</h2>
-          <p class="sub sans rv" style="--d:2">Сегодня работают с биохимией, завтра им понадобится «шасси»</p>
+          <p class="sub sans rv" style="--d:2">Сегодня работают с биохимией, завтра им понадобится инструментальная биомеханика</p>
         </div>
         <span class="badge sans">24 / 28</span>
       </div>
@@ -1847,12 +1838,12 @@ body.m{background:#efe9df;overflow-x:hidden}
           <article class="ccard ccard--hl rv" style="--d:2">
             <div class="ccard__top"><span class="clinic__tag">Сеть longevity-клиник</span><span class="risk risk--h">Сильный игрок</span></div>
             <h3>Longevium</h3><div class="clinic__place">Дубай · выход в Абу-Даби и на Бали</div>
-            <ul class="ticks"><li>3 клиники и около 100 врачей и специалистов</li><li>Более 30 000 пациентов</li><li>Строит AI-лабораторию в Dubai Science Park после раунда $7 млн</li><li>Первая зарубежная клиника — на Бали в 2027</li></ul><a class="ccard__lk" href="https://longevium.clinic" target="_blank" rel="noopener">Сайт ↗</a>
+            <ul class="ticks"><li>3 клиники, около 100 врачей и специалистов</li><li>Более 30 000 пациентов</li><li>Строит AI-лабораторию в Dubai Science Park после раунда $7 млн</li><li>Первая зарубежная клиника — на Бали в 2027 году</li></ul><a class="ccard__lk" href="https://longevium.clinic" target="_blank" rel="noopener">Сайт ↗</a>
           </article>
           <article class="ccard  rv" style="--d:3">
             <div class="ccard__top"><span class="clinic__tag">Регенеративная медицина</span><span class="risk risk--m">Путь «эстетика → longevity»</span></div>
             <h3>AEON Clinic</h3><div class="clinic__place">Atlantis The Royal, Дубай</div>
-            <ul class="ticks"><li>Основатель — доктор Джаффер Хан, он же основатель Aesthetics International</li><li>Провёл конгресс Next Generation Medicine 2026</li><li>NAD+ и капельницы для долголетия</li></ul><a class="ccard__lk" href="https://www.theaeonclinic.com" target="_blank" rel="noopener">Сайт ↗</a>
+            <ul class="ticks"><li>Основатель — доктор Джаффер Хан, также основавший Aesthetics International</li><li>Провёл конгресс Next Generation Medicine 2026</li><li>NAD+ и капельницы для долголетия</li></ul><a class="ccard__lk" href="https://www.theaeonclinic.com" target="_blank" rel="noopener">Сайт ↗</a>
           </article>
           <article class="ccard  rv" style="--d:4">
             <div class="ccard__top"><span class="clinic__tag">Healthspan-клиника</span><span class="risk risk--m">Медицинский бренд США</span></div>
@@ -1890,7 +1881,7 @@ body.m{background:#efe9df;overflow-x:hidden}
           <div class="pcol pcol--accent rv" style="--d:4"><div class="pcol__k">Индивидуальные стельки</div><div class="pcol__big">575–1 500+</div><ul><li><span>DISC: 3D-печатные стельки</span><b>от 1 500</b></li><li><span>Rootfoot: термоформуемые</span><b>575</b></li><li><span>Готовые стельки в аптеке</span><b>45–100</b></li></ul></div>
           <div class="pcol pcol--dark rv" style="--d:5"><div class="pcol__k">Программы долголетия</div><div class="pcol__big">999–32 500</div><ul><li><span>Sequoia Clinic: обследования</span><b>999–13 999</b></li><li><span>Endocare: программа на 3 месяца</span><b>3 990–8 990</b></li><li><span>King’s College: программа на 3–6 месяцев</span><b>17 500–32 500</b></li></ul></div>
         </div>
-        <div class="insight rv" style="--d:6"><span class="insight__k">Вывод</span>Разовый тест стоит 999–1 700 AED, а программа долголетия — в 10–20 раз дороже. Пакетов, где в программу встроены биомеханика и повторные замеры, на рынке почти нет: деньги — в программе, а не в разовом тесте.</div>
+        <div class="insight rv" style="--d:6"><span class="insight__k">Вывод</span>Разовый тест стоит 999–1 700 AED, а комплексная программа обходится в 10–30 раз дороже. Пакетов, где в программу встроены биомеханика и повторные замеры, на рынке почти нет: деньги — в программе, а не в разовом тесте.</div>
       </div>
       <div class="foot sans"><span>Источники: сайты Emirates Hospitals, King’s College Hospital Dubai, Polyclinic, Wolfi’s, DISC, Doctify, Khaleej Times</span><span>Цены на дату проверки, без учёта акций</span></div>
 
@@ -2014,10 +2005,10 @@ body.m{background:#efe9df;overflow-x:hidden}
   const heroCycle = $('heroCycle');
   if (heroCycle) {
     const items = [
-      ['Измеряем, как тело двигается', 'Сила, скорость, опора и выносливость в цифрах, а не на глаз.'],
+      ['Как тело двигается — в цифрах', 'Сила, скорость, опора и выносливость — точно, а не на глаз.'],
       ['Аппаратные комплексы и сенсорика', 'Силовые платформы, датчики давления, газоанализ и реактивные корты.'],
       ['Спортивная медицина и реабилитация', 'Управляемое восстановление и профилактика травм через повторную калибровку.'],
-      ['Превентивное долголетие', 'Сохраняем рабочий ресурс тела и качество движения на десятилетия.']
+      ['Превентивное долголетие', 'Рабочий ресурс тела и качество движения — на десятилетия.']
     ];
     let k = 0;
     setInterval(() => {
@@ -2079,7 +2070,7 @@ body.m{background:#efe9df;overflow-x:hidden}
     vo2: { embed: 'https://www.youtube.com/embed/La3LF5h-jVA', kicker: 'American Medical Association · 2026', title: 'Тест VO2 max: что он значит', desc: 'VO2 max — максимальное количество кислорода, которое организм способен использовать на пике нагрузки. Измеряют на беговой дорожке или велотренажёре в маске газоанализатора (спироэргометрия, CPET). Это один из самых сильных предикторов продолжительности жизни. Где применяют: спортивная медицина, кардиология и реабилитация, программы долголетия в премиальных клиниках. В ролике Американская медицинская ассоциация объясняет, что показывает тест и кому его стоит пройти.', url: 'https://www.youtube.com/watch?v=La3LF5h-jVA', btn: 'Открыть на YouTube' },
     gs: { video: 'gs.mp4', poster: 'gs_poster.jpg', kicker: 'GlobalSpeed · SpeedCourt', title: 'Тесты игроков FC Bayern', desc: 'SpeedCourt — сенсорная площадка немецкой компании GlobalSpeed: квадратные поля в полу реагируют на касание, экран задаёт направление движения. Тесты измеряют скорость реакции, смену направления и выносливость в рывках. Где применяют: профессиональные футбольные клубы, спортивные академии и реабилитация; в Дубае на нём тестировали игроков в FIFA Medical Centre of Excellence. В ролике — тесты игроков FC Bayern.', url: '', btn: '' },
     mocap: { embed: 'https://www.youtube.com/embed/K4QNpEcCZQ8', kicker: 'Захват движения · маркеры', title: 'Маркерный захват движения', desc: 'Маркерный захват движения — золотой стандарт биомеханики. На тело клеят светоотражающие маркеры, инфракрасные камеры отслеживают их и восстанавливают движение каждого сустава в 3D. Где применяют: клинические лаборатории походки (Mayo Clinic, HSS), реабилитация после операций и инсультов, спортивные клубы и гольф-академии.', url: 'https://www.youtube.com/watch?v=K4QNpEcCZQ8', btn: 'Открыть на YouTube' },
-    its: { video: 'court.mp4', poster: 'court_video.jpg', kicker: 'ИТС · Сенсорная платформа', title: 'Сенсорный корт в работе', desc: 'Сенсорный корт — пол из модулей с датчиками и подсветкой. Человек реагирует на световые сигналы: бежит к нужной зоне и касается её, а система фиксирует время реакции и выбора с точностью до тысячной секунды. Где применяют: спортивные клубы, реабилитационные центры, неврология, программы для пожилых — тренировка реакции и профилактика падений. В ролике — платформа ИТС в футбольном клубе.', url: 'https://biom.company-its.com/', btn: 'Сайт ИТС' },
+    its: { video: 'court.mp4', poster: 'court_video.jpg', kicker: 'ИТС · Сенсорная платформа', title: 'Сенсорный корт в работе', desc: 'Сенсорный корт — пол из модулей с датчиками и подсветкой. Человек реагирует на световые сигналы: бежит к нужной зоне и касается её, а система фиксирует время реакции и выбора с точностью до тысячной секунды. Где применяют: спортивные клубы, реабилитационные центры, неврологические отделения, программы для пожилых — тренировка реакции и профилактика падений. В ролике — платформа ИТС в футбольном клубе.', url: 'https://biom.company-its.com/', btn: 'Сайт ИТС' },
   };
   const frame = $('vendorFrame');
   document.querySelectorAll('.vendor-tab').forEach(tab => tab.addEventListener('click', () => {
