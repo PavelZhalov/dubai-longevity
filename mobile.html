@@ -554,7 +554,7 @@ input[type=range]{accent-color:var(--sage);width:100%}
 .eq-svg--gait .mc__glint{fill:rgba(255,255,255,.7)}
 .slide.is-active .eq-svg--gait .mc__led{animation:mcLed 1.4s ease-in-out infinite;animation-delay:calc(var(--d,0)*.3s)}
 @keyframes mcLed{50%{opacity:.45}}
-.eq-svg--gait .fp__top{fill:#c3c8cd;opacity:.6}
+.eq-svg--gait .fp__top{fill:#b9bfc5;opacity:.92;stroke:#8d949a;stroke-width:1.5}
 .eq-svg--gait .fp__edge{opacity:.8}
 .eq-svg--gait .fp__edge{fill:#6e747a}
 .eq-svg--gait .fp__bolt{fill:#7d848a}
@@ -1093,7 +1093,7 @@ body.m{background:#efe9df;overflow-x:hidden}
                 <line id="markerLine" x1="237" y1="28" x2="237" y2="196" stroke="#2b241e" stroke-width="1.5" stroke-dasharray="4 4" />
                 <circle id="dotBaseline" cx="237" cy="100" r="5.5" fill="#b84a39" stroke="#faf8f4" stroke-width="2" />
                 <circle id="dotProtocol" cx="237" cy="80" r="6" fill="#2d7a62" stroke="#faf8f4" stroke-width="2" />
-                <g id="curveTag" class="curve-tag"><rect id="curveTagBg" x="0" y="34" rx="8" height="40" width="10" fill="#2c241e" /><text id="curveTagTxt" x="0" y="61" font-size="22" font-family="Inter, sans-serif" font-weight="600" fill="#f3ede2"></text></g>
+                <g id="curveTag" class="curve-tag"><rect id="curveTagBg" x="0" y="34" rx="8" height="62" width="10" fill="#2c241e" /><text id="curveTagTxt" x="0" y="61" font-size="20" font-family="Inter, sans-serif" font-weight="600" fill="#f3ede2"></text><text id="curveTagTxt2" x="0" y="85" font-size="18" font-family="Inter, sans-serif" fill="#d8cdb8"></text></g>
               </svg>
             </div>
             <div id="curvePlainSummary" class="curve-summary"></div>
@@ -1200,19 +1200,18 @@ body.m{background:#efe9df;overflow-x:hidden}
       <div class="body sans">
         <div class="eq">
           <div class="eq-visual rv" style="--d:2"><svg viewBox="0 0 540 340" class="eq-svg eq-svg--gait">
-  <defs><clipPath id="gaitclip"><rect x="0" y="0" width="600" height="800" rx="26"/></clipPath></defs>
+  <defs><clipPath id="shoeclip"><path d="M131 708 L146 684 L160 687 L187 700 L216 717 L240 732 L240 750 L204 752 L168 742 L133 724 Z"/><path d="M374 722 L380 710 L420 698 L470 698 L488 706 L486 721 L462 741 L430 754 L400 760 L382 754 Z"/></clipPath><clipPath id="gaitclip"><rect x="0" y="0" width="600" height="800" rx="26"/></clipPath></defs>
   <g transform="translate(8,6) scale(.41)">
     <g clip-path="url(#gaitclip)">
       <image href="walk.jpg" x="0" y="0" width="600" height="800"/>
       <rect width="600" height="800" fill="rgba(44,36,30,.05)"/>
-      <g class="fp fp--a"><path class="fp__edge" d="M350 744 L540 744 L540 752 L350 752 Z"/><path class="fp__top" d="M330 718 L520 718 L540 744 L350 744 Z"/><path class="fp__glow" d="M330 718 L520 718 L540 744 L350 744 Z"/><circle class="fp__bolt" cx="340" cy="721" r="2.6"/><circle class="fp__bolt" cx="512" cy="721" r="2.6"/><circle class="fp__bolt" cx="358" cy="740" r="2.6"/><circle class="fp__bolt" cx="530" cy="740" r="2.6"/></g><g class="fp fp--b"><path class="fp__edge" d="M110 744 L300 744 L300 752 L110 752 Z"/><path class="fp__top" d="M90 718 L280 718 L300 744 L110 744 Z"/><path class="fp__glow" d="M90 718 L280 718 L300 744 L110 744 Z"/><circle class="fp__bolt" cx="100" cy="721" r="2.6"/><circle class="fp__bolt" cx="272" cy="721" r="2.6"/><circle class="fp__bolt" cx="118" cy="740" r="2.6"/><circle class="fp__bolt" cx="290" cy="740" r="2.6"/></g>
-      <g class="grays"><line x1="70" y1="40" x2="262" y2="225"/><line x1="70" y1="40" x2="236" y2="578"/><line x1="300" y1="22" x2="262" y2="420"/><line x1="300" y1="22" x2="290" y2="150"/><line x1="530" y1="40" x2="355" y2="555"/><line x1="530" y1="40" x2="400" y2="690"/></g>
+      <g class="fp fp--b"><path class="fp__edge" d="M88 768 L312 768 L312 775 L88 775 Z"/><path class="fp__top" d="M102 730 L326 730 L312 768 L88 768 Z"/><path class="fp__glow" d="M102 730 L326 730 L312 768 L88 768 Z"/><circle class="fp__bolt" cx="110" cy="734" r="2.6"/><circle class="fp__bolt" cx="318" cy="734" r="2.6"/><circle class="fp__bolt" cx="96" cy="764" r="2.6"/><circle class="fp__bolt" cx="304" cy="764" r="2.6"/></g><g class="fp fp--a"><path class="fp__edge" d="M330 768 L560 768 L560 775 L330 775 Z"/><path class="fp__top" d="M344 730 L574 730 L560 768 L330 768 Z"/><path class="fp__glow" d="M344 730 L574 730 L560 768 L330 768 Z"/><circle class="fp__bolt" cx="352" cy="734" r="2.6"/><circle class="fp__bolt" cx="566" cy="734" r="2.6"/><circle class="fp__bolt" cx="338" cy="764" r="2.6"/><circle class="fp__bolt" cx="552" cy="764" r="2.6"/></g><image href="walk.jpg" x="0" y="0" width="600" height="800" clip-path="url(#shoeclip)"/><g class="grays"><line x1="70" y1="40" x2="262" y2="225"/><line x1="70" y1="40" x2="236" y2="578"/><line x1="300" y1="22" x2="262" y2="420"/><line x1="300" y1="22" x2="290" y2="150"/><line x1="530" y1="40" x2="355" y2="555"/><line x1="530" y1="40" x2="400" y2="690"/></g>
       <g class="gskel"><line x1="262" y1="225" x2="213" y2="340"/><line x1="213" y1="340" x2="203" y2="455"/><line x1="262" y1="225" x2="262" y2="420"/><line x1="262" y1="420" x2="355" y2="555"/><line x1="355" y1="555" x2="400" y2="690"/><line x1="400" y1="690" x2="390" y2="716"/><line x1="390" y1="716" x2="478" y2="716"/><line x1="400" y1="690" x2="478" y2="716"/><line x1="262" y1="420" x2="236" y2="578"/><line x1="236" y1="578" x2="182" y2="688"/><line x1="182" y1="688" x2="147" y2="702"/><line x1="147" y1="702" x2="232" y2="742"/><line x1="182" y1="688" x2="232" y2="742"/><line x1="290" y1="150" x2="262" y2="225"/></g>
       <g class="gmark"><circle cx="290" cy="150" r="9" style="--d:0"/><circle cx="262" cy="225" r="9" style="--d:1"/><circle cx="213" cy="340" r="9" style="--d:2"/><circle cx="203" cy="455" r="9" style="--d:3"/><circle cx="262" cy="420" r="9" style="--d:4"/><circle cx="355" cy="555" r="9" style="--d:5"/><circle cx="236" cy="578" r="9" style="--d:6"/><circle cx="400" cy="690" r="9" style="--d:7"/><circle cx="182" cy="688" r="9" style="--d:8"/><circle cx="390" cy="716" r="9" style="--d:9"/><circle cx="478" cy="716" r="9" style="--d:10"/><circle cx="147" cy="702" r="9" style="--d:11"/><circle cx="232" cy="742" r="9" style="--d:12"/></g>
-      <circle class="ghit ghit--heel" cx="390" cy="716" r="14"/>
-      <circle class="ghit ghit--toe" cx="232" cy="742" r="14"/>
+      <ellipse class="ghit ghit--heel" cx="398" cy="757" rx="34" ry="9"/>
+      <ellipse class="ghit ghit--toe" cx="220" cy="750" rx="34" ry="9"/>
       <rect class="mtruss" x="0" y="0" width="600" height="18"/><g class="mc" style="--d:0" transform="translate(70,52) rotate(20) scale(1.45)"><rect class="mc__mount" x="-4" y="-30" width="8" height="18" rx="2"/><rect class="mc__body" x="-30" y="-16" width="60" height="34" rx="6"/><rect class="mc__face" x="-22" y="-12" width="44" height="26" rx="4"/><g transform="translate(0,1)"><circle class="mc__ring" r="13"/><circle class="mc__led" cx="10.0" cy="0.0" r="1.9"/><circle class="mc__led" cx="8.7" cy="5.0" r="1.9"/><circle class="mc__led" cx="5.0" cy="8.7" r="1.9"/><circle class="mc__led" cx="0.0" cy="10.0" r="1.9"/><circle class="mc__led" cx="-5.0" cy="8.7" r="1.9"/><circle class="mc__led" cx="-8.7" cy="5.0" r="1.9"/><circle class="mc__led" cx="-10.0" cy="0.0" r="1.9"/><circle class="mc__led" cx="-8.7" cy="-5.0" r="1.9"/><circle class="mc__led" cx="-5.0" cy="-8.7" r="1.9"/><circle class="mc__led" cx="-0.0" cy="-10.0" r="1.9"/><circle class="mc__led" cx="5.0" cy="-8.7" r="1.9"/><circle class="mc__led" cx="8.7" cy="-5.0" r="1.9"/><circle class="mc__lens" r="6.5"/><circle class="mc__glint" cx="-2" cy="-2" r="1.8"/></g></g><g class="mc" style="--d:1" transform="translate(300,48) rotate(0) scale(1.45)"><rect class="mc__mount" x="-4" y="-30" width="8" height="18" rx="2"/><rect class="mc__body" x="-30" y="-16" width="60" height="34" rx="6"/><rect class="mc__face" x="-22" y="-12" width="44" height="26" rx="4"/><g transform="translate(0,1)"><circle class="mc__ring" r="13"/><circle class="mc__led" cx="10.0" cy="0.0" r="1.9"/><circle class="mc__led" cx="8.7" cy="5.0" r="1.9"/><circle class="mc__led" cx="5.0" cy="8.7" r="1.9"/><circle class="mc__led" cx="0.0" cy="10.0" r="1.9"/><circle class="mc__led" cx="-5.0" cy="8.7" r="1.9"/><circle class="mc__led" cx="-8.7" cy="5.0" r="1.9"/><circle class="mc__led" cx="-10.0" cy="0.0" r="1.9"/><circle class="mc__led" cx="-8.7" cy="-5.0" r="1.9"/><circle class="mc__led" cx="-5.0" cy="-8.7" r="1.9"/><circle class="mc__led" cx="-0.0" cy="-10.0" r="1.9"/><circle class="mc__led" cx="5.0" cy="-8.7" r="1.9"/><circle class="mc__led" cx="8.7" cy="-5.0" r="1.9"/><circle class="mc__lens" r="6.5"/><circle class="mc__glint" cx="-2" cy="-2" r="1.8"/></g></g><g class="mc" style="--d:2" transform="translate(530,52) rotate(-20) scale(1.45)"><rect class="mc__mount" x="-4" y="-30" width="8" height="18" rx="2"/><rect class="mc__body" x="-30" y="-16" width="60" height="34" rx="6"/><rect class="mc__face" x="-22" y="-12" width="44" height="26" rx="4"/><g transform="translate(0,1)"><circle class="mc__ring" r="13"/><circle class="mc__led" cx="10.0" cy="0.0" r="1.9"/><circle class="mc__led" cx="8.7" cy="5.0" r="1.9"/><circle class="mc__led" cx="5.0" cy="8.7" r="1.9"/><circle class="mc__led" cx="0.0" cy="10.0" r="1.9"/><circle class="mc__led" cx="-5.0" cy="8.7" r="1.9"/><circle class="mc__led" cx="-8.7" cy="5.0" r="1.9"/><circle class="mc__led" cx="-10.0" cy="0.0" r="1.9"/><circle class="mc__led" cx="-8.7" cy="-5.0" r="1.9"/><circle class="mc__led" cx="-5.0" cy="-8.7" r="1.9"/><circle class="mc__led" cx="-0.0" cy="-10.0" r="1.9"/><circle class="mc__led" cx="5.0" cy="-8.7" r="1.9"/><circle class="mc__led" cx="8.7" cy="-5.0" r="1.9"/><circle class="mc__lens" r="6.5"/><circle class="mc__glint" cx="-2" cy="-2" r="1.8"/></g></g>
-      <g class="gchip"><rect x="20" y="760" width="330" height="30" rx="15"/><text x="185" y="781" text-anchor="middle">3D-захват + силовые платформы</text></g>
+      
     </g>
   </g>
   <g transform="translate(280,40)">
@@ -2074,14 +2073,15 @@ body.m{background:#efe9df;overflow-x:hidden}
       $('curvePlainSummary').textContent = 'Схема показывает направление изменений, а не точные значения.';
       const tagTxt = $('curveTagTxt');
       if (tagTxt && getComputedStyle($('curveTag')).display !== 'none') {
-        tagTxt.textContent = ['Время записать эталон движения', 'Сложнее: лестницы, резкие движения', 'Риск падения: не успеть шагнуть'][band];
-        const w = tagTxt.getComputedTextLength() + 28;
+        tagTxt.textContent = ['Мощность пока держится наравне с силой', 'Мощность падает быстрее силы', 'Мышцы включаются медленнее'][band];
+        const t2 = $('curveTagTxt2'); t2.textContent = ['Важно: реакция и точность в спорте', 'Риск: лестницы, резкие движения', 'Риск падения: не успеть шагнуть'][band];
+        const w = Math.max(tagTxt.getComputedTextLength(), t2.getComputedTextLength()) + 28;
         const tx = Math.min(Math.max(x - w / 2, xL + 2), xR - w);
         $('curveTagBg').setAttribute('x', tx.toFixed(1)); $('curveTagBg').setAttribute('width', w.toFixed(1));
-        tagTxt.setAttribute('x', (tx + 14).toFixed(1));
+        tagTxt.setAttribute('x', (tx + 14).toFixed(1)); t2.setAttribute('x', (tx + 14).toFixed(1));
         const yb = toY(base), yp = toY(proto);
-        const ty = (yb + 58 < yB) ? yb + 14 : yp - 52;
-        $('curveTagBg').setAttribute('y', ty.toFixed(1)); tagTxt.setAttribute('y', (ty + 27).toFixed(1));
+        const ty = (yb + 80 < yB) ? yb + 12 : yp - 74;
+        $('curveTagBg').setAttribute('y', ty.toFixed(1)); tagTxt.setAttribute('y', (ty + 26).toFixed(1)); t2.setAttribute('y', (ty + 50).toFixed(1));
       }
       if (window.__curveBand !== undefined && window.__curveBand !== band) {
         document.querySelectorAll('.curve-metric:not(.curve-metric--dark)').forEach(el => { el.classList.remove('is-flash'); void el.offsetWidth; el.classList.add('is-flash'); });
