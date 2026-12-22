@@ -602,8 +602,8 @@ a[href^="tel"],a[x-apple-data-detectors]{color:inherit !important;text-decoratio
 /* sport insoles */
 .spi-grid{display:grid;grid-template-columns:.9fr 1fr 1.2fr;gap:14px;flex:1 1 auto;min-height:0}
 .spi-stats{display:grid;grid-template-rows:repeat(3,1fr);gap:10px}
-.spi-stats .fstat{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:12px}
-.spi-stats .fstat__n{font-size:40px}.spi-stats .fstat p{flex:1 1 140px;font-size:13.5px}.spi-stats .fstat small{flex-basis:100%}
+.spi-stats .fstat{display:grid;grid-template-columns:118px 1fr;grid-template-rows:1fr auto;column-gap:14px;align-items:center}
+.spi-stats .fstat__n{font-size:40px}.spi-stats .fstat p{font-size:13.5px}.spi-stats .fstat small{grid-column:1 / -1;align-self:end}
 .spi-sports,.spi-cases{background:var(--bg-paper);border:1px solid var(--hairline);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .spi-sports ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;flex:1;justify-content:space-between}
 .spi-sports li{display:flex;flex-direction:column;gap:1px;padding:9px 0 9px 14px;border-top:1px solid var(--hairline);position:relative}
@@ -1606,11 +1606,11 @@ body.show-notes-ui .btn--notes{display:inline-block}
           <div class="spi-cases rv" style="--d:6">
             <div class="kicker">Кто из спортсменов носит</div>
             <div class="spi-case"><b>Теннис</b><p>Новаку Джоковичу индивидуальные стельки сделал израильский ортезист Тамир Кфир. После победы на Australian Open 2011 Джокович вынул их, прежде чем бросить кроссовки зрителям. Энди Мюррей на Уимблдоне 2013 сменил шесть пар обуви, но стельки переносил одни и те же</p></div>
-            <div class="spi-case"><b>KINESIO, Минск</b><p>по данным центра, их стельки носят Арина Соболенко, олимпийский чемпион по прыжкам на батуте Владислав Гончаров и призёр Олимпиады по тяжёлой атлетике Дарья Наумова</p></div>
+            <div class="spi-case"><b>Белорусские спортсмены</b><p>Арина Соболенко, олимпийский чемпион по прыжкам на батуте Владислав Гончаров и призёр Олимпиады по тяжёлой атлетике Дарья Наумова носят стельки, изготовленные компанией KINESIO&nbsp;(Минск)</p></div>
             <div class="spi-case"><b>Командные виды</b><p>футболист Йосси Бенаюн («Челси», «Ливерпуль», «Арсенал») — клиент Tamir Kfir; игроки NFL и хоккеисты Los Angeles Kings — клиенты Superfeet</p></div></div>
           </div>
         </div>
-        <div class="insight rv" style="--d:8"><span class="insight__k">Для проекта</span>Спортивные стельки — естественный продукт для падел-клуба и гольф-аудитории: замер на сенсорном корте, стелька под свой вид спорта и повторная проверка давления в игровой обуви.</div>
+        <div class="insight rv" style="--d:8"><span class="insight__k">Для проекта</span>Спортивные стельки логично дополняют работу с падел-клубом и гольф-аудиторией: игроку сканируют стопу и измеряют давление в движении, делают стельку под его вид спорта, а через несколько месяцев проверяют результат в игровой обуви.</div>
       </div>
       <div class="foot sans"><span>Источники: Br J Sports Med (2017), Tennishead, Ynet, Tamir Kfir, kinesio.by, Sports Illustrated (2015)</span><span>Профилактика травм в спорте</span></div>
 
